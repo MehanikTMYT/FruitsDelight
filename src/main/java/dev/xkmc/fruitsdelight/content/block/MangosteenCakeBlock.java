@@ -36,7 +36,7 @@ public class MangosteenCakeBlock extends BaseCakeBlock {
 		player.getFoodData().eat(3, 0.6F);
 		var item = FDFood.MANGOSTEEN_CAKE.item.get();
 		var food = item.getFoodProperties(item.getDefaultInstance(), player);
-		if (food == null || player.level().isClientSide) return;
+		if (food == null || player.level().isClientSide()) return;
 		for (var e : food.effects()) {
 			var ins = e.effect();
 			var f = e.probability();

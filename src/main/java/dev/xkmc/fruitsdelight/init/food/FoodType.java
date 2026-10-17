@@ -6,7 +6,7 @@ import dev.xkmc.fruitsdelight.content.item.FDFoodItem;
 import dev.xkmc.fruitsdelight.init.FruitsDelight;
 import dev.xkmc.fruitsdelight.init.data.TagGen;
 import net.minecraft.core.Holder;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.food.FoodProperties;
@@ -82,7 +82,7 @@ public enum FoodType {
 	public <T> ItemBuilder<Item, T> model(ItemBuilder<Item, T> b, int overlay, FruitType fruit) {
 		if (overlay > 0) {
 			return b.model((ctx, pvd) -> {
-						ResourceLocation[] res = new ResourceLocation[overlay + 1];
+						Identifier[] res = new Identifier[overlay + 1];
 						res[0] = pvd.modLoc("item/" + ctx.getName());
 						for (int i = 1; i <= overlay; i++) {
 							res[i] = pvd.modLoc("item/" + ctx.getName() + "_filler_" + (i - 1));

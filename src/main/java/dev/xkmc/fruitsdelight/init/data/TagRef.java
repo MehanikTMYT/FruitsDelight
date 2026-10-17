@@ -1,6 +1,6 @@
 package dev.xkmc.fruitsdelight.init.data;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -43,19 +43,19 @@ public class TagRef {
 	public static final TagKey<Item> VEGETABLES = dietTag("vegetables");
 
 	private static TagKey<Item> modItemTag(String path) {
-		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("farmersdelight", path));
+		return ItemTags.create(Identifier.fromNamespaceAndPath("farmersdelight", path));
 	}
 
 	private static TagKey<Block> modBlockTag(String path) {
-		return BlockTags.create(ResourceLocation.fromNamespaceAndPath("farmersdelight", path));
+		return BlockTags.create(Identifier.fromNamespaceAndPath("farmersdelight", path));
 	}
 
 	private static TagKey<Item> commonItemTag(String path) {
-		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", path));
+		return ItemTags.create(Identifier.fromNamespaceAndPath("c", path));
 	}
 
 	private static TagKey<Item> dietTag(String path) {
-		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("diet", path));
+		return ItemTags.create(Identifier.fromNamespaceAndPath("diet", path));
 	}
 
 }

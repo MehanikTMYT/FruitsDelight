@@ -85,7 +85,7 @@ public class FDCauldronBlock extends AbstractCauldronBlock {
 			var action = interactions.map().get(item.getItem().getItem());
 			if (action instanceof FDCauldronInteraction act &&
 					act.perform(state, level, pos, item.getItem())) {
-				if (!level.isClientSide) {
+				if (!level.isClientSide()) {
 					ItemStack remain = item.getItem().getCraftingRemainingItem();
 					item.getItem().shrink(1);
 					if (item.getItem().isEmpty()) {

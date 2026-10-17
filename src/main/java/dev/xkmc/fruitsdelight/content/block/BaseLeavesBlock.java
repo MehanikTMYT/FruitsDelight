@@ -66,7 +66,7 @@ public abstract class BaseLeavesBlock extends LeavesBlock {
 			if (!pred.test(istate)) continue;
 			builder.add(ipos, istate.getValue(DISTANCE) + 2);
 		}
-		return builder.build().getRandomValue(level.random).orElse(null);
+		return builder.build().getRandomValue(level.getRandom()).orElse(null);
 	}
 
 	@Deprecated

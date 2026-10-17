@@ -8,7 +8,7 @@ import dev.xkmc.l2core.init.reg.registrate.L2Registrate;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -46,7 +46,7 @@ public interface PlantDataEntry<E extends Enum<E> & PlantDataEntry<E>> {
 	}
 
 	static TagKey<Item> getFruitTag(String name) {
-		return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "foods/fruits/" + name));
+		return ItemTags.create(Identifier.fromNamespaceAndPath("c", "foods/fruits/" + name));
 	}
 
 	static <T extends Item> ItemBuilder<T, L2Registrate> addFruitTags(String name, ItemBuilder<T, L2Registrate> b) {

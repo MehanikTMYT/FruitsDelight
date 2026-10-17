@@ -7,7 +7,7 @@ import dev.xkmc.fruitsdelight.init.data.FDModConfig;
 import dev.xkmc.l2core.serial.loot.LootHelper;
 import dev.xkmc.l2harvester.api.HarvestResult;
 import dev.xkmc.l2harvester.api.HarvestableBlock;
-import net.minecraft.advancements.critereon.ItemPredicate;
+import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;

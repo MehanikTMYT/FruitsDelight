@@ -22,7 +22,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.common.Configuration;
 
@@ -116,20 +116,20 @@ public class FDFoodItem extends Item implements IFDFoodItem {
 
 	public final IFDFood food;
 
-	private final UseAnim anim;
+	private final ItemUseAnimation anim;
 
-	public FDFoodItem(Properties props, IFDFood food, UseAnim anim) {
+	public FDFoodItem(Properties props, IFDFood food, ItemUseAnimation anim) {
 		super(props);
 		this.food = food;
 		this.anim = anim;
 	}
 
 	public FDFoodItem(Properties props, IFDFood food) {
-		this(props, food, UseAnim.EAT);
+		this(props, food, ItemUseAnimation.EAT);
 	}
 
 	@Override
-	public UseAnim getUseAnimation(ItemStack stack) {
+	public ItemUseAnimation getItemUseAnimationation(ItemStack stack) {
 		return anim;
 	}
 

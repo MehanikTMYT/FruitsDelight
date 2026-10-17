@@ -18,7 +18,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
-@EventBusSubscriber(value = Dist.CLIENT, modid = FruitsDelight.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(value = Dist.CLIENT, modid = FruitsDelight.MODID)
 public class ClientEffectHandlers {
 	public static void suspiciousBlockAnimate(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		var player = Proxy.getClientPlayer();

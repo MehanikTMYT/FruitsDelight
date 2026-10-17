@@ -61,7 +61,7 @@ public class JamBlock extends HoneyBlock {
 	}
 
 	private void showParticles(Entity entity, int count) {
-		if (entity.level().isClientSide) {
+		if (entity.level().isClientSide()) {
 			BlockState state = defaultBlockState();
 			for (int i = 0; i < count; ++i) {
 				entity.level().addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state),

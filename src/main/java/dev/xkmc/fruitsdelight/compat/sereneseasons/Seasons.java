@@ -1,6 +1,6 @@
 package dev.xkmc.fruitsdelight.compat.sereneseasons;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
@@ -17,8 +17,8 @@ public enum Seasons {
 
 	Seasons() {
 		String name = name().toLowerCase(Locale.ROOT);
-		item = ItemTags.create(ResourceLocation.fromNamespaceAndPath("sereneseasons", name + "_crops"));
-		block = BlockTags.create(ResourceLocation.fromNamespaceAndPath("sereneseasons", name + "_crops"));
+		item = ItemTags.create(Identifier.fromNamespaceAndPath("sereneseasons", name + "_crops"));
+		block = BlockTags.create(Identifier.fromNamespaceAndPath("sereneseasons", name + "_crops"));
 	}
 
 }

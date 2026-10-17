@@ -10,7 +10,7 @@ import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Items;
 import vectorwing.farmersdelight.common.registry.ModItems;
 
@@ -19,7 +19,7 @@ public class FDJeiPlugin implements IModPlugin {
 
 	public static FDJeiPlugin INSTANCE;
 
-	public final ResourceLocation UID = FruitsDelight.loc("main");
+	public final Identifier UID = FruitsDelight.loc("main");
 
 	public final CauldronRecipeCategory NO_HEAT = new CauldronRecipeCategory(LangData.JEI_CAULDRON, "cauldron");
 	public final CauldronRecipeCategory HEAT = new CauldronRecipeCategory(LangData.JEI_CAULDRON_HEAT, "cauldron_heated");
@@ -31,7 +31,7 @@ public class FDJeiPlugin implements IModPlugin {
 	}
 
 	@Override
-	public ResourceLocation getPluginUid() {
+	public Identifier getPluginUid() {
 		return UID;
 	}
 

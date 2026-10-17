@@ -13,7 +13,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -27,20 +27,20 @@ public class FDBlockItem extends BlockItem implements IFDFoodItem {
 
 	public final IFDFood food;
 
-	private final UseAnim anim;
+	private final ItemUseAnimation anim;
 
 	public FDBlockItem(Block block, Properties properties, IFDFood food) {
-		this(block, properties, food, UseAnim.EAT);
+		this(block, properties, food, ItemUseAnimation.EAT);
 	}
 
-	public FDBlockItem(Block block, Properties props, IFDFood food, UseAnim anim) {
+	public FDBlockItem(Block block, Properties props, IFDFood food, ItemUseAnimation anim) {
 		super(block, props);
 		this.food = food;
 		this.anim = anim;
 	}
 
 	@Override
-	public UseAnim getUseAnimation(ItemStack stack) {
+	public ItemUseAnimation getItemUseAnimationation(ItemStack stack) {
 		return anim;
 	}
 

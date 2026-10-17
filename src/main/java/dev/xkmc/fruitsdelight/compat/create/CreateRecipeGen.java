@@ -28,7 +28,7 @@ import dev.xkmc.fruitsdelight.init.registrate.FDBlocks;
 import dev.xkmc.fruitsdelight.init.registrate.FDFluids;
 import dev.xkmc.fruitsdelight.init.registrate.FDItems;
 import dev.xkmc.l2core.serial.recipe.ConditionalRecipeWrapper;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -168,27 +168,27 @@ public class CreateRecipeGen {
 				.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 	}
 
-	private static ProcessingRecipeBuilder<MixingRecipe> mixing(ResourceLocation id) {
+	private static ProcessingRecipeBuilder<MixingRecipe> mixing(Identifier id) {
 		ProcessingRecipeSerializer<MixingRecipe> ser = AllRecipeTypes.MIXING.getSerializer();
 		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
 	}
 
-	private static ProcessingRecipeBuilder<CompactingRecipe> compacting(ResourceLocation id) {
+	private static ProcessingRecipeBuilder<CompactingRecipe> compacting(Identifier id) {
 		ProcessingRecipeSerializer<CompactingRecipe> ser = AllRecipeTypes.COMPACTING.getSerializer();
 		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
 	}
 
-	private static ProcessingRecipeBuilder<FillingRecipe> filling(ResourceLocation id) {
+	private static ProcessingRecipeBuilder<FillingRecipe> filling(Identifier id) {
 		ProcessingRecipeSerializer<FillingRecipe> ser = AllRecipeTypes.FILLING.getSerializer();
 		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
 	}
 
-	private static ProcessingRecipeBuilder<EmptyingRecipe> emptying(ResourceLocation id) {
+	private static ProcessingRecipeBuilder<EmptyingRecipe> emptying(Identifier id) {
 		ProcessingRecipeSerializer<EmptyingRecipe> ser = AllRecipeTypes.EMPTYING.getSerializer();
 		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
 	}
 
-	private static ProcessingRecipeBuilder<CuttingRecipe> cutting(ResourceLocation id) {
+	private static ProcessingRecipeBuilder<CuttingRecipe> cutting(Identifier id) {
 		ProcessingRecipeSerializer<CuttingRecipe> ser = AllRecipeTypes.CUTTING.getSerializer();
 		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
 	}

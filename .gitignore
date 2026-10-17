@@ -30,3 +30,6 @@ runs
 
 .cache
 secrets.properties
+/port-libs/
+/port-logs/
+/runs/

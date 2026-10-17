@@ -1,226 +1,34 @@
-import net.darkhax.curseforgegradle.TaskPublishCurseForge
-
 plugins {
     id 'java-library'
-    id 'eclipse'
-    id 'idea'
-    id 'maven-publish'
-    id 'net.neoforged.gradle.userdev' version '7.0.165'
-    id 'net.darkhax.curseforgegradle' version '[1.1.24,1.2)'
-    id "at.stnwtr.gradle-secrets-plugin" version "1.0.1"
-    id "com.modrinth.minotaur" version "2.+"
+    id 'net.neoforged.gradle.userdev' version '7.1.38' apply false
 }
-
-version = mod_version
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+version = project.mod_version
 group = 'dev.xkmc'
-
-repositories {
-    mavenLocal()
-}
-
-base {
-    archivesName = mod_id
-}
-
-java {
-    withSourcesJar()
-}
-
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-
-minecraft.accessTransformers.file rootProject.file('src/main/resources/META-INF/accesstransformer.cfg')
-
-runs {
-    configureEach {
-        systemProperty 'forge.logging.markers', 'REGISTRIES'
-        systemProperty 'forge.logging.console.level', 'debug'
-        modSource project.sourceSets.main
-    }
-    client {
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-    }
-    server {
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-        programArgument '--nogui'
-    }
-    gameTestServer {
-        systemProperty 'forge.enabledGameTestNamespaces', project.mod_id
-    }
-    data {
-        programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
+base { archivesName = 'fruitsdelight' }
+repositories { mavenLocal(); mavenCentral() }
+// Reuse an already-built exact target NeoForge classpath on the fleet build host.
+// Omit this property for a standalone NeoGradle build.
+if (providers.gradleProperty('platformClasspath').isPresent()) {
+    dependencies { compileOnly files(file(providers.gradleProperty('platformClasspath').get()).readLines()) }
+} else {
+    apply plugin: 'net.neoforged.gradle.userdev'
+    dependencies { implementation "net.neoforged:neoforge:" + project.neo_version }
+    runs {
+        configureEach { modSource project.sourceSets.main }
+        client {}
+        server { argument '--nogui' }
     }
 }
-
-sourceSets.main.resources { srcDir 'src/generated/resources' }
-
-
 dependencies {
-    implementation "net.neoforged:neoforge:${neo_version}"
+    compileOnly fileTree('port-libs') { include '*.jar'; exclude 'upstream-*.jar', 'l2library.jar' }
 }
-
-tasks.withType(ProcessResources).configureEach {
-    var replaceProperties = [
-            minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
-            neo_version         : neo_version, neo_version_range: neo_version_range,
-            loader_version_range: loader_version_range,
-            mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-            mod_authors         : mod_authors, mod_description: mod_description,
-    ]
-    inputs.properties replaceProperties
-
-    filesMatching(['META-INF/neoforge.mods.toml']) {
-        expand replaceProperties + [project: project]
-    }
-}
-
-// Example configuration to allow publishing using the maven-publish plugin
-publishing {
-    publications {
-        register('mavenJava', MavenPublication) {
-            from components.java
-        }
-    }
-    repositories {
-        maven {
-            url "file://${project.projectDir}/repo"
-        }
-    }
-}
-
 tasks.withType(JavaCompile).configureEach {
-    options.encoding = 'UTF-8' // Use the UTF-8 charset for Java compilation
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '1000']
+}
+tasks.withType(ProcessResources).configureEach {
+    filesMatching('META-INF/neoforge.mods.toml') { expand project.properties }
 }
 
-jar {
-    manifest {
-        attributes([
-                "Specification-Title"     : "${mod_id}",
-                "Specification-Vendor"    : "xkmc",
-                "Specification-Version"   : "1", // We are version 1 of ourselves
-                "Implementation-Title"    : project.name,
-                "Implementation-Version"  : project.jar.archiveVersion,
-                "Implementation-Vendor"   : "xkmc",
-                "Implementation-Timestamp": new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
-                'MixinConfigs'            : "${mod_id}.mixins.json"
-        ])
-    }
-}
-
-repositories {
-    flatDir {
-        dirs 'libs'
-    }
-    maven { // Registrate
-        url "https://maven.ithundxr.dev/snapshots"
-    }
-    maven { url = "https://maven.createmod.net" }
-    maven {
-        url = "https://maven.theillusivec4.top/"
-        content {
-            includeGroup "top.theillusivec4.curios"
-        }
-    }
-    maven {
-        // Location of the maven for vazkii's mods
-        name 'blamejared'
-        url 'https://maven.blamejared.com'
-    }
-    maven {
-        url 'https://www.cursemaven.com'
-        content {
-            includeGroup "curse.maven"
-        }
-    }
-    maven {
-        // Location of the maven that hosts JEI files (and TiC)
-        name 'Progwml6 maven'
-        url 'https://dvs1.progwml6.com/files/maven'
-    }
-
-    maven {
-        name = "OctoStudios"
-        url = uri("https://maven.octo-studios.com/releases")
-    }
-    mavenLocal();
-}
-
-if (lljij.toBoolean()) {
-
-    tasks.jarJar.configure {
-        archiveClassifier.set('')
-    }
-
-    jar {
-        archiveClassifier.set('slim')
-    }
-
-}
-
-dependencies {
-    compileOnly jarJar(group: 'com.tterrag.registrate', name: 'Registrate', version: "[${registrate_version},)")
-    implementation jarJar(group: 'dev.xkmc', name: 'l2serial', version: "[${l2serial_ver},)")
-    implementation jarJar(group: 'dev.xkmc', name: 'l2modularblocks', version: "[${l2modularblocks_ver},)")
-    implementation jarJar(group: 'dev.xkmc', name: 'l2core', version: "[${l2core_ver},)")
-    implementation jarJar(group: 'dev.xkmc', name: 'l2harvester', version: "[${l2harvester_ver},)")
-
-    implementation "mezz.jei:jei-${jei_minecraft_version}:${jei_version}"
-    implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
-
-    implementation "dev.xkmc:cuisinedelight:1.2.1-slim"
-    implementation "curse.maven:farmers-delight-398521:8001010"
-    compileOnly "curse.maven:thirst-was-taken-679270:5568715"
-    implementation "curse.maven:create-328085:6255497"
-    implementation "curse.maven:appleskin-248787:6616291"
-    implementation "curse.maven:prickle-1023259:6961457"
-    implementation "curse.maven:bookshelf-228525:6951065"
-    implementation "curse.maven:botany-pots-353928:6930713"
-    implementation "curse.maven:botany-trees-411357:6895799"
-
-    compileOnly("com.simibubi.create:create-1.21.1:6.0.1-13") { transitive = false }
-    compileOnly("net.createmod.ponder:Ponder-NeoForge-1.21.1:1.0.39") { transitive = false }
-    compileOnly("dev.engine-room.flywheel:flywheel-neoforge-1.21.1:1.0.0-10")
-}
-
-tasks.register('publishCurseForge', TaskPublishCurseForge) {
-    apiToken = secrets.get("curseforge_token")
-    def mainFile = upload(project.curseforge_project, new File("./build/libs/${mod_id}-${mod_version}.jar"))
-    mainFile.changelog = new File('./changelog.txt').text.split("\n\n\n")[0]
-    mainFile.addEnvironment("Client", "Server")
-    mainFile.addGameVersion("1.21.1")
-    mainFile.addModLoader("NeoForge")
-    mainFile.addRequirement("farmers-delight")
-    mainFile.addOptional(
-            "biomes-o-plenty",
-            "botany-pots",
-            "create",
-            "cuisine-delight",
-            "diet",
-            "serene-seasons",
-            "terralith",
-            "thirst-was-taken")
-    mainFile.releaseType = "release"
-    disableVersionDetection()
-}
-
-modrinth {
-    token = secrets.get("modrinth_token")
-    projectId = project.modrinth_project
-    versionName = "Fruits Delight ${project.mod_version}"
-    versionNumber = project.mod_version
-    versionType = "release"
-    uploadFile = new File("./build/libs/${mod_id}-${mod_version}.jar")
-    gameVersions = ["1.21.1"]
-    loaders = ["neoforge"]
-    changelog = new File('./changelog.txt').text.split("\n\n")[0]
-    dependencies {
-        required.project "farmers-delight"
-        optional.project "biomes-o-plenty"
-        optional.project "botany-pots"
-        optional.project "create"
-        optional.project "cuisine-delight"
-        optional.project "diet"
-        optional.project "serene-seasons"
-        optional.project "terralith"
-        optional.project "thirst-was-taken"
-    }
-}
+sourceSets.main.resources.srcDir 'src/generated/resources'

@@ -8,7 +8,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -72,13 +71,13 @@ public class DoubleFruitBushBlock extends DoubleBushBlock implements Harvestable
 		}
 		if (state.is(this) && state.getValue(HALF) == DoubleBlockHalf.LOWER && state.getValue(AGE) == MAX_AGE) {
 			if (!level.isClientSide()) {
-				int j = 1 + level.random.nextInt(2);
+				int j = 1 + level.getRandom().nextInt(2);
 				popResource(level, pos, new ItemStack(item.get(), j));
 				level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS,
-						1.0F, 0.8F + level.random.nextFloat() * 0.4F);
+						1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
 				setGrowth(level, pos, 2, 2);
 			}
-			return InteractionResult.sidedSuccess(level.isClientSide);
+			return InteractionResult.sidedSuccess(level.isClientSide());
 		} else {
 			return InteractionResult.PASS;
 		}
@@ -95,7 +94,7 @@ public class DoubleFruitBushBlock extends DoubleBushBlock implements Harvestable
 		if (state.getValue(AGE) < MAX_AGE)
 			return null;
 		return new HarvestResult((l, p) -> setGrowth(l, lower, 2, 2), List.of(
-				new ItemStack(item.get(), 1 + level.random.nextInt(2))
+				new ItemStack(item.get(), 1 + level.getRandom().nextInt(2))
 		));
 	}
 

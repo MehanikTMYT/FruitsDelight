@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.ItemUseAnimation;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityEvent;
@@ -16,7 +16,7 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 
-@EventBusSubscriber(modid = FruitsDelight.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = FruitsDelight.MODID)
 public class EffectHandlers {
 
 	@SubscribeEvent
@@ -80,8 +80,8 @@ public class EffectHandlers {
 	public static boolean isEatOrDrink(LivingEntity le, ItemStack stack) {
 		if (stack.getFoodProperties(le) == null) return true;
 		try {
-			var anim = stack.getUseAnimation();
-			if (anim == UseAnim.EAT || anim == UseAnim.DRINK) return true;
+			var anim = stack.getItemUseAnimationation();
+			if (anim == ItemUseAnimation.EAT || anim == ItemUseAnimation.DRINK) return true;
 		} catch (Exception ignored) {
 
 		}

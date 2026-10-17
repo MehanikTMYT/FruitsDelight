@@ -55,13 +55,13 @@ public class FruitBushBlock extends BaseBushBlock implements HarvestableBlock {
 		int i = state.getValue(AGE);
 		boolean flag = i == 4;
 		if (flag) {
-			int j = 1 + level.random.nextInt(2);
+			int j = 1 + level.getRandom().nextInt(2);
 			popResource(level, pos, new ItemStack(item.get(), j));
-			level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.random.nextFloat() * 0.4F);
+			level.playSound(null, pos, SoundEvents.SWEET_BERRY_BUSH_PICK_BERRIES, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
 			BlockState blockstate = state.setValue(AGE, 2);
 			level.setBlock(pos, blockstate, 2);
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockstate));
-			return InteractionResult.sidedSuccess(level.isClientSide);
+			return InteractionResult.sidedSuccess(level.isClientSide());
 		} else {
 			return InteractionResult.PASS;
 		}
@@ -80,7 +80,7 @@ public class FruitBushBlock extends BaseBushBlock implements HarvestableBlock {
 	public @Nullable HarvestResult getHarvestResult(Level level, BlockState state, BlockPos pos) {
 		int age = state.getValue(AGE);
 		if (age < MAX_AGE) return null;
-		int j = 1 + level.random.nextInt(2);
+		int j = 1 + level.getRandom().nextInt(2);
 		return new HarvestResult(state.setValue(AGE, 2), List.of(new ItemStack(item.get(), j)));
 	}
 

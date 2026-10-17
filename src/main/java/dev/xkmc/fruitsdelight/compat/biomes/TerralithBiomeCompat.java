@@ -1,6 +1,6 @@
 package dev.xkmc.fruitsdelight.compat.biomes;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class TerralithBiomeCompat {
 
@@ -57,8 +57,8 @@ public class TerralithBiomeCompat {
 
 	}
 
-	private static ResourceLocation tl(String str) {
-		return ResourceLocation.fromNamespaceAndPath("terralith", str);
+	private static Identifier tl(String str) {
+		return Identifier.fromNamespaceAndPath("terralith", str);
 	}
 
 

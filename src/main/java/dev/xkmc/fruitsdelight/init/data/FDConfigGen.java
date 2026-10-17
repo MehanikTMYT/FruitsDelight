@@ -10,7 +10,7 @@ import dev.xkmc.l2core.serial.config.ConfigDataProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.DataGenerator;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 
@@ -28,7 +28,7 @@ public class FDConfigGen extends ConfigDataProvider {
 		var transform = new CookTransformConfig();
 		for (var e : FruitType.values()) {
 			Item item = e.getFruit();
-			ResourceLocation rl = BuiltInRegistries.ITEM.getKey(item);
+			Identifier rl = BuiltInRegistries.ITEM.getKey(item);
 			if (rl.getNamespace().equals("minecraft"))
 				continue;
 			var ing = IngredientConfig.get(Ingredient.of(item), FoodType.VEG,

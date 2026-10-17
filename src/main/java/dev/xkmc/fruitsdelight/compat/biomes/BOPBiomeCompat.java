@@ -1,6 +1,6 @@
 package dev.xkmc.fruitsdelight.compat.biomes;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class BOPBiomeCompat {
 
@@ -58,8 +58,8 @@ public class BOPBiomeCompat {
 
 	}
 
-	private static ResourceLocation bop(String str) {
-		return ResourceLocation.fromNamespaceAndPath("biomesoplenty", str);
+	private static Identifier bop(String str) {
+		return Identifier.fromNamespaceAndPath("biomesoplenty", str);
 	}
 
 /*

@@ -1,8 +1,2 @@
-@MethodsReturnNonnullByDefault
-@ParametersAreNonnullByDefault
-
+@org.jspecify.annotations.NullMarked
 package dev.xkmc.fruitsdelight.compat.thirst;
-
-import net.minecraft.MethodsReturnNonnullByDefault;
-
-import javax.annotation.ParametersAreNonnullByDefault;

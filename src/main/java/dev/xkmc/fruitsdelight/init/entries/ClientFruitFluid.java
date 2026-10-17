@@ -1,15 +1,15 @@
 package dev.xkmc.fruitsdelight.init.entries;
 
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
 
 public record ClientFruitFluid(FruitFluidType type) implements IClientFluidTypeExtensions {
 
-	public ResourceLocation getStillTexture() {
+	public Identifier getStillTexture() {
 		return type.stillTexture;
 	}
 
-	public ResourceLocation getFlowingTexture() {
+	public Identifier getFlowingTexture() {
 		return type.flowingTexture;
 	}
 

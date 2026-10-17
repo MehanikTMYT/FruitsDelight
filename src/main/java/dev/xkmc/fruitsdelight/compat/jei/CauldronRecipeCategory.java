@@ -11,11 +11,11 @@ import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.recipe.IFocusGroup;
 import mezz.jei.api.recipe.RecipeIngredientRole;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class CauldronRecipeCategory extends BaseRecipeCategory<CauldronRecipe, CauldronRecipeCategory> {
 
-	protected static final ResourceLocation BG = FruitsDelight.loc("textures/jei/background.png");
+	protected static final Identifier BG = FruitsDelight.loc("textures/jei/background.png");
 
 	private final LangData lang;
 
