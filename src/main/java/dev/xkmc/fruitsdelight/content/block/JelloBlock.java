@@ -1,5 +1,7 @@
 package dev.xkmc.fruitsdelight.content.block;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import dev.xkmc.fruitsdelight.init.data.LangData;
 import dev.xkmc.fruitsdelight.init.food.FruitType;
 import dev.xkmc.fruitsdelight.init.food.IFruitType;
@@ -50,8 +52,8 @@ public class JelloBlock extends SlimeBlock {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> list, TooltipFlag tooltipFlag) {
-		list.add(LangData.TOOLTIP_JELLO.get());
+	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> list, TooltipFlag tooltipFlag) {
+		list.accept(LangData.TOOLTIP_JELLO.get());
 	}
 
 }

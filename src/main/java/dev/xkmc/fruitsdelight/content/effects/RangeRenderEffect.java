@@ -14,7 +14,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
 
 import java.util.function.Consumer;
 
@@ -44,8 +43,6 @@ public abstract class RangeRenderEffect extends RangeSearchEffect implements Cli
 			addParticle(entity.level(), entity.position().add(0, entity.getEyeHeight() / 2, 0), r);
 		}
 	}
-
-	@OnlyIn(Dist.CLIENT)
 	private void addParticle(Level w, Vec3 vec, int r) {
 		float tpi = (float) (Math.PI * 2);
 		Vec3 v0 = new Vec3(0, r, 0);

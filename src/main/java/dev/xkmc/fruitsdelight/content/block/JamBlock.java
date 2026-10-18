@@ -1,5 +1,7 @@
 package dev.xkmc.fruitsdelight.content.block;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import dev.xkmc.fruitsdelight.events.BlockEffectToClient;
 import dev.xkmc.fruitsdelight.init.FruitsDelight;
 import dev.xkmc.fruitsdelight.init.data.LangData;
@@ -42,8 +44,8 @@ public class JamBlock extends HoneyBlock {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, Item.TooltipContext level, List<Component> list, TooltipFlag flag) {
-		list.add(LangData.TOOLTIP_JAM.get());
+	public void appendHoverText(ItemStack stack, Item.TooltipContext level, TooltipDisplay display, Consumer<Component> list, TooltipFlag flag) {
+		list.accept(LangData.TOOLTIP_JAM.get());
 	}
 
 	public void showJamSlideParticles(Entity entity) {

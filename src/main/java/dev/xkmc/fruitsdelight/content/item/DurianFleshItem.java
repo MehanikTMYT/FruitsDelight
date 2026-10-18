@@ -1,5 +1,7 @@
 package dev.xkmc.fruitsdelight.content.item;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import dev.xkmc.fruitsdelight.init.data.LangData;
 import dev.xkmc.fruitsdelight.init.food.IFDFood;
 import net.minecraft.network.chat.Component;
@@ -34,9 +36,9 @@ public class DurianFleshItem extends FDFoodItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext level, List<Component> list, TooltipFlag flag) {
-		list.add(LangData.TOOLTIP_DURIAN_SEED.get());
-		super.appendHoverText(stack, level, list, flag);
+	public void appendHoverText(ItemStack stack, TooltipContext level, TooltipDisplay display, Consumer<Component> list, TooltipFlag flag) {
+		list.accept(LangData.TOOLTIP_DURIAN_SEED.get());
+		super.appendHoverText(stack, level, display, list, flag);
 	}
 
 }
