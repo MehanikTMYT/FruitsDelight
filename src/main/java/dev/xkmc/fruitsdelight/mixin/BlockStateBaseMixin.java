@@ -21,16 +21,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(BlockBehaviour.BlockStateBase.class)
 public abstract class BlockStateBaseMixin {
 
-	@Shadow
-	public abstract boolean is(TagKey<Block> tag);
 
 	@Inject(at = @At("HEAD"), cancellable = true,
 			method = "getCollisionShape(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/phys/shapes/CollisionContext;)Lnet/minecraft/world/phys/shapes/VoxelShape;")
 	public void fruitsdelight$getCollisionShape$passableLeave(BlockGetter level, BlockPos pos, CollisionContext ctx, CallbackInfoReturnable<VoxelShape> cir) {
-		if (!is(BlockTags.LEAVES)) return;
 		if (ctx instanceof EntityCollisionContext ectx &&
 				ectx.getEntity() instanceof Projectile proj &&
-				proj.entityTags().contains(FDEffects.LEAF_PIERCING.key().identifier().toString())) {
+				proj.entityTags().contains(FDEffects.LEAF_PIERCING.key().identifier().toString()) &&
+                ((net.minecraft.world.level.block.state.BlockState) (Object) this).is(BlockTags.LEAVES)) {
 			cir.setReturnValue(Shapes.empty());
 		}
 	}

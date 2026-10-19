@@ -57,7 +57,7 @@ public class EffectHandlers {
 		var e = event.getEffectInstance();
 		if (e == null) return;
 		for (var old : event.getEntity().getActiveEffects()) {
-			if (old.getEffect() instanceof EffectRemovalEffect eff) {
+			if (old.getEffect().value() instanceof EffectRemovalEffect eff) {
 				if (eff.set.get().contains(e.getEffect())) {
 					event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 					return;

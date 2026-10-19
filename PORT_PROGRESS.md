@@ -46,3 +46,17 @@ Additional follow-up: native cauldron dispatchers, Create sized-fluid recipe inp
 FD recipe data generation through actual shipped recipe classes, and replacement
 of removed random patches with count/triangular-offset placements. Counts and
 spreads retained; generated resources and runtime behavior still require QA.
+
+## Runtime follow-up
+
+- `followup-15-build.log`: full build successful after runtime fixes.
+- `server-1.log`: first dedicated startup failed on the obsolete `@Shadow is(TagKey)`;
+  the method now comes from `TypedInstance`. Replaced with a normal `BlockState` call.
+- `data-5.log`: bootstrap exposed unbound tag access while vanilla builds collision caches.
+  Leaf-tag testing now happens only after identifying an affected projectile.
+- Metadata requires actual `l2library`, `l2core`, `l2harvester`, and Farmer's Delight mods.
+  `l2serial`/`l2modularblock` are library artifacts, not independently declared mod IDs.
+- Pack metadata now covers resource format 84 and data format 101.1 from the exact target jar.
+- Effect immunity checks dereference the effect holder before checking `EffectRemovalEffect`.
+- The current archived generated resources still contain legacy random patches and lack native
+  item definitions. Regeneration is in progress; successful compilation is NOT release readiness.

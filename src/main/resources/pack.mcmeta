@@ -1,8 +1,10 @@
 {
-    "pack": {
-        "description": "examplemod resources",
-        "pack_format": 9,
-        "forge:resource_pack_format": 9,
-        "forge:data_pack_format": 10
-    }
+  "pack": {
+    "description": "Fruits Delight resources",
+    "min_format": 84,
+    "max_format": [
+      101,
+      1
+    ]
+  }
 }

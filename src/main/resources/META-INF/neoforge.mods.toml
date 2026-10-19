@@ -23,7 +23,26 @@ ordering = "NONE"
 side = "BOTH"
 [[dependencies.${ mod_id }]]
 modId="farmersdelight"
-mandatory=true
+type="required"
 versionRange="${project.farmersdelight_version_range}"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.${mod_id}]]
+modId="l2core"
+type="required"
+versionRange="[26.1.2.0+20,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.${mod_id}]]
+modId="l2library"
+type="required"
+versionRange="[26.1.2.1+2,)"
+ordering="AFTER"
+side="BOTH"
+[[dependencies.${mod_id}]]
+modId="l2harvester"
+type="required"
+versionRange="[3.0.0,)"
 ordering="AFTER"
 side="BOTH"
