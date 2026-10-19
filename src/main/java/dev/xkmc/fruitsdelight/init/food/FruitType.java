@@ -23,9 +23,9 @@ public enum FruitType implements IFruitType {
 	HAMIMELON(4, 0xFFC14E, FDMelons.HAMIMELON::getSlice, List.of(new EffectFunc(MobEffects.HEALTH_BOOST, lv -> lv * 20))),
 	MELON(4, 0xC83627, () -> Items.MELON_SLICE, List.of(new EffectFunc(MobEffects.REGENERATION, lv -> lv * 40))),
 	HAWBERRY(4, 0xBF1D1D, FDTrees.HAWBERRY, List.of(new EffectFunc(FDEffects.APPETIZING, lv -> lv * 20))),
-	LYCHEE(4, 0xFFF2FC, FDTrees.LYCHEE, List.of(new EffectFunc(MobEffects.DAMAGE_BOOST, lv -> lv * 10, lv -> 2))),
+	LYCHEE(4, 0xFFF2FC, FDTrees.LYCHEE, List.of(new EffectFunc(MobEffects.STRENGTH, lv -> lv * 10, lv -> 2))),
 	MANGO(2, 0xFFB229, FDTrees.MANGO, List.of(
-			new EffectFunc(MobEffects.DAMAGE_BOOST, lv -> lv * 20, lv -> 2),
+			new EffectFunc(MobEffects.STRENGTH, lv -> lv * 20, lv -> 2),
 			new EffectFunc(FDEffects.RAGE_AURA, lv -> lv * 20)
 	)),
 	ORANGE(2, 0xF7970F, FDTrees.ORANGE, List.of(
@@ -36,11 +36,11 @@ public enum FruitType implements IFruitType {
 	PEAR(2, 0xBECB32, FDTrees.PEAR, List.of(new EffectFunc(FDEffects.LOZENGE, lv -> lv * 20))),
 	PERSIMMON(2, 0xE15F1E, FDTrees.PERSIMMON, List.of(new EffectFunc(FDEffects.ASTRINGENT, lv -> lv * 80))),
 	PINEAPPLE(4, 0xFDDC28, FDPineapple.PINEAPPLE::getSlice, List.of(
-			new EffectFunc(MobEffects.MOVEMENT_SPEED, lv -> lv * 20),
+			new EffectFunc(MobEffects.SPEED, lv -> lv * 20),
 			new EffectFunc(FDEffects.SWEETENING, lv -> lv * 20)
 	)),
 	LEMON(2, 0xFFE47A, FDBushes.LEMON, List.of(
-			new EffectFunc(MobEffects.DIG_SPEED, lv -> lv * 20),
+			new EffectFunc(MobEffects.HASTE, lv -> lv * 20),
 			new EffectFunc(FDEffects.REFRESHING, lv -> lv * 20)
 	)),
 	CRANBERRY(4, 0xCF2626, FDBushes.CRANBERRY, List.of(new EffectFunc(FDEffects.SHRINKING, lv -> lv * 80))),
@@ -82,7 +82,7 @@ public enum FruitType implements IFruitType {
 	}
 
 	public Ingredient getFruitTag() {
-		return tag == null ? Ingredient.of(fruit.get()) : Ingredient.of(tag);
+		return tag == null ? Ingredient.of(fruit.get()) : Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.getOrThrow(tag));
 	}
 
 	public Item getFruit() {

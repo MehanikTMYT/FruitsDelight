@@ -23,8 +23,8 @@ public class DurianHelmetItem extends Item {
 	}
 
 	@Override
-	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
-		if (slotId != 39) return;
+	public void inventoryTick(ItemStack stack, net.minecraft.server.level.ServerLevel level, Entity entity, @Nullable EquipmentSlot slot) {
+		if (slot != EquipmentSlot.HEAD) return;
 		if (entity instanceof LivingEntity player)
 			EffectUtil.refreshEffect(player, new MobEffectInstance(FDEffects.ALIENATING, 40
 					, 0, true, true), player);

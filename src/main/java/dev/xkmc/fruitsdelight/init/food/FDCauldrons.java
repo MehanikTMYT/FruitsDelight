@@ -42,8 +42,7 @@ public class FDCauldrons {
 		}
 		FAKE_CAULDRON = FruitsDelight.REGISTRATE.item("dummy_cauldron", Item::new)
 				.lang("Water Cauldron")
-				.model((ctx, pvd) -> CauldronRenderHandler.gui(pvd.withExistingParent(ctx.getName(), "block/water_cauldron_full")))
-				.color(() -> () -> CauldronRenderHandler::getItemColor)
+				.model(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitCauldronModels.item(ctx, pvd, true))
 				.removeTab(FruitsDelight.TAB.key())
 				.register();
 	}
@@ -54,7 +53,7 @@ public class FDCauldrons {
 
 	public static void init() {
 
-		CauldronRecipe.create(CauldronInteraction.WATER,
+		CauldronRecipe.create(net.minecraft.core.cauldron.CauldronInteractions.WATER,
 				FAKE_CAULDRON.get(),
 				FDFood.LEMON_SLICE.item.get(),
 				FDCauldronInteraction.of(state ->
@@ -73,7 +72,7 @@ public class FDCauldrons {
 			var jam = JAM[index].get();
 			var jello = JELLO[index].get();
 
-			CauldronRecipe.create(CauldronInteraction.WATER,
+			CauldronRecipe.create(net.minecraft.core.cauldron.CauldronInteractions.WATER,
 					FAKE_CAULDRON.get(),
 					type.getJam(), 3, FDCauldronInteraction.of(state ->
 							state.getValue(LayeredCauldronBlock.LEVEL) == 3 ?
@@ -83,9 +82,9 @@ public class FDCauldrons {
 			CauldronRecipe.create(LEMON.get(), type.getFruit(), 12 / level, FDCauldronInteraction.withHeat(state ->
 							fruit.defaultBlockState().setValue(fruitProp, level)),
 					fruit.asItem());
-			fruit.getInteractions().map().put(type.getFruit(), FDCauldronInteraction.withHeat(state ->
+			fruit.getInteractions().put(type.getFruit(), FDCauldronInteraction.withHeat(state ->
 					state.getValue(fruitProp) == max ? null : state.setValue(fruitProp, Math.min(max, state.getValue(fruitProp) + level))));
-			fruit.getInteractions().map().put(type.getJam(), FDCauldronInteraction.of(state ->
+			fruit.getInteractions().put(type.getJam(), FDCauldronInteraction.of(state ->
 					state.getValue(fruitProp) == max ? null : state.setValue(fruitProp, Math.min(max, state.getValue(fruitProp) + 4))));
 			CauldronRecipe.create(fruit, Items.SUGAR, 1, FDCauldronInteraction.withHeat(state ->
 							state.getValue(fruitProp) == max ? jam.defaultBlockState() : null),
@@ -112,13 +111,13 @@ public class FDCauldrons {
 
 	private static <T extends FDCauldronBlock> BlockEntry<T> simple(String id, BiFunction<BlockBehaviour.Properties, String, T> factory) {
 		return FruitsDelight.REGISTRATE.block(id, p -> factory.apply(
-						BlockBehaviour.Properties.ofFullCopy(Blocks.WATER_CAULDRON),
+						p,
 						FruitsDelight.MODID + "_" + id
-				)).blockstate((ctx, pvd) -> ctx.get().build(ctx, pvd))
+				)).initialProperties(() -> Blocks.WATER_CAULDRON).blockstate(() -> (ctx, pvd) -> ctx.get().build(ctx, pvd))
 				.loot((pvd, block) -> pvd.dropOther(block, Items.CAULDRON))
-				.color(() -> () -> CauldronRenderHandler::getBlockColor)
+				.color(() -> () -> java.util.List.of(dev.xkmc.fruitsdelight.content.client.CauldronTint.block(!id.equals("lemonade_cauldron") && !id.contains("_jam_") && !id.contains("_jello_"))))
 				.item().removeTab(FruitsDelight.TAB.key())
-				.color(() -> () -> CauldronRenderHandler::getItemColor)
+				.model(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitCauldronModels.item(ctx, pvd, false))
 				.build()
 				.lang(FDItems.toEnglishName(id))
 				.tag(BlockTags.CAULDRONS).register();

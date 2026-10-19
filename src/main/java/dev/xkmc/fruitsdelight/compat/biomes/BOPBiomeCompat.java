@@ -58,8 +58,8 @@ public class BOPBiomeCompat {
 
 	}
 
-	private static Identifier bop(String str) {
-		return Identifier.fromNamespaceAndPath("biomesoplenty", str);
+	private static net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> bop(String str) {
+		return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Identifier.fromNamespaceAndPath("biomesoplenty", str));
 	}
 
 /*

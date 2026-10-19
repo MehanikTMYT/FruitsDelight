@@ -1,6 +1,6 @@
 package dev.xkmc.fruitsdelight.init.food;
 
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.tterrag.registrate.providers.generators.RegistrateRecipeProvider;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import dev.xkmc.fruitsdelight.init.FruitsDelight;
 import dev.xkmc.fruitsdelight.init.plants.FDBushes;
@@ -52,12 +52,11 @@ public class FDCrates {
 	public FDCrates(String str, Supplier<Item> type) {
 		this.type = type;
 		String name = str + "_crate";
-		block = FruitsDelight.REGISTRATE.block(name, p -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-						.strength(2.0F, 3.0F).sound(SoundType.WOOD)))
-				.blockstate((ctx, pvd) -> pvd.simpleBlock(ctx.get(), pvd.models().cubeBottomTop(ctx.getName(),
-						pvd.modLoc("block/" + name + "_side"),
-						pvd.modLoc("block/crate_bottom"),
-						pvd.modLoc("block/" + name + "_top"))))
+		block = FruitsDelight.REGISTRATE.block(name, p -> new Block(p.strength(2.0F, 3.0F).sound(SoundType.WOOD)))
+				.initialProperties(() -> Blocks.OAK_PLANKS)
+                .blockstate(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitBlockModels.simple(ctx, pvd,
+                    "minecraft:block/cube_bottom_top", java.util.Map.of("side", "block/" + name + "_side",
+                    "bottom", "block/crate_bottom", "top", "block/" + name + "_top"), null))
 				.tag(BlockTags.MINEABLE_WITH_AXE, Tags.Blocks.STORAGE_BLOCKS)
 				.item().tag(Tags.Items.STORAGE_BLOCKS).build()
 				.simpleItem()

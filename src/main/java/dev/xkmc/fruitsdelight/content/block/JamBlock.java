@@ -43,7 +43,6 @@ public class JamBlock extends HoneyBlock {
 		return super.canStickTo(state, other);
 	}
 
-	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext level, TooltipDisplay display, Consumer<Component> list, TooltipFlag flag) {
 		list.accept(LangData.TOOLTIP_JAM.get());
 	}

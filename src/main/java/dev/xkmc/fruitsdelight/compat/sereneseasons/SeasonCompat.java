@@ -37,7 +37,7 @@ public class SeasonCompat {
 
 	public static void genItem(RegistrateItemTagsProvider pvd) {
 		for (var s : Seasons.values()) {
-			var item = pvd.addTag(s.item);
+			var item = pvd.tag(s.item);
 			for (var t : TREE.get(s)) {
 				item.add(t.getSapling().asItem());
 			}
@@ -55,7 +55,7 @@ public class SeasonCompat {
 
 	public static void genBlock(RegistrateTagsProvider.IntrinsicImpl<Block> pvd) {
 		for (var s : Seasons.values()) {
-			var block = pvd.addTag(s.block);
+			var block = pvd.tag(s.block);
 			for (var t : TREE.get(s)) {
 				block.add(t.getSapling());
 				block.add(t.getLeaves());
@@ -71,7 +71,7 @@ public class SeasonCompat {
 			}
 		}
 
-		var tag = pvd.addTag(BlockTags.create(
+		var tag = pvd.tag(BlockTags.create(
 				Identifier.parse("sereneseasons:unbreakable_infertile_crops")));
 		for (var t : FDTrees.values()) {
 			tag.add(t.getLeaves());

@@ -1,7 +1,7 @@
 package dev.xkmc.fruitsdelight.content.block;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
 import dev.xkmc.fruitsdelight.init.data.FDModConfig;
 import dev.xkmc.fruitsdelight.init.plants.Durian;
@@ -31,7 +31,6 @@ import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
@@ -211,32 +210,13 @@ public class DurianLeavesBlock extends BaseLeavesBlock implements HarvestableBlo
 		return defaultBlockState().setValue(LEAF, Leaf.BUDDING);
 	}
 
-	public void buildLeavesModel(DataGenContext<Block, ? extends BaseLeavesBlock> ctx, RegistrateBlockstateProvider pvd, String name) {
-		var leaves = pvd.models().withExistingParent(name + "_leaves", "block/leaves")
-				.texture("all", "block/" + name + "_leaves");
-		var flowers = pvd.models().withExistingParent(name + "_flowers", "block/cross")
-				.texture("cross", "block/" + name + "_flowers")
-				.renderType("cutout");
-		var small = pvd.models().getBuilder(name + "_small")
-				.parent(new ModelFile.UncheckedModelFile(pvd.modLoc("block/durian_small_base")))
-				.texture("top", pvd.modLoc("block/durian_top_small"))
-				.texture("side", pvd.modLoc("block/durian_side_small"))
-				.renderType("cutout");
-		var fruits = pvd.models().getBuilder(name + "_fruits")
-				.parent(new ModelFile.UncheckedModelFile(pvd.modLoc("block/durian_base")))
-				.texture("top", pvd.modLoc("block/durian_top"))
-				.texture("side", pvd.modLoc("block/durian_side"))
-				.renderType("cutout");
-		pvd.getMultipartBuilder(ctx.get())
-				.part().modelFile(leaves).addModel().condition(LEAF, Leaf.LEAF, Leaf.BUDDING).end()
-				.part().modelFile(flowers).addModel().condition(FRUIT, Fruit.FLOWERS).end()
-				.part().modelFile(small).addModel().condition(FRUIT, Fruit.SMALL).end()
-				.part().modelFile(fruits).addModel().condition(FRUIT, Fruit.FRUITS).end();
-	}
+	public void buildLeavesModel(DataGenContext<Block, ? extends BaseLeavesBlock> ctx, RegistrateBlockModelGenerator pvd, String name) {
+        dev.xkmc.fruitsdelight.init.data.FruitLeafModels.durian(ctx.get(), name, pvd);
+    }
 
 	public void buildLoot(RegistrateBlockLootTables pvd, Block block, Block sapling, Item fruit) {
 		var helper = new LootHelper(pvd);
-		var cond = helper.silk().or(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR)));
+		var cond = helper.silk().or(MatchTool.toolMatches(ItemPredicate.Builder.item().of(pvd.itemLookup(), Tags.Items.TOOLS_SHEAR)));
 		var leaves = LootItem.lootTableItem(block)
 				.when(helper.enumState(block, LEAF, Leaf.BARE).invert())
 				.when(cond);

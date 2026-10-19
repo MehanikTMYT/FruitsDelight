@@ -13,7 +13,7 @@ public class CyclingEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity entity, int lv) {
+	public boolean applyEffectTick(net.minecraft.server.level.ServerLevel serverLevel, LivingEntity entity, int lv) {
 		if (!(entity instanceof ServerPlayer player)) return true;
 		if (player.experienceLevel <= 1) return true;
 		if (player.takeXpDelay > 0) return true;
@@ -22,7 +22,7 @@ public class CyclingEffect extends MobEffect {
 		exp += player.getXpNeededForNextLevel();
 		player.experienceLevel++;
 		player.giveExperiencePoints(-exp);
-		ExperienceOrb.award(player.serverLevel(), player.position(), exp);
+		ExperienceOrb.award(player.level(), player.position(), exp);
 		return true;
 	}
 

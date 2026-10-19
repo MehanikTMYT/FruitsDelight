@@ -57,8 +57,8 @@ public class TerralithBiomeCompat {
 
 	}
 
-	private static Identifier tl(String str) {
-		return Identifier.fromNamespaceAndPath("terralith", str);
+	private static net.minecraft.resources.ResourceKey<net.minecraft.world.level.biome.Biome> tl(String str) {
+		return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.BIOME, Identifier.fromNamespaceAndPath("terralith", str));
 	}
 
 

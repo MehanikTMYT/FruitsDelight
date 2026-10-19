@@ -44,12 +44,12 @@ public class FDEffects {
 
 	public static final LegacyHolder<MobEffect> REFRESHING = genEffect("refreshing", () ->
 			new EffectRemovalEffect(MobEffectCategory.BENEFICIAL, FruitType.LEMON.color, List.of(
-					() -> MobEffects.DIG_SLOWDOWN
+					() -> MobEffects.MINING_FATIGUE
 			)), "Make player immune to mining fatigue");
 
 	public static final LegacyHolder<MobEffect> SWEETENING = genEffect("sweetening", () ->
 			new EffectRemovalEffect(MobEffectCategory.BENEFICIAL, FruitType.PINEAPPLE.color, List.of(
-					() -> MobEffects.MOVEMENT_SLOWDOWN
+					() -> MobEffects.SLOWNESS
 			)), "Make player immune to slowness");
 
 	public static final LegacyHolder<MobEffect> BRIGHTENING = genEffect("brightening", () ->

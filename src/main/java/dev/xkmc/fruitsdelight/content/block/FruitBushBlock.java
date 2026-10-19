@@ -61,7 +61,7 @@ public class FruitBushBlock extends BaseBushBlock implements HarvestableBlock {
 			BlockState blockstate = state.setValue(AGE, 2);
 			level.setBlock(pos, blockstate, 2);
 			level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, blockstate));
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.SUCCESS;
 		} else {
 			return InteractionResult.PASS;
 		}

@@ -30,13 +30,17 @@ public enum FoodClass {
 		this.container = container;
 	}
 
-	public Item build(@Nullable Block block, Item.Properties food, IFDFood type, FoodProperties.Builder builder) {
+	public Item build(@Nullable Block block, Item.Properties food, IFDFood type, FoodProperties.Builder builder, net.minecraft.world.item.component.Consumable.Builder consumable) {
 		if (container != null) {
 			var item = container.get();
-			builder = builder.usingConvertsTo(item);
+			food.usingConvertsTo(item);
 			food.craftRemainder(item);
 		}
-		food.food(builder.build());
+		if (this == GLASS || this == JAM) {
+            consumable.animation(ItemUseAnimation.DRINK).hasConsumeParticles(false)
+                .sound(this == JAM ? net.minecraft.sounds.SoundEvents.HONEY_DRINK : net.minecraft.sounds.SoundEvents.GENERIC_DRINK);
+        }
+        food.food(builder.build(), consumable.build());
 		return factory.build(block, food, type);
 
 	}

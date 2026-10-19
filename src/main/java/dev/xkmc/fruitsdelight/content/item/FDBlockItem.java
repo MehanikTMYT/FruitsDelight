@@ -42,15 +42,8 @@ public class FDBlockItem extends BlockItem implements IFDFoodItem {
 	}
 
 	@Override
-	public ItemUseAnimation getItemUseAnimationation(ItemStack stack) {
+	public ItemUseAnimation getUseAnimation(ItemStack stack) {
 		return anim;
-	}
-
-	@Override
-	public SoundEvent getDrinkingSound() {
-		if (food != null && food.getType() == FoodType.JAM)
-			return SoundEvents.HONEY_DRINK;
-		return SoundEvents.GENERIC_DRINK;
 	}
 
 

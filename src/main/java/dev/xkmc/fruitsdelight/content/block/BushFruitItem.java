@@ -1,7 +1,7 @@
 package dev.xkmc.fruitsdelight.content.block;
 
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -9,10 +9,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-public class BushFruitItem extends ItemNameBlockItem {
+public class BushFruitItem extends BlockItem {
 
 	public BushFruitItem(Block block, Properties properties) {
-		super(block, properties);
+		super(block, properties.useItemDescriptionPrefix());
 	}
 
 	@Override

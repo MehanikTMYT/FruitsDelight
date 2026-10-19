@@ -82,22 +82,19 @@ public enum FDTrees implements FruitPlant<FDTrees> {
 								Optional.of(configKey),
 								Optional.empty()
 						),
-								BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_SAPLING)
+								p
 						))
-				.blockstate((ctx, pvd) -> pvd.simpleBlock(ctx.get(), pvd.models()
-						.cross(ctx.getName(), pvd.modLoc("block/" + ctx.getName()))
-						.renderType("cutout")))
+				.initialProperties(() -> Blocks.OAK_SAPLING)
+				.blockstate(() -> dev.xkmc.fruitsdelight.init.data.FruitBlockModels::cross)
 				.tag(BlockTags.SAPLINGS);
 		sapling = height.sapling(saplingBuilder)
 				.tag(ItemTags.SAPLINGS).build()
 				.register();
 		pot = FruitsDelight.REGISTRATE.block("potted_" + name + "_sapling",
 						p -> new FlowerPotBlock(() -> (FlowerPotBlock) Blocks.FLOWER_POT, this::getSapling,
-								BlockBehaviour.Properties.of().instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)))
-				.blockstate((ctx, pvd) -> pvd.simpleBlock(ctx.get(), pvd.models()
-						.withExistingParent(ctx.getName(), "block/flower_pot_cross")
-						.texture("plant", pvd.modLoc("block/" + name + "_sapling"))
-						.renderType("cutout")))
+								p.instabreak().noOcclusion().pushReaction(PushReaction.DESTROY)))
+				.blockstate(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitBlockModels.simple(ctx, pvd,
+                        "minecraft:block/flower_pot_cross", java.util.Map.of("plant", "block/" + name + "_sapling"), "minecraft:cutout"))
 				.loot((pvd, block) -> pvd.add(block, pvd.createPotFlowerItemTable(getSapling())))
 				.defaultLang()
 				.register();
@@ -107,7 +104,7 @@ public enum FDTrees implements FruitPlant<FDTrees> {
 
 	FDTrees(Supplier<Block> log, FDTreeType height, int food, float sat, boolean fast, int spawn) {
 		this(log, height, name -> FruitsDelight.REGISTRATE
-				.item(name, p -> new Item(p.food(food(food, sat, fast))))
+				.item(name, p -> new Item(food(p, food, sat, fast)))
 				.transform(b -> PlantDataEntry.addFruitTags(name, b))
 				.register(), spawn);
 		genTree = true;
@@ -159,11 +156,12 @@ public enum FDTrees implements FruitPlant<FDTrees> {
 		return height.build(log.get(), getLeaves(), wild);
 	}
 
-	private static FoodProperties food(int food, float sat, boolean fast) {
+	private static Item.Properties food(Item.Properties properties, int food, float sat, boolean fast) {
 		var ans = new FoodProperties.Builder()
 				.nutrition(food).saturationModifier(sat);
-		if (fast) ans.fast();
-		return ans.build();
+		var consumable = net.minecraft.world.item.component.Consumable.builder();
+		if (fast) consumable.consumeSeconds(0.8F);
+		return properties.food(ans.build(), consumable.build());
 	}
 
 	public static void register() {

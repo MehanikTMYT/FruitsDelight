@@ -1,7 +1,7 @@
 package dev.xkmc.fruitsdelight.init.data;
 
 import com.simibubi.create.Create;
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.tterrag.registrate.providers.generators.RegistrateRecipeProvider;
 import com.tterrag.registrate.util.DataIngredient;
 import dev.xkmc.fruitsdelight.compat.create.CreateRecipeGen;
 import dev.xkmc.fruitsdelight.content.recipe.JamCraftShapelessBuilder;
@@ -28,8 +28,7 @@ import net.neoforged.neoforge.common.Tags;
 import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
 import vectorwing.farmersdelight.common.registry.ModItems;
 import vectorwing.farmersdelight.common.tag.CommonTags;
-import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
-import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
+import dev.xkmc.fruitsdelight.init.data.FruitCookingRecipes;
 
 import java.util.function.BiFunction;
 
@@ -54,21 +53,21 @@ public class RecipeGen {
 			}
 
 			{
-				CuttingBoardRecipeBuilder.cuttingRecipe(FruitType.LEMON.getFruitTag(),
-								Ingredient.of(CommonTags.Items.TOOLS_KNIFE), FDFood.LEMON_SLICE.item.get(), 4, 1)
+				FruitCookingRecipes.cutting(FruitType.LEMON.getFruitTag(),
+								Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(CommonTags.Items.TOOLS_KNIFE)), FDFood.LEMON_SLICE.item.get(), 4, 1)
 						.addResult(FDBushes.LEMON.getSeed())
 						.save(pvd, FruitsDelight.loc("cutting/lemon"));
 
-				CuttingBoardRecipeBuilder.cuttingRecipe(FruitType.ORANGE.getFruitTag(),
-								Ingredient.of(CommonTags.Items.TOOLS_KNIFE), FDFood.ORANGE_SLICE.item.get(), 4, 1)
+				FruitCookingRecipes.cutting(FruitType.ORANGE.getFruitTag(),
+								Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(CommonTags.Items.TOOLS_KNIFE)), FDFood.ORANGE_SLICE.item.get(), 4, 1)
 						.save(pvd, FruitsDelight.loc("cutting/orange"));
 
-				CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(FDBlocks.FIG_PUDDING.get()),
-								Ingredient.of(CommonTags.Items.TOOLS_KNIFE), FDFood.FIG_PUDDING_SLICE.item.get(), 4, 1)
+				FruitCookingRecipes.cutting(Ingredient.of(FDBlocks.FIG_PUDDING.get()),
+								Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(CommonTags.Items.TOOLS_KNIFE)), FDFood.FIG_PUDDING_SLICE.item.get(), 4, 1)
 						.save(pvd);
 
-				CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(FDTrees.DURIAN.getFruit()),
-								Ingredient.of(ItemTags.AXES), FDFood.DURIAN_FLESH.item.get(), 6, 1)
+				FruitCookingRecipes.cutting(Ingredient.of(FDTrees.DURIAN.getFruit()),
+								Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(ItemTags.AXES)), FDFood.DURIAN_FLESH.item.get(), 6, 1)
 						.addResult(Durian.UPPER)
 						.addResult(Durian.LOWER)
 						.addResult(FDTrees.DURIAN.getSapling())
@@ -76,10 +75,10 @@ public class RecipeGen {
 
 				pvd.singleItemUnfinished(DataIngredient.items(Durian.LOWER.get()), RecipeCategory.MISC,
 						() -> Items.BOWL, 1, 1).save(pvd,
-						FruitsDelight.loc("durian_upper_to_bowl"));
+						"fruitsdelight:durian_upper_to_bowl");
 				pvd.singleItemUnfinished(DataIngredient.items(Durian.UPPER.get()), RecipeCategory.MISC,
 						() -> Items.BOWL, 1, 1).save(pvd,
-						FruitsDelight.loc("durian_lower_to_bowl"));
+						"fruitsdelight:durian_lower_to_bowl");
 			}
 
 			{
@@ -90,20 +89,20 @@ public class RecipeGen {
 
 			{
 
-				unlock(pvd, new JamCraftShapelessBuilder(FDFood.HAWBERRY_ROLL.item, 1)::unlockedBy,
+				unlock(pvd, new JamCraftShapelessBuilder(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), FDFood.HAWBERRY_ROLL.item, 1)::unlockedBy,
 						FDFood.HAWBERRY_SHEET.item.get())
 						.requires(FDFood.HAWBERRY_SHEET.item.get())
 						.requires(TagGen.JAM)
 						.save(pvd);
 
-				unlock(pvd, new JamCraftShapelessBuilder(FDFood.MANGO_SALAD.item, 1)::unlockedBy,
+				unlock(pvd, new JamCraftShapelessBuilder(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), FDFood.MANGO_SALAD.item, 1)::unlockedBy,
 						FDFood.MANGO_SALAD.getFruit())
 						.requires(Items.BOWL)
 						.requires(FDFood.MANGO_SALAD.getFruitTag())
 						.requires(TagGen.JAM)
 						.save(pvd);
 
-				unlock(pvd, new JamCraftShapelessBuilder(FDFood.JAM_BREAD.item, 1)::unlockedBy,
+				unlock(pvd, new JamCraftShapelessBuilder(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), FDFood.JAM_BREAD.item, 1)::unlockedBy,
 						Items.BREAD)
 						.requires(Items.BREAD)
 						.requires(TagGen.JAM)
@@ -112,21 +111,21 @@ public class RecipeGen {
 
 			{
 
-				unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, FDFood.HAWBERRY_SHEET.item)::unlockedBy,
+				unlock(pvd, ShapelessRecipeBuilder.shapeless(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.HAWBERRY_SHEET.item)::unlockedBy,
 						FDFood.HAWBERRY_SHEET.getFruit())
 						.requires(FDFood.HAWBERRY_SHEET.getFruitTag(), 3)
 						.requires(Items.SUGAR)
 						.save(pvd);
 
 
-				unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, FDFood.HAWBERRY_STICK.item)::unlockedBy,
+				unlock(pvd, ShapelessRecipeBuilder.shapeless(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.HAWBERRY_STICK.item)::unlockedBy,
 						FDFood.HAWBERRY_STICK.getFruit())
 						.requires(FDFood.HAWBERRY_SHEET.getFruitTag(), 3)
 						.requires(Items.STICK)
 						.requires(Items.SUGAR, 2)
 						.save(pvd);
 
-				unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, FDFood.HAMIMELON_SHAVED_ICE.item)::unlockedBy,
+				unlock(pvd, ShapelessRecipeBuilder.shapeless(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.HAMIMELON_SHAVED_ICE.item)::unlockedBy,
 						FDFood.HAMIMELON_SHAVED_ICE.getFruit())
 						.requires(Items.GLASS_BOTTLE)
 						.requires(FDFood.HAMIMELON_SHAVED_ICE.getFruitTag(), 2)
@@ -135,21 +134,21 @@ public class RecipeGen {
 						.requires(Items.ICE)
 						.save(pvd);
 
-				unlock(pvd, ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, FDFood.PERSIMMON_COOKIE.item, 8)::unlockedBy,
+				unlock(pvd, ShapedRecipeBuilder.shaped(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.PERSIMMON_COOKIE.item, 8)::unlockedBy,
 						FDFood.PERSIMMON_COOKIE.getFruit())
 						.pattern("ABA")
 						.define('A', Items.WHEAT)
 						.define('B', FDFood.DRIED_PERSIMMON.item.get())
 						.save(pvd);
 
-				unlock(pvd, ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, FDFood.CRANBERRY_COOKIE.item, 8)::unlockedBy,
+				unlock(pvd, ShapedRecipeBuilder.shaped(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.CRANBERRY_COOKIE.item, 8)::unlockedBy,
 						FDFood.CRANBERRY_COOKIE.getFruit())
 						.pattern("ABA")
 						.define('A', Items.WHEAT)
 						.define('B', FDFood.CRANBERRY_COOKIE.getFruitTag())
 						.save(pvd);
 
-				unlock(pvd, ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, FDFood.LEMON_COOKIE.item, 8)::unlockedBy,
+				unlock(pvd, ShapedRecipeBuilder.shaped(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.LEMON_COOKIE.item, 8)::unlockedBy,
 						FDFood.LEMON_COOKIE.getFruit())
 						.pattern(" C ").pattern("ABA")
 						.define('C', Tags.Items.DRINKS_MILK)
@@ -157,14 +156,14 @@ public class RecipeGen {
 						.define('B', FDFood.LEMON_COOKIE.getFruitTag())
 						.save(pvd);
 
-				unlock(pvd, ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, FDFood.BAYBERRY_COOKIE.item, 8)::unlockedBy,
+				unlock(pvd, ShapedRecipeBuilder.shaped(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.BAYBERRY_COOKIE.item, 8)::unlockedBy,
 						FDFood.BAYBERRY_COOKIE.getFruit())
 						.pattern("ABA")
 						.define('A', Items.WHEAT)
 						.define('B', FDFood.BAYBERRY_COOKIE.getFruitTag())
 						.save(pvd);
 
-				unlock(pvd, ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, FDFood.HAMIMELON_POPSICLE.item.get(), 1)::unlockedBy,
+				unlock(pvd, ShapedRecipeBuilder.shaped(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.HAMIMELON_POPSICLE.item.get(), 1)::unlockedBy,
 						FDFood.HAMIMELON_POPSICLE.getFruit())
 						.pattern(" MM").pattern("IMM").pattern("SI ")
 						.define('I', Items.ICE)
@@ -172,7 +171,7 @@ public class RecipeGen {
 						.define('S', Items.STICK)
 						.save(pvd);
 
-				unlock(pvd, ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, FDFood.KIWI_POPSICLE.item.get(), 1)::unlockedBy,
+				unlock(pvd, ShapedRecipeBuilder.shaped(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDFood.KIWI_POPSICLE.item.get(), 1)::unlockedBy,
 						FDFood.KIWI_POPSICLE.getFruit())
 						.pattern(" MM").pattern("IMM").pattern("SI ")
 						.define('I', Items.ICE)
@@ -180,7 +179,7 @@ public class RecipeGen {
 						.define('S', Items.STICK)
 						.save(pvd);
 
-				unlock(pvd, ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, FDBlocks.FIG_PUDDING.get(), 1)::unlockedBy,
+				unlock(pvd, ShapedRecipeBuilder.shaped(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDBlocks.FIG_PUDDING.get(), 1)::unlockedBy,
 						FDFood.FIG_PUDDING_SLICE.getFruit())
 						.pattern("MSM").pattern("EJE").pattern("FDF")
 						.define('D', CommonTags.Items.FOODS_DOUGH)
@@ -191,32 +190,32 @@ public class RecipeGen {
 						.define('S', Items.SWEET_BERRIES)
 						.save(pvd);
 
-				unlock(pvd, ShapedRecipeBuilder.shaped(RecipeCategory.FOOD, FDBlocks.FIG_PUDDING.get(), 1)::unlockedBy,
+				unlock(pvd, ShapedRecipeBuilder.shaped(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, FDBlocks.FIG_PUDDING.get(), 1)::unlockedBy,
 						FDFood.FIG_PUDDING_SLICE.getFruit())
 						.pattern("FF").pattern("FF")
 						.define('F', FDFood.FIG_PUDDING_SLICE.get())
-						.save(pvd, FDBlocks.FIG_PUDDING.getId().withSuffix("_from_slice"));
+						.save(pvd, FDBlocks.FIG_PUDDING.getId().withSuffix("_from_slice").toString());
 
 			}
 
 			{
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDBlocks.PINEAPPLE_RICE.get(), 1, 200, 0.1f, Items.BOWL)
+				FruitCookingRecipes.pot(pvd, FDBlocks.PINEAPPLE_RICE.get(), 1, 200, 0.1f, Items.BOWL)
 						.addIngredient(FDPineapple.PINEAPPLE.getWholeFruit())
-						.addIngredient(Ingredient.of(CommonTags.Items.CROPS_RICE), 3)
+						.addIngredient(Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(CommonTags.Items.CROPS_RICE)), 3)
 						.addIngredient(CommonTags.Items.FOODS_CABBAGE)
 						.addIngredient(Tags.Items.EGGS)
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.MANGO_MILKSHAKE.item, 1, 200, 0.1f, Items.GLASS_BOTTLE)
+				FruitCookingRecipes.pot(pvd, FDFood.MANGO_MILKSHAKE.item, 1, 200, 0.1f, Items.GLASS_BOTTLE)
 						.addIngredient(FDFood.MANGO_MILKSHAKE.getFruitTag())
 						.addIngredient(Tags.Items.DRINKS_MILK)
 						.addIngredient(Items.SUGAR)
 						.setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.BLUEBERRY_CUSTARD.item, 1, 200, 0.1f, Items.GLASS_BOTTLE)
+				FruitCookingRecipes.pot(pvd, FDFood.BLUEBERRY_CUSTARD.item, 1, 200, 0.1f, Items.GLASS_BOTTLE)
 						.addIngredient(FDFood.BLUEBERRY_CUSTARD.getFruitTag(), 2)
 						.addIngredient(Tags.Items.DRINKS_MILK)
 						.addIngredient(Tags.Items.EGGS)
@@ -224,7 +223,7 @@ public class RecipeGen {
 						.setRecipeBookTab(CookingPotRecipeBookTab.DRINKS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.PINEAPPLE_PIE.item, 2, 200, 0.1f)
+				FruitCookingRecipes.pot(pvd, FDFood.PINEAPPLE_PIE.item, 2, 200, 0.1f)
 						.addIngredient(FDFood.PINEAPPLE_PIE.getFruitTag(), 2)
 						.addIngredient(ModItems.PIE_CRUST.get())
 						.addIngredient(Tags.Items.EGGS)
@@ -232,7 +231,7 @@ public class RecipeGen {
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.DURIAN_PIE.item, 2, 200, 0.1f)
+				FruitCookingRecipes.pot(pvd, FDFood.DURIAN_PIE.item, 2, 200, 0.1f)
 						.addIngredient(FDFood.DURIAN_PIE.getFruitTag(), 2)
 						.addIngredient(ModItems.PIE_CRUST.get())
 						.addIngredient(Tags.Items.EGGS)
@@ -240,7 +239,7 @@ public class RecipeGen {
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.LEMON_TART.item, 2, 200, 0.1f)
+				FruitCookingRecipes.pot(pvd, FDFood.LEMON_TART.item, 2, 200, 0.1f)
 						.addIngredient(FDFood.LEMON_TART.getFruitTag())
 						.addIngredient(ModItems.PIE_CRUST.get())
 						.addIngredient(Tags.Items.EGGS)
@@ -249,7 +248,7 @@ public class RecipeGen {
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.FIG_TART.item, 2, 200, 0.1f)
+				FruitCookingRecipes.pot(pvd, FDFood.FIG_TART.item, 2, 200, 0.1f)
 						.addIngredient(FDFood.FIG_TART.getFruitTag())
 						.addIngredient(ModItems.PIE_CRUST.get())
 						.addIngredient(Tags.Items.EGGS)
@@ -258,7 +257,7 @@ public class RecipeGen {
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.BLUEBERRY_MUFFIN.item, 2, 200, 0.1f)
+				FruitCookingRecipes.pot(pvd, FDFood.BLUEBERRY_MUFFIN.item, 2, 200, 0.1f)
 						.addIngredient(FDFood.BLUEBERRY_MUFFIN.getFruitTag(), 2)
 						.addIngredient(CommonTags.Items.FOODS_DOUGH)
 						.addIngredient(Tags.Items.DRINKS_MILK)
@@ -267,7 +266,7 @@ public class RecipeGen {
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.CRANBERRY_MUFFIN.item, 2, 200, 0.1f)
+				FruitCookingRecipes.pot(pvd, FDFood.CRANBERRY_MUFFIN.item, 2, 200, 0.1f)
 						.addIngredient(FDFood.CRANBERRY_MUFFIN.getFruitTag(), 2)
 						.addIngredient(CommonTags.Items.FOODS_DOUGH)
 						.addIngredient(Tags.Items.DRINKS_MILK)
@@ -276,47 +275,47 @@ public class RecipeGen {
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.ORANGE_CHICKEN.item, 1, 200, 0.1f, Items.BOWL)
+				FruitCookingRecipes.pot(pvd, FDFood.ORANGE_CHICKEN.item, 1, 200, 0.1f, Items.BOWL)
 						.addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
 						.addIngredient(FDFood.ORANGE_SLICE.item.get(), 4)
 						.addIngredient(Items.SUGAR)
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.FIG_CHICKEN_STEW.item, 1, 200, 0.1f, Items.BOWL)
+				FruitCookingRecipes.pot(pvd, FDFood.FIG_CHICKEN_STEW.item, 1, 200, 0.1f, Items.BOWL)
 						.addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
 						.addIngredient(FDFood.FIG_CHICKEN_STEW.getFruitTag(), 2)
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.ORANGE_MARINATED_PORK.item, 1, 200, 0.1f, Items.BOWL)
+				FruitCookingRecipes.pot(pvd, FDFood.ORANGE_MARINATED_PORK.item, 1, 200, 0.1f, Items.BOWL)
 						.addIngredient(CommonTags.Items.FOODS_RAW_PORK)
 						.addIngredient(FDFood.ORANGE_SLICE.item.get(), 4)
 						.addIngredient(CommonTags.Items.FOODS_CABBAGE)
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.PEAR_WITH_ROCK_SUGAR.item, 1, 200, 0.1f, Items.BOWL)
+				FruitCookingRecipes.pot(pvd, FDFood.PEAR_WITH_ROCK_SUGAR.item, 1, 200, 0.1f, Items.BOWL)
 						.addIngredient(Items.SUGAR, 4)
 						.addIngredient(FDFood.PEAR_WITH_ROCK_SUGAR.getFruitTag(), 2)
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.MANGOSTEEN_CAKE.item, 1, 200, 0.1f, Items.BOWL)
+				FruitCookingRecipes.pot(pvd, FDFood.MANGOSTEEN_CAKE.item, 1, 200, 0.1f, Items.BOWL)
 						.addIngredient(Items.WHEAT, 2)
 						.addIngredient(Items.SUGAR, 2)
 						.addIngredient(FDFood.MANGOSTEEN_CAKE.getFruitTag(), 2)
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.LYCHEE_CHICKEN.item, 1, 200, 0.1f, Items.BOWL)
+				FruitCookingRecipes.pot(pvd, FDFood.LYCHEE_CHICKEN.item, 1, 200, 0.1f, Items.BOWL)
 						.addIngredient(CommonTags.Items.FOODS_RAW_CHICKEN)
 						.addIngredient(FDFood.LYCHEE_CHICKEN.getFruitTag(), 4)
 						.addIngredient(CommonTags.Items.FOODS_CABBAGE)
 						.setRecipeBookTab(CookingPotRecipeBookTab.MEALS)
 						.save(pvd);
 
-				CookingPotRecipeBuilder.cookingPotRecipe(FDFood.PINEAPPLE_MARINATED_PORK.item, 1, 200, 0.1f, Items.BOWL)
+				FruitCookingRecipes.pot(pvd, FDFood.PINEAPPLE_MARINATED_PORK.item, 1, 200, 0.1f, Items.BOWL)
 						.addIngredient(CommonTags.Items.FOODS_RAW_PORK)
 						.addIngredient(FDFood.PINEAPPLE_MARINATED_PORK.getFruitTag(), 4)
 						.addIngredient(Items.CARROT)
@@ -333,18 +332,18 @@ public class RecipeGen {
 	}
 
 	private static void storageBlock(RegistrateRecipeProvider pvd, Item item, Block block, Item cont) {
-		unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,
+		unlock(pvd, ShapelessRecipeBuilder.shapeless(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.MISC,
 				block)::unlockedBy, item)
 				.requires(item, 8)
 				.save(pvd);
-		unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC,
+		unlock(pvd, ShapelessRecipeBuilder.shapeless(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.MISC,
 				item, 8)::unlockedBy, block.asItem())
 				.requires(block).requires(cont, 8)
 				.save(pvd);
 	}
 
 	private static void jam(RegistrateRecipeProvider pvd, FruitType type) {
-		CookingPotRecipeBuilder.cookingPotRecipe(type.getJam(), 1, 200, 0.1f, Items.GLASS_BOTTLE)
+		FruitCookingRecipes.pot(pvd, type.getJam(), 1, 200, 0.1f, Items.GLASS_BOTTLE)
 				.addIngredient(type.getFruitTag(), type.jamCost)
 				.addIngredient(Items.SUGAR)
 				.addIngredient(FDFood.LEMON_SLICE.item.get())
@@ -353,8 +352,8 @@ public class RecipeGen {
 	}
 
 	private static void smoking(RegistrateRecipeProvider pvd, FDFood food) {
-		pvd.smoking(DataIngredient.ingredient(food.getFruitTag(), food.getFruit()), RecipeCategory.FOOD, food.item, 0.1f);
-		pvd.campfire(DataIngredient.ingredient(food.getFruitTag(), food.getFruit()), RecipeCategory.FOOD, food.item, 0.1f);
+		pvd.smoking(DataIngredient.ingredient(food.getFruitTag(), food.getFruit()), RecipeCategory.FOOD, net.minecraft.world.item.crafting.CookingBookCategory.FOOD, food.item, 0.1f);
+		pvd.campfire(DataIngredient.ingredient(food.getFruitTag(), food.getFruit()), RecipeCategory.FOOD, net.minecraft.world.item.crafting.CookingBookCategory.FOOD, food.item, 0.1f);
 	}
 
 	public static <T> T unlock(RegistrateRecipeProvider pvd, BiFunction<String, Criterion<InventoryChangeTrigger.TriggerInstance>, T> func, Item item) {

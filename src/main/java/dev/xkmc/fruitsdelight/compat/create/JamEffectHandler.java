@@ -15,14 +15,14 @@ public class JamEffectHandler implements OpenPipeEffectHandler {
 
 	@Override
 	public void apply(Level level, AABB aabb, FluidStack fluid) {
-		if (fluid.getFluid() instanceof FruitFluid fruit) {
+		if (level instanceof net.minecraft.server.level.ServerLevel serverLevel && fluid.getFluid() instanceof FruitFluid fruit) {
 			List<LivingEntity> entities = level.getEntitiesOfClass(LivingEntity.class, aabb, LivingEntity::isAffectedByPotions);
 			for (LivingEntity entity : entities) {
 				for (var eff : fruit.type.eff) {
 					MobEffectInstance effectInstance = eff.getEffect(10);
 					var effect = effectInstance.getEffect().value();
 					if (effect.isInstantenous()) {
-						effect.applyInstantenousEffect(null, null, entity,
+						effect.applyInstantenousEffect(serverLevel, null, null, entity,
 								effectInstance.getAmplifier(), 1);
 					} else {
 						entity.addEffect(new MobEffectInstance(effectInstance));

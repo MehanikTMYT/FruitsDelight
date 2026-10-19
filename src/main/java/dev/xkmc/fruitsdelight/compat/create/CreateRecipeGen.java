@@ -9,9 +9,9 @@ import com.simibubi.create.content.kinetics.mixer.MixingRecipe;
 import com.simibubi.create.content.kinetics.saw.CuttingRecipe;
 import com.simibubi.create.content.processing.recipe.HeatCondition;
 import com.simibubi.create.content.processing.recipe.ProcessingRecipeBuilder;
-import com.simibubi.create.content.processing.recipe.ProcessingRecipeSerializer;
-import com.simibubi.create.foundation.fluid.FluidIngredient;
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
+import net.neoforged.neoforge.fluids.crafting.SizedFluidIngredient;
+import com.tterrag.registrate.providers.generators.RegistrateRecipeProvider;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.FluidEntry;
 import com.tterrag.registrate.util.entry.ItemProviderEntry;
@@ -49,7 +49,7 @@ public class CreateRecipeGen {
 			int cost = e.jamCost;
 
 			var b = mixing(jamFluid.getId());
-			b.withFluidIngredients(FluidIngredient.fromFluid(Fluids.WATER, 100));
+			b.withFluidIngredients(SizedFluidIngredient.of(Fluids.WATER, 100));
 			List<Ingredient> list = new ArrayList<>(List.of(
 					Ingredient.of(FDFood.LEMON_SLICE.get()), Ingredient.of(Items.SUGAR)));
 			for (int i = 0; i < cost; i++)
@@ -60,20 +60,20 @@ public class CreateRecipeGen {
 			b.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			mixing(jelloFluid.getId())
-					.withFluidIngredients(FluidIngredient.fromFluid(jamFluid.get(), 125))
+					.withFluidIngredients(SizedFluidIngredient.of(jamFluid.get(), 125))
 					.withItemIngredients(Ingredient.of(Items.SLIME_BALL))
 					.requiresHeat(HeatCondition.HEATED)
 					.output(jelloFluid.get(), 125)
 					.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			filling(jamItem.getId().withSuffix("_bread"))
-					.withFluidIngredients(FluidIngredient.fromFluid(jamFluid.get(), 125))
+					.withFluidIngredients(SizedFluidIngredient.of(jamFluid.get(), 125))
 					.withItemIngredients(Ingredient.of(Items.BREAD))
 					.output(FDFoodItem.setContent(FDFood.JAM_BREAD.get(), e))
 					.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			filling(jamItem.getId().withSuffix("_roll"))
-					.withFluidIngredients(FluidIngredient.fromFluid(jamFluid.get(), 125))
+					.withFluidIngredients(SizedFluidIngredient.of(jamFluid.get(), 125))
 					.withItemIngredients(Ingredient.of(FDFood.HAWBERRY_SHEET.get()))
 					.output(FDFoodItem.setContent(FDFood.HAWBERRY_ROLL.get(), e))
 					.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
@@ -86,7 +86,7 @@ public class CreateRecipeGen {
 			var juice = FDFluids.JUICE[e.ordinal()];
 			var builder = mixing(juice.getId());
 			if (e.type.category.waterMix) {
-				builder.withFluidIngredients(FluidIngredient.fromFluid(Fluids.WATER, 250));
+				builder.withFluidIngredients(SizedFluidIngredient.of(Fluids.WATER, 250));
 			}
 			List<Ingredient> list = new ArrayList<>(e.type.list.get());
 			for (int i = 0; i < e.fruit.jamCost; i++)
@@ -98,7 +98,7 @@ public class CreateRecipeGen {
 			builder.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			filling(e.item.getId())
-					.withFluidIngredients(FluidIngredient.fromFluid(juice.get(), 250))
+					.withFluidIngredients(SizedFluidIngredient.of(juice.get(), 250))
 					.withItemIngredients(Ingredient.of(Items.GLASS_BOTTLE))
 					.output(e.item)
 					.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
@@ -151,12 +151,12 @@ public class CreateRecipeGen {
 									 Item container) {
 
 		compacting(block.getId())
-				.withFluidIngredients(FluidIngredient.fromFluid(fluid.get(), 1000))
+				.withFluidIngredients(SizedFluidIngredient.of(fluid.get(), 1000))
 				.output(block)
 				.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 		filling(item.getId())
-				.withFluidIngredients(FluidIngredient.fromFluid(fluid.get(), 125))
+				.withFluidIngredients(SizedFluidIngredient.of(fluid.get(), 125))
 				.withItemIngredients(Ingredient.of(container))
 				.output(item)
 				.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
@@ -168,29 +168,24 @@ public class CreateRecipeGen {
 				.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 	}
 
-	private static ProcessingRecipeBuilder<MixingRecipe> mixing(Identifier id) {
-		ProcessingRecipeSerializer<MixingRecipe> ser = AllRecipeTypes.MIXING.getSerializer();
-		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
+	private static StandardProcessingRecipe.Builder<MixingRecipe> mixing(Identifier id) {
+		return new StandardProcessingRecipe.Builder<>(MixingRecipe::new, id);
 	}
 
-	private static ProcessingRecipeBuilder<CompactingRecipe> compacting(Identifier id) {
-		ProcessingRecipeSerializer<CompactingRecipe> ser = AllRecipeTypes.COMPACTING.getSerializer();
-		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
+	private static StandardProcessingRecipe.Builder<CompactingRecipe> compacting(Identifier id) {
+		return new StandardProcessingRecipe.Builder<>(CompactingRecipe::new, id);
 	}
 
-	private static ProcessingRecipeBuilder<FillingRecipe> filling(Identifier id) {
-		ProcessingRecipeSerializer<FillingRecipe> ser = AllRecipeTypes.FILLING.getSerializer();
-		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
+	private static StandardProcessingRecipe.Builder<FillingRecipe> filling(Identifier id) {
+		return new StandardProcessingRecipe.Builder<>(FillingRecipe::new, id);
 	}
 
-	private static ProcessingRecipeBuilder<EmptyingRecipe> emptying(Identifier id) {
-		ProcessingRecipeSerializer<EmptyingRecipe> ser = AllRecipeTypes.EMPTYING.getSerializer();
-		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
+	private static StandardProcessingRecipe.Builder<EmptyingRecipe> emptying(Identifier id) {
+		return new StandardProcessingRecipe.Builder<>(EmptyingRecipe::new, id);
 	}
 
-	private static ProcessingRecipeBuilder<CuttingRecipe> cutting(Identifier id) {
-		ProcessingRecipeSerializer<CuttingRecipe> ser = AllRecipeTypes.CUTTING.getSerializer();
-		return new ProcessingRecipeBuilder<>(ser.getFactory(), id);
+	private static StandardProcessingRecipe.Builder<CuttingRecipe> cutting(Identifier id) {
+		return new StandardProcessingRecipe.Builder<>(CuttingRecipe::new, id);
 	}
 
 }

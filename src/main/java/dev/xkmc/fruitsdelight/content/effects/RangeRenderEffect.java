@@ -23,14 +23,17 @@ public abstract class RangeRenderEffect extends RangeSearchEffect implements Cli
 		super(pCategory, pColor);
 	}
 
-	@Override
-	public void render(LivingEntity entity, int lv, Consumer<DelayedEntityRender> consumer) {
-		if (entity == Proxy.getClientPlayer()) return;
-		renderEffect(lv, entity);
-	}
+    @Override
+    public void render(java.util.function.Supplier<net.minecraft.client.renderer.entity.state.LivingEntityRenderState> entity,
+                       int lv, Consumer<DelayedEntityRender> consumer) {
+        var level = Minecraft.getInstance().level;
+        if (level == null || Minecraft.getInstance().isPaused()) return;
+        var state = entity.get();
+        var center = new Vec3(state.x, state.y + state.eyeHeight / 2, state.z);
+        for (int i = 0; i < getParticleCount(lv); i++) addParticle(level, center, getRange());
+    }
 
-	@OnlyIn(Dist.CLIENT)//TODO
-	@Override
+		@Override
 	public void onClientLevelRender(AbstractClientPlayer player, MobEffectInstance ins) {
 		renderEffect(ins.getAmplifier(), player);
 	}

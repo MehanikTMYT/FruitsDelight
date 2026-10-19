@@ -1,8 +1,8 @@
 package dev.xkmc.fruitsdelight.init.plants;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
+import com.tterrag.registrate.providers.generators.RegistrateRecipeProvider;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
 import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -21,9 +21,9 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.AttachedStemBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -33,7 +33,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
@@ -45,8 +44,12 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.LimitCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
+import dev.xkmc.fruitsdelight.init.data.FruitBlockModels;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import java.util.Map;
+import dev.xkmc.fruitsdelight.init.data.FruitCookingRecipes;
 
 import javax.annotation.Nullable;
 import java.util.Locale;
@@ -60,7 +63,7 @@ public enum FDMelons implements PlantDataEntry<FDMelons> {
 	private final BlockEntry<AttachedStemBlock> attachedStem;
 
 	private final ItemEntry<Item> slice;
-	private final ItemEntry<ItemNameBlockItem> seed;
+	private final ItemEntry<BlockItem> seed;
 
 	public final ResourceKey<ConfiguredFeature<?, ?>> configKey;
 	public final ResourceKey<PlacedFeature> placementKey;
@@ -78,35 +81,38 @@ public enum FDMelons implements PlantDataEntry<FDMelons> {
 		ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, FruitsDelight.loc(name + "_seeds"));
 
 		melon = FruitsDelight.REGISTRATE
-				.block(name, p -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.MELON)))
-				.blockstate(this::buildMelonModel)
+				.block(name, p -> new Block(p))
+				.initialProperties(() -> Blocks.MELON)
+                .blockstate(() -> this::buildMelonModel)
 				.loot(this::buildMelonLoot)
 				.tag(BlockTags.ENDERMAN_HOLDABLE, BlockTags.MINEABLE_WITH_AXE, BlockTags.SWORD_EFFICIENT)
 				.item().build()
 				.register();
 		stem = FruitsDelight.REGISTRATE
-				.block(name + "_stem", p -> new StemBlock(blockKey, attachKey, itemKey,
-						BlockBehaviour.Properties.ofFullCopy(Blocks.MELON_STEM)))
-				.blockstate(this::buildStemModel)
+				.block(name + "_stem", p -> new StemBlock(blockKey, attachKey, itemKey, BlockTags.SUPPORTS_MELON_STEM, BlockTags.SUPPORTS_MELON_STEM_FRUIT,
+						p))
+				.initialProperties(() -> Blocks.MELON_STEM)
+                .blockstate(() -> this::buildStemModel)
 				.loot(this::buildStemLoot)
-				.color(() -> () -> FDMelons::stemColor)
+				.color(() -> () -> java.util.List.of(net.minecraft.client.color.block.BlockTintSources.stem()))
 				.tag(BlockTags.MAINTAINS_FARMLAND, BlockTags.MINEABLE_WITH_AXE, BlockTags.SWORD_EFFICIENT)
 				.register();
 		attachedStem = FruitsDelight.REGISTRATE
-				.block("attached_" + name + "_stem", p -> new AttachedStemBlock(stemKey, blockKey, itemKey,
-						BlockBehaviour.Properties.ofFullCopy(Blocks.ATTACHED_MELON_STEM)))
-				.blockstate(this::buildAttachedStemModel)
+				.block("attached_" + name + "_stem", p -> new AttachedStemBlock(stemKey, blockKey, itemKey, BlockTags.SUPPORTS_MELON_STEM,
+						p))
+				.initialProperties(() -> Blocks.ATTACHED_MELON_STEM)
+                .blockstate(() -> this::buildAttachedStemModel)
 				.loot(this::buildAttachedStemLoot)
-				.color(() -> () -> FDMelons::attachedColor)
+				.color(() -> () -> java.util.List.of(net.minecraft.client.color.block.BlockTintSources.constant(0xE0C71C)))
 				.tag(BlockTags.MAINTAINS_FARMLAND, BlockTags.MINEABLE_WITH_AXE, BlockTags.SWORD_EFFICIENT)
 				.register();
 
 		slice = FruitsDelight.REGISTRATE
-				.item(name + "_slice", p -> new Item(p.food(food(food, sat, fast))))
+				.item(name + "_slice", p -> new Item(food(p, food, sat, fast)))
 				.register();
 
 		seed = FruitsDelight.REGISTRATE
-				.item(name + "_seeds", p -> new ItemNameBlockItem(getStem(), p))
+				.item(name + "_seeds", p -> new BlockItem(getStem(), p))
 				.register();
 
 	}
@@ -127,18 +133,16 @@ public enum FDMelons implements PlantDataEntry<FDMelons> {
 		return slice.get();
 	}
 
-	public ItemNameBlockItem getSeed() {
+	public BlockItem getSeed() {
 		return seed.get();
 	}
 
 	@Override
 	public void registerConfigs(BootstrapContext<ConfiguredFeature<?, ?>> ctx) {
-		FeatureUtils.register(ctx, configKey, Feature.RANDOM_PATCH,
-				new RandomPatchConfiguration(24, 5, 3,
-						PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(
-										BlockStateProvider.simple(getMelonBlock())),
-								BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.noFluid(),
-										BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.SAND)))));
+        dev.xkmc.fruitsdelight.init.data.FruitPatchFeatures.register(ctx, configKey,
+                getMelonBlock().defaultBlockState(), 24, 5, 3,
+                BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.noFluid(),
+                        BlockPredicate.matchesBlocks(new net.minecraft.core.BlockPos(0, -1, 0), Blocks.SAND)));
 	}
 
 	@Override
@@ -166,35 +170,28 @@ public enum FDMelons implements PlantDataEntry<FDMelons> {
 	public void genRecipe(RegistrateRecipeProvider pvd) {
 		pvd.singleItem(DataIngredient.items(getSlice()), RecipeCategory.MISC, this::getSeed, 1, 1);
 		pvd.square(DataIngredient.items(getSlice()), RecipeCategory.MISC, this::getMelonBlock, false);
-		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(getMelonBlock()),
-				Ingredient.of(TagRef.KNIFE), getSlice(), 9, 1).save(pvd);
+		FruitCookingRecipes.cutting(Ingredient.of(getMelonBlock()),
+				Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(TagRef.KNIFE)), getSlice(), 9, 1).save(pvd);
 	}
 
-	private void buildMelonModel(DataGenContext<Block, Block> ctx, RegistrateBlockstateProvider pvd) {
-		String name = name().toLowerCase(Locale.ROOT);
-		pvd.simpleBlock(ctx.get(), pvd.models().cubeColumn(ctx.getName(),
-				pvd.modLoc("block/" + name + "_side"),
-				pvd.modLoc("block/" + name + "_top")));
-	}
+    private void buildMelonModel(DataGenContext<Block, Block> ctx, RegistrateBlockModelGenerator pvd) {
+        String name = name().toLowerCase(Locale.ROOT);
+        FruitBlockModels.simple(ctx, pvd, "minecraft:block/cube_column",
+            Map.of("side", "block/" + name + "_side", "end", "block/" + name + "_top"), null);
+    }
 
-	private void buildStemModel(DataGenContext<Block, StemBlock> ctx, RegistrateBlockstateProvider pvd) {
-		String name = name().toLowerCase(Locale.ROOT);
-		pvd.getVariantBuilder(ctx.get()).forAllStates(state -> {
-			int age = state.getValue(StemBlock.AGE);
-			return ConfiguredModel.builder().modelFile(pvd.models()
-					.withExistingParent(ctx.getName() + "_stage" + age, "block/stem_growth" + age)
-					.texture("stem", pvd.modLoc("block/" + name + "_stem"))
-					.renderType("cutout")).build();
-		});
-	}
+    private void buildStemModel(DataGenContext<Block, StemBlock> ctx, RegistrateBlockModelGenerator pvd) {
+        String name = name().toLowerCase(Locale.ROOT);
+        pvd.blockStateOutput.accept(MultiVariantGenerator.dispatch(ctx.get()).with(PropertyDispatch.initial(StemBlock.AGE)
+            .generate(age -> BlockModelGenerators.plainVariant(FruitBlockModels.model(pvd, ctx.getName() + "_stage" + age,
+                "minecraft:block/stem_growth" + age, Map.of("stem", "block/" + name + "_stem"), "minecraft:cutout")))));
+    }
 
-	private void buildAttachedStemModel(DataGenContext<Block, AttachedStemBlock> ctx, RegistrateBlockstateProvider pvd) {
-		String name = name().toLowerCase(Locale.ROOT);
-		pvd.horizontalBlock(ctx.get(), pvd.models().withExistingParent(ctx.getName(), "block/stem_fruit")
-				.texture("stem", pvd.modLoc("block/" + name + "_stem"))
-				.texture("upperstem", pvd.modLoc("block/" + name + "_attached"))
-				.renderType("cutout"), 270);
-	}
+    private void buildAttachedStemModel(DataGenContext<Block, AttachedStemBlock> ctx, RegistrateBlockModelGenerator pvd) {
+        String name = name().toLowerCase(Locale.ROOT);
+        pvd.generateHorizontalBlock(ctx.get(), BlockModelGenerators.plainVariant(FruitBlockModels.model(pvd, ctx.getName(),
+            "minecraft:block/stem_fruit", Map.of("stem", "block/" + name + "_stem", "upperstem", "block/" + name + "_attached"), "minecraft:cutout")), 270);
+    }
 
 	private void buildMelonLoot(RegistrateBlockLootTables pvd, Block block) {
 		var helper = new LootHelper(pvd);
@@ -214,11 +211,12 @@ public enum FDMelons implements PlantDataEntry<FDMelons> {
 		pvd.add(block, pvd.createAttachedStemDrops(block, getSeed()));
 	}
 
-	private static FoodProperties food(int food, float sat, boolean fast) {
+	private static Item.Properties food(Item.Properties properties, int food, float sat, boolean fast) {
 		var ans = new FoodProperties.Builder()
 				.nutrition(food).saturationModifier(sat);
-		if (fast) ans.fast();
-		return ans.build();
+		var consumable = net.minecraft.world.item.component.Consumable.builder();
+		if (fast) consumable.consumeSeconds(0.8F);
+		return properties.food(ans.build(), consumable.build());
 	}
 
 	private static int stemColor(BlockState state, @Nullable BlockAndTintGetter level, @Nullable BlockPos pos, int index) {

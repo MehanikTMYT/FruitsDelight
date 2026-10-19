@@ -2,7 +2,7 @@ package dev.xkmc.fruitsdelight.content.cauldrons;
 
 import com.mojang.serialization.MapCodec;
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
 import dev.xkmc.fruitsdelight.init.data.TagRef;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.cauldron.CauldronInteraction;
@@ -23,14 +23,22 @@ import vectorwing.farmersdelight.common.tag.ModTags;
 
 public class FDCauldronBlock extends AbstractCauldronBlock {
 
-	private final CauldronInteraction.InteractionMap interactions;
+	private static final java.util.Map<String, CauldronInteraction.Dispatcher> DISPATCHERS = new java.util.LinkedHashMap<>();
+    private static final MapCodec<FDCauldronBlock> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder.mapCodec(i -> i.group(
+        propertiesCodec(), net.minecraft.core.cauldron.CauldronInteractions.CODEC.fieldOf("interactions").forGetter(b -> b.interactions)
+    ).apply(i, FDCauldronBlock::new));
+    private final CauldronInteraction.Dispatcher interactions;
 
-	private FDCauldronBlock(Properties properties, CauldronInteraction.InteractionMap interactions) {
+    public static void registerDispatchers(net.neoforged.neoforge.event.RegisterCauldronInteractionEvent.Dispatcher event) {
+        DISPATCHERS.forEach((name, dispatcher) -> event.register(dev.xkmc.fruitsdelight.init.FruitsDelight.loc(name), dispatcher));
+    }
+
+	private FDCauldronBlock(Properties properties, CauldronInteraction.Dispatcher interactions) {
 		super(properties, interactions);
 		this.interactions = interactions;
 	}
 
-	public CauldronInteraction.InteractionMap getInteractions() {
+	public CauldronInteraction.Dispatcher getInteractions() {
 		return interactions;
 	}
 
@@ -69,7 +77,7 @@ public class FDCauldronBlock extends AbstractCauldronBlock {
 	}
 
 	public FDCauldronBlock(Properties properties, String name) {
-		this(properties, CauldronInteraction.newInteractionMap(name));
+		this(properties, DISPATCHERS.computeIfAbsent(name, key -> new CauldronInteraction.Dispatcher()));
 	}
 
 	protected double getContentHeight(BlockState state) {
@@ -80,19 +88,19 @@ public class FDCauldronBlock extends AbstractCauldronBlock {
 		return true;
 	}
 
-	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-		if (entity instanceof ItemEntity item && this.isEntityInsideContent(state, pos, entity)) {
-			var action = interactions.map().get(item.getItem().getItem());
+	public void entityInside(BlockState state, Level level, BlockPos pos, Entity entity, net.minecraft.world.entity.InsideBlockEffectApplier effects, boolean precise) {
+		if (entity instanceof ItemEntity item && entity.getY() < pos.getY() + getContentHeight(state) && entity.getBoundingBox().maxY > pos.getY() + 0.25) {
+			var action = interactions.get(item.getItem());
 			if (action instanceof FDCauldronInteraction act &&
 					act.perform(state, level, pos, item.getItem())) {
 				if (!level.isClientSide()) {
-					ItemStack remain = item.getItem().getCraftingRemainingItem();
+					ItemStack remain = CauldronRecipe.craftingRemainder(item.getItem());
 					item.getItem().shrink(1);
 					if (item.getItem().isEmpty()) {
 						item.discard();
 					}
 					if (!act.result().isEmpty()) {
-						Block.popResource(level, pos, act.result().getItem().getDefaultInstance());
+						Block.popResource(level, pos, act.result().copy());
 						level.playSound(null, entity, act.sound(), SoundSource.BLOCKS, 1.0F, 1.0F);
 					}
 					if (!remain.isEmpty()) {
@@ -103,16 +111,13 @@ public class FDCauldronBlock extends AbstractCauldronBlock {
 		}
 	}
 
-	public <T extends FDCauldronBlock> void build(DataGenContext<Block, T> ctx, RegistrateBlockstateProvider pvd) {
-		pvd.simpleBlock(ctx.get(), CauldronRenderHandler.guiAndTexture(pvd.models()
-				.withExistingParent(ctx.getName(), "block/template_cauldron_full")
-				.texture("content", "minecraft:block/water_still"))
-		);
-	}
+    public <T extends FDCauldronBlock> void build(DataGenContext<Block, T> ctx, RegistrateBlockModelGenerator pvd) {
+        dev.xkmc.fruitsdelight.init.data.FruitCauldronModels.full(ctx, pvd);
+    }
 
 	@Override
 	protected MapCodec<? extends AbstractCauldronBlock> codec() {
-		return null;//TODO codec
+		return CODEC;
 	}
 
 }

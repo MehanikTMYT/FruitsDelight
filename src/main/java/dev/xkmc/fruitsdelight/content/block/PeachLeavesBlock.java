@@ -2,7 +2,7 @@ package dev.xkmc.fruitsdelight.content.block;
 
 import com.mojang.datafixers.util.Pair;
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
 import dev.xkmc.fruitsdelight.init.data.FDModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -129,10 +129,8 @@ public class PeachLeavesBlock extends PassableLeavesBlock {
 		return state.getValue(PERSISTENT);
 	}
 
-	public void buildLeavesModel(DataGenContext<Block, ? extends BaseLeavesBlock> ctx, RegistrateBlockstateProvider pvd, String name) {
-		pvd.getVariantBuilder(ctx.get())
-				.forAllStatesExcept(state -> buildModel(pvd, name, state),
-						DISTANCE, PERSISTENT, WATERLOGGED, FERTILE);
-	}
+	public void buildLeavesModel(DataGenContext<Block, ? extends BaseLeavesBlock> ctx, RegistrateBlockModelGenerator pvd, String name) {
+        dev.xkmc.fruitsdelight.init.data.FruitLeafModels.leaves(ctx.get(), name, pvd);
+    }
 
 }

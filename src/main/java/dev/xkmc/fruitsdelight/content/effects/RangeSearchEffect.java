@@ -34,7 +34,7 @@ public abstract class RangeSearchEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity entity, int amplifier) {
+	public boolean applyEffectTick(net.minecraft.server.level.ServerLevel serverLevel, LivingEntity entity, int amplifier) {
 		if (entity.level().isClientSide()) return true;
 		if (entity.tickCount % getPeriod() == 0) {
 			searchEntities(entity, amplifier);

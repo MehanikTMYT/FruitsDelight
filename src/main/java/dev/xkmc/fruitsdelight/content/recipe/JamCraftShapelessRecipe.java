@@ -6,7 +6,8 @@ import dev.xkmc.fruitsdelight.init.food.FruitType;
 import dev.xkmc.fruitsdelight.init.registrate.FDItems;
 import dev.xkmc.fruitsdelight.init.registrate.FDMiscs;
 import dev.xkmc.l2core.serial.recipe.AbstractShapelessRecipe;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
@@ -17,12 +18,12 @@ import java.util.List;
 
 public class JamCraftShapelessRecipe extends AbstractShapelessRecipe<JamCraftShapelessRecipe> {
 
-	public JamCraftShapelessRecipe(String group, ItemStack result, NonNullList<Ingredient> ingredients) {
-		super(group, result, ingredients);
+	public JamCraftShapelessRecipe(CommonInfo commonInfo, CraftingBookInfo bookInfo, ItemStackTemplate result, List<Ingredient> ingredients) {
+		super(commonInfo, bookInfo, result, ingredients);
 	}
 
 	@Override
-	public ItemStack assemble(CraftingInput cont, HolderLookup.Provider access) {
+	public ItemStack assemble(CraftingInput cont) {
 		ItemStack stack = super.assemble(cont);
 		List<FruitType> list = new ArrayList<>();
 		for (int i = 0; i < cont.size(); i++) {
@@ -34,9 +35,10 @@ public class JamCraftShapelessRecipe extends AbstractShapelessRecipe<JamCraftSha
 		return FDItems.FRUITS.set(stack, list);
 	}
 
+	@SuppressWarnings({"unchecked", "rawtypes"})
 	@Override
-	public Serializer<JamCraftShapelessRecipe> getSerializer() {
-		return FDMiscs.SHAPELESS.get();
+	public RecipeSerializer<net.minecraft.world.item.crafting.ShapelessRecipe> getSerializer() {
+		return (RecipeSerializer) FDMiscs.SHAPELESS.get();
 	}
 
 }

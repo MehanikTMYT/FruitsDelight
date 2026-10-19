@@ -10,7 +10,7 @@ import dev.xkmc.fruitsdelight.init.entries.VirtualFluidBuilder;
 import dev.xkmc.fruitsdelight.init.food.FDJuice;
 import dev.xkmc.fruitsdelight.init.food.FruitType;
 import dev.xkmc.l2core.init.reg.registrate.L2Registrate;
-import net.minecraft.Util;
+import net.minecraft.util.Util;
 import net.minecraft.resources.Identifier;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
@@ -30,10 +30,10 @@ public class FDFluids {
 		for (var e : FruitType.values()) {
 			String name = e.name().toLowerCase(Locale.ROOT);
 			JAM[e.ordinal()] = virtualFluid(name + "_jam", jam, jam,
-					(a, b, c) -> new FruitFluidType(a, b, c, e), p -> new FruitFluid(p, e))
+					a -> new FruitFluidType(a, jam, jam, e), p -> new FruitFluid(p, e))
 					.register();
 			JELLO[e.ordinal()] = virtualFluid(name + "_jello", jello, jello,
-					(a, b, c) -> new FruitFluidType(a, b, c, e), p -> new FruitFluid(p, e))
+					a -> new FruitFluidType(a, jello, jello, e), p -> new FruitFluid(p, e))
 					.lang("Melted " + FDItems.toEnglishName(name) + " Jello")
 					.register();
 		}
@@ -47,7 +47,7 @@ public class FDFluids {
 		for (var e : FDJuice.values()) {
 			String name = e.name().toLowerCase(Locale.ROOT);
 			JUICE[e.ordinal()] = virtualFluid(name, still, flow,
-					(a, b, c) -> new FruitFluidType(a, b, c, e.fruit()), p -> new FruitFluid(p, e.fruit))
+					a -> new FruitFluidType(a, still, flow, e.fruit()), p -> new FruitFluid(p, e.fruit))
 					.lang(FDItems.toEnglishName(name))
 					.register();
 		}

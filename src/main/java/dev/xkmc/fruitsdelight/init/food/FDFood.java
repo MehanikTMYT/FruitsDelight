@@ -86,7 +86,7 @@ public enum FDFood implements IFDFood {
 		this.type = food;
 		this.name = name().toLowerCase(Locale.ROOT);
 		this.item = FruitsDelight.REGISTRATE.item(name, p -> food.build(p, this, block.get()))
-				.model((ctx, pvd) -> pvd.generated(ctx))
+				.model(() -> (ctx, pvd) -> pvd.generateFlatItem(ctx.get(), net.minecraft.client.data.models.model.ModelTemplates.FLAT_ITEM))
 				.setData(ProviderType.LANG, NonNullBiConsumer.noop())
 				.tag(getTags(false, food.tags))
 				.register();

@@ -15,11 +15,11 @@ public class FDMiscs {
 
 	private static final SR<RecipeSerializer<?>> RS = SR.of(FruitsDelight.REG, BuiltInRegistries.RECIPE_SERIALIZER);
 
-	public static final Val<AbstractShapelessRecipe.Serializer<JamCraftShapelessRecipe>> SHAPELESS =
-			RS.reg("jam_craft_shapeless", () -> new AbstractShapelessRecipe.Serializer<>(JamCraftShapelessRecipe::new));
+	public static final Val<RecipeSerializer<JamCraftShapelessRecipe>> SHAPELESS =
+			RS.reg("jam_craft_shapeless", () -> AbstractShapelessRecipe.serializer(JamCraftShapelessRecipe::new));
 
-	public static final Val<AbstractShapedRecipe.Serializer<JamCraftShapedRecipe>> SHAPED =
-			RS.reg("jam_craft_shaped", () -> new AbstractShapedRecipe.Serializer<>(JamCraftShapedRecipe::new));
+	public static final Val<RecipeSerializer<JamCraftShapedRecipe>> SHAPED =
+			RS.reg("jam_craft_shaped", () -> AbstractShapedRecipe.serializer(JamCraftShapedRecipe::new));
 
 	public static void register() {
 	}

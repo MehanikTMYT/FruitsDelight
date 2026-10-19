@@ -41,7 +41,7 @@ public class FDFoodItem extends Item implements IFDFoodItem {
 		return ans;
 	}
 
-	private static Component getTooltip(MobEffectInstance eff) {
+	public static Component getTooltip(MobEffectInstance eff) {
 		MutableComponent ans = Component.translatable(eff.getDescriptionId());
 		MobEffect mobeffect = eff.getEffect().value();
 		if (eff.getAmplifier() > 0) {
@@ -57,23 +57,23 @@ public class FDFoodItem extends Item implements IFDFoodItem {
 		return ans.withStyle(mobeffect.getCategory().getTooltipFormatting());
 	}
 
-	public static void getFoodEffects(ItemStack stack, List<Component> list) {
-		var food = stack.getFoodProperties(null);
-		if (food == null) return;
-		getFoodEffects(food, list);
-	}
+    public static void getFoodEffects(ItemStack stack, java.util.function.Consumer<Component> tooltip) {
+        var consumable = effectiveConsumable(stack);
+        if (consumable == null) return;
+        for (var effect : consumable.onConsumeEffects()) {
+            if (effect instanceof net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect status) {
+                int chance = Math.round(status.probability() * 100);
+                for (var instance : status.effects()) {
+                    Component line = getTooltip(instance);
+                    tooltip.accept(chance == 100 ? line : LangData.CHANCE_EFFECT.get(line, chance));
+                }
+            }
+        }
+    }
 
-	public static void getFoodEffects(FoodProperties food, List<Component> list) {
-		for (var eff : food.effects()) {
-			int chance = Math.round(eff.probability() * 100);
-			Component ans = getTooltip(eff.effect());
-			if (chance == 100) {
-				list.add(ans);
-			} else {
-				list.add(LangData.CHANCE_EFFECT.get(ans, chance));
-			}
-		}
-	}
+    public static void getFoodEffects(ItemStack stack, List<Component> tooltip) {
+        getFoodEffects(stack, tooltip::add);
+    }
 
 	public static int color(ItemStack stack, int layer) {
 		var list = getFruits(stack);
@@ -85,36 +85,36 @@ public class FDFoodItem extends Item implements IFDFoodItem {
 		return FDItems.FRUITS.set(item.getDefaultInstance(), List.of(e));
 	}
 
-	@Override
-	public @Nullable FoodProperties getFoodProperties(ItemStack stack, @Nullable LivingEntity entity) {
-		var list = getFruits(stack);
-		if (!list.isEmpty()) {
-			var old = super.getFoodProperties(stack, entity);
-			if (old == null) return null;
-			var builder = new FoodProperties.Builder();
-			builder.nutrition(old.nutrition());
-			builder.saturationModifier(old.saturation() / old.nutrition() / 2);
-			if (old.canAlwaysEat()) builder.alwaysEdible();
-			if (old.eatSeconds() < 1) builder.fast();
-			if (food == null) return null;
-			Map<IFruitType, Integer> map = new LinkedHashMap<>();
-			map.put(food.fruit(), food.getType().effectLevel);
-			int lv = FoodType.JAM.effectLevel;
-			for (var type : list) {
-				map.compute(type, (k, v) -> v == null ? lv : v + lv);
-			}
-			for (var ent : map.entrySet()) {
-				for (var e : ent.getKey().getFruitEffects()) {
-					builder.effect(() -> e.getEffect(ent.getValue()), e.getChance(ent.getValue()));
-				}
-			}
-			for (var e : food.getEffects()) {
-				builder.effect(e::getEffect, e.chance());
-			}
-			return builder.build();
-		}
-		return super.getFoodProperties(stack, entity);
-	}
+    public static net.minecraft.world.item.component.Consumable effectiveConsumable(ItemStack stack) {
+        var original = stack.get(net.minecraft.core.component.DataComponents.CONSUMABLE);
+        var fruits = getFruits(stack);
+        if (original == null || fruits.isEmpty() || !(stack.getItem() instanceof FDFoodItem item) || item.food == null)
+            return original;
+        Map<IFruitType, Integer> levels = new LinkedHashMap<>();
+        levels.put(item.food.fruit(), item.food.getType().effectLevel);
+        for (var fruit : fruits) levels.merge(fruit, FoodType.JAM.effectLevel, Integer::sum);
+        List<net.minecraft.world.item.consume_effects.ConsumeEffect> effects = new ArrayList<>();
+        for (var effect : original.onConsumeEffects()) {
+            if (!(effect instanceof net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect)) effects.add(effect);
+        }
+        for (var entry : levels.entrySet()) {
+            for (var effect : entry.getKey().getFruitEffects()) {
+                effects.add(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(
+                    effect.getEffect(entry.getValue()), effect.getChance(entry.getValue())));
+            }
+        }
+        for (var effect : item.food.getEffects()) {
+            effects.add(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(effect.getEffect(), effect.chance()));
+        }
+        return new net.minecraft.world.item.component.Consumable(original.consumeSeconds(), original.animation(),
+            original.sound(), original.hasConsumeParticles(), effects);
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, net.minecraft.world.level.Level level, LivingEntity entity) {
+        var consumable = effectiveConsumable(stack);
+        return consumable == null ? stack : consumable.onConsume(level, entity, stack);
+    }
 
 	public final IFDFood food;
 
@@ -131,16 +131,10 @@ public class FDFoodItem extends Item implements IFDFoodItem {
 	}
 
 	@Override
-	public ItemUseAnimation getItemUseAnimationation(ItemStack stack) {
+	public ItemUseAnimation getUseAnimation(ItemStack stack) {
 		return anim;
 	}
 
-	@Override
-	public SoundEvent getDrinkingSound() {
-		if (food != null && food.getType() == FoodType.JAM)
-			return SoundEvents.HONEY_DRINK;
-		return SoundEvents.GENERIC_DRINK;
-	}
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext level, TooltipDisplay display, Consumer<Component> list, TooltipFlag flag) {
@@ -148,7 +142,7 @@ public class FDFoodItem extends Item implements IFDFoodItem {
 		if (!types.isEmpty()) {
 			list.accept(LangData.JAM_CONTENT.get());
 			for (var type : types) {
-				list.accept(type.getJam().getDescription().copy().withStyle(ChatFormatting.GRAY));
+				list.accept(type.getJam().getDefaultInstance().getHoverName().copy().withStyle(ChatFormatting.GRAY));
 			}
 		} else if (stack.is(TagGen.ALLOW_JAM)) {
 			list.accept(LangData.ALLOW_JAM.get());

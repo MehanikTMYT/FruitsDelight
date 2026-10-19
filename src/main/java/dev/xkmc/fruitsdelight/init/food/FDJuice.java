@@ -1,6 +1,6 @@
 package dev.xkmc.fruitsdelight.init.food;
 
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.tterrag.registrate.providers.generators.RegistrateRecipeProvider;
 import com.tterrag.registrate.util.entry.ItemEntry;
 import dev.xkmc.fruitsdelight.content.item.FDFoodItem;
 import dev.xkmc.fruitsdelight.init.FruitsDelight;
@@ -20,7 +20,7 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
 import org.jetbrains.annotations.Nullable;
 import vectorwing.farmersdelight.client.recipebook.CookingPotRecipeBookTab;
-import vectorwing.farmersdelight.data.builder.CookingPotRecipeBuilder;
+import dev.xkmc.fruitsdelight.init.data.FruitCookingRecipes;
 
 import java.util.List;
 import java.util.Locale;
@@ -41,7 +41,7 @@ public enum FDJuice implements IFDFood {
 	KIWI_JUICE(FruitType.KIWI, Type.JUICE),
 	BELLINI_COCKTAIL(FruitType.PEACH, Type.ICED,
 			new EffectEntry(FDEffects.HEAL_AURA, 200),
-			new EffectEntry(MobEffects.CONFUSION, 100)),
+			new EffectEntry(MobEffects.NAUSEA, 100)),
 
 	;
 
@@ -107,13 +107,13 @@ public enum FDJuice implements IFDFood {
 	public void recipe(RegistrateRecipeProvider pvd) {
 		int count = fruit.jamCost;
 		if (type.category.cook) {
-			var e = CookingPotRecipeBuilder.cookingPotRecipe(item, 1, 200, 0.1f, Items.GLASS_BOTTLE);
+			var e = FruitCookingRecipes.pot(pvd, item, 1, 200, 0.1f, Items.GLASS_BOTTLE);
 			type.list.get().forEach(e::addIngredient);
 			e.addIngredient(getFruitTag(), count);
 			e.setRecipeBookTab(CookingPotRecipeBookTab.DRINKS);
 			e.save(pvd);
 		} else {
-			var e = RecipeGen.unlock(pvd, ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, item)::unlockedBy, getFruit());
+			var e = RecipeGen.unlock(pvd, ShapelessRecipeBuilder.shapeless(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM), RecipeCategory.FOOD, item)::unlockedBy, getFruit());
 			if (type.category.waterCraft) {
 				e.requires(PotionIngredient.of(Potions.WATER));
 			}
@@ -131,7 +131,7 @@ public enum FDJuice implements IFDFood {
 		SWEETENED(Category.RINSE, () -> List.of((Ingredient.of(Items.SUGAR)))),
 		BOILED(Category.BOIL, List::of),
 		SOUP(Category.SOUP, List::of),
-		TEA(Category.BOIL, () -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(ItemTags.LEAVES))),
+		TEA(Category.BOIL, () -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.getOrThrow(ItemTags.LEAVES)))),
 		ICED(Category.COLD_COOK, () -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(Items.ICE))),
 		CHERRY(Category.BOIL, () -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(Items.CHERRY_LEAVES)));
 

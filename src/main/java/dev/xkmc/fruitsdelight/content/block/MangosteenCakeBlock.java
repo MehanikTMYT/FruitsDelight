@@ -35,15 +35,16 @@ public class MangosteenCakeBlock extends BaseCakeBlock {
 	protected void eat(Player player) {
 		player.getFoodData().eat(3, 0.6F);
 		var item = FDFood.MANGOSTEEN_CAKE.item.get();
-		var food = item.getFoodProperties(item.getDefaultInstance(), player);
-		if (food == null || player.level().isClientSide()) return;
-		for (var e : food.effects()) {
-			var ins = e.effect();
-			var f = e.probability();
-			if (player.level().getRandom().nextDouble() < f) {
-				player.addEffect(new MobEffectInstance(ins.getEffect(), ins.getDuration() / 3, ins.getAmplifier()));
-			}
-		}
+        var consumable = item.getDefaultInstance().get(net.minecraft.core.component.DataComponents.CONSUMABLE);
+        if (consumable == null || player.level().isClientSide()) return;
+        for (var effect : consumable.onConsumeEffects()) {
+            if (effect instanceof net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect status) {
+                if (player.level().getRandom().nextDouble() < status.probability()) {
+                    for (var instance : status.effects()) player.addEffect(new MobEffectInstance(
+                        instance.getEffect(), instance.getDuration() / 3, instance.getAmplifier()));
+                }
+            }
+        }
 	}
 
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

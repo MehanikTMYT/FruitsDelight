@@ -12,7 +12,7 @@ import dev.xkmc.fruitsdelight.init.FruitsDelight;
 import dev.xkmc.l2core.init.reg.registrate.L2Registrate;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
@@ -73,7 +73,7 @@ public enum FDTreeType {
 		} else if (flowers == 100) {
 			state = BlockStateProvider.simple(flower);
 		} else {
-			state = new WeightedStateProvider(SimpleWeightedRandomList.<BlockState>builder()
+			state = new WeightedStateProvider(WeightedList.<BlockState>builder()
 					.add(leaf, 100 - flowers).add(flower, flowers).build());
 		}
 		return new TreeConfiguration.TreeConfigurationBuilder(
@@ -84,8 +84,9 @@ public enum FDTreeType {
 
 	public BlockEntry<? extends BaseLeavesBlock> buildLeave(String name, FDTrees tree) {
 		return FruitsDelight.REGISTRATE
-				.block(name + "_leaves", p -> block.apply(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES)))
-				.blockstate((ctx, pvd) -> ctx.get().buildLeavesModel(ctx, pvd, name))
+				.block(name + "_leaves", block)
+				.initialProperties(() -> Blocks.OAK_LEAVES)
+				.blockstate(() -> (ctx, pvd) -> ctx.get().buildLeavesModel(ctx, pvd, name))
 				.loot((pvd, block) -> block.buildLoot(pvd, block, tree.getSapling(), tree.getFruit()))
 				.tag(BlockTags.LEAVES, BlockTags.MINEABLE_WITH_HOE)
 				.item().tag(ItemTags.LEAVES).build()
@@ -95,6 +96,6 @@ public enum FDTreeType {
 	public ItemBuilder<? extends BlockItem, BlockBuilder<SaplingBlock, L2Registrate>> sapling(
 			BlockBuilder<SaplingBlock, L2Registrate> builder) {
 		if (this == DURIAN) return Durian.sapling(builder);
-		return builder.item().model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("block/" + ctx.getName())));
+		return builder.item().model(() -> (ctx, pvd) -> pvd.generateFlatItem(ctx.get(), pvd.modBlockTexture(ctx.getName())));
 	}
 }

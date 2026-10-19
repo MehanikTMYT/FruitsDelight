@@ -29,24 +29,24 @@ public class TagGen {
 	public static final TagKey<Item> JELLO = ItemTags.create(FruitsDelight.loc("jello"));
 
 	public static void onEffectTagGen(RegistrateTagsProvider.IntrinsicImpl<MobEffect> pvd) {
-		pvd.addTag(L2TagGen.TRACKED_EFFECTS).add(
-				FDEffects.HEAL_AURA.key(),
-				FDEffects.RAGE_AURA.key(),
-				FDEffects.ALIENATING.key()
+		pvd.tag(L2TagGen.TRACKED_EFFECTS).add(
+				FDEffects.HEAL_AURA.get(),
+				FDEffects.RAGE_AURA.get(),
+				FDEffects.ALIENATING.get()
 		);
 	}
 
 	public static void onBlockTagGen(RegistrateTagsProvider.IntrinsicImpl<Block> pvd) {
-		pvd.addTag(PINEAPPLE_GROW).add(Blocks.SAND, Blocks.RED_SAND, Blocks.COARSE_DIRT);
+		pvd.tag(PINEAPPLE_GROW).add(Blocks.SAND, Blocks.RED_SAND, Blocks.COARSE_DIRT);
 		SeasonCompat.genBlock(pvd);
 	}
 
 	public static void onItemTagGen(RegistrateItemTagsProvider pvd) {
-		pvd.addTag(Tags.Items.FOODS_BERRY)
+		pvd.tag(Tags.Items.FOODS_BERRY)
 				.add(FDBushes.BLUEBERRY.getFruit(), FDBushes.CRANBERRY.getFruit());
 		SeasonCompat.genItem(pvd);
-		pvd.addTag(DietTagGen.GRAINS.tag).add(FDFood.MANGOSTEEN_CAKE.item.get());
-		pvd.addTag(DietTagGen.SUGARS.tag).add(FDFood.PEAR_WITH_ROCK_SUGAR.get());
+		pvd.tag(DietTagGen.GRAINS.tag).add(FDFood.MANGOSTEEN_CAKE.item.get());
+		pvd.tag(DietTagGen.SUGARS.tag).add(FDFood.PEAR_WITH_ROCK_SUGAR.get());
 	}
 
 }

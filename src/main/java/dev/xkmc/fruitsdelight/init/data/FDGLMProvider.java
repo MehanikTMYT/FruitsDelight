@@ -34,7 +34,7 @@ public class FDGLMProvider extends GlobalLootModifierProvider {
 	@Override
 	protected void start() {
 		add(FDTrees.DURIAN.getSapling().asItem(), 0.05,
-				LootTableIdCondition.builder(BuiltInLootTables.SNIFFER_DIGGING.location()).build());
+				LootTableIdCondition.builder(BuiltInLootTables.SNIFFER_DIGGING.identifier()).build());
 	}
 
 	private void add(Item item, double chance, LootItemCondition... conds) {

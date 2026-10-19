@@ -16,7 +16,8 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.InvertedLootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
+import dev.xkmc.fruitsdelight.init.data.FruitBlockModels;
+import java.util.Map;
 import vectorwing.farmersdelight.common.block.FeastBlock;
 
 import java.util.Locale;
@@ -33,16 +34,12 @@ public class FDBlocks {
 	static {
 
 		PINEAPPLE_RICE = FruitsDelight.REGISTRATE.block("pineapple_fried_rice",
-						p -> new PineappleRiceBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.YELLOW_WOOL),
+						p -> new PineappleRiceBlock(p,
 								FDFood.BOWL_OF_PINEAPPLE_FRIED_RICE.item, true))
-				.blockstate((ctx, pvd) -> pvd.horizontalBlock(ctx.get(), state -> {
-					int serve = state.getValue(FeastBlock.SERVINGS);
-					String suffix = serve == 4 ? "" : ("_" + (4 - serve));
-					return pvd.models().getBuilder(ctx.getName() + suffix)
-							.parent(new ModelFile.UncheckedModelFile(pvd.modLoc("block/fried_rice_base" + suffix)))
-							.texture("food", "block/" + ctx.getName());
-				}))
-				.item().model((ctx, pvd) -> pvd.generated(ctx)).build()
+				.initialProperties(() -> Blocks.YELLOW_WOOL)
+                .blockstate(() -> (ctx, pvd) -> FruitBlockModels.servings(ctx, pvd, FeastBlock.SERVINGS,
+                    "fruitsdelight:block/fried_rice_base", value -> value == 4 ? "" : "_" + (4 - value), Map.of("food", "block/" + ctx.getName()), null))
+				.item().defaultModel().build()
 				.loot((pvd, block) -> pvd.add(block, LootTable.lootTable()
 						.withPool(LootPool.lootPool().add(LootItem.lootTableItem(block.asItem())
 								.when(ExplosionCondition.survivesExplosion())
@@ -53,15 +50,10 @@ public class FDBlocks {
 				.register();
 
 		MANGOSTEEN_CAKE = FruitsDelight.REGISTRATE.block("mangosteen_cake",
-						p -> new MangosteenCakeBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHITE_WOOL)))
-				.blockstate((ctx, pvd) -> pvd.horizontalBlock(ctx.get(), state -> {
-					int serve = state.getValue(MangosteenCakeBlock.BITES);
-					String suffix = "_" + serve;
-					return pvd.models().getBuilder(ctx.getName() + suffix)
-							.parent(new ModelFile.UncheckedModelFile(pvd.modLoc("block/mangosteen_cake_base" + suffix)))
-							.texture("cake", "block/" + ctx.getName() + "_cake")
-							.texture("base", "block/" + ctx.getName() + "_base");
-				}))
+						p -> new MangosteenCakeBlock(p))
+				.initialProperties(() -> Blocks.WHITE_WOOL)
+                .blockstate(() -> (ctx, pvd) -> FruitBlockModels.servings(ctx, pvd, MangosteenCakeBlock.BITES,
+                    "fruitsdelight:block/mangosteen_cake_base", value -> "_" + value, Map.of("cake", "block/" + ctx.getName() + "_cake", "base", "block/" + ctx.getName() + "_base"), null))
 				.loot((pvd, block) -> pvd.add(block, LootTable.lootTable()
 						.withPool(LootPool.lootPool().add(LootItem.lootTableItem(block.asItem())
 								.when(ExplosionCondition.survivesExplosion())
@@ -72,17 +64,11 @@ public class FDBlocks {
 				.register();
 
 		FIG_PUDDING = FruitsDelight.REGISTRATE.block("fig_pudding",
-						p -> new FigPuddingBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.BROWN_WOOL)))
-				.blockstate((ctx, pvd) -> pvd.horizontalBlock(ctx.get(), state -> {
-					int serve = state.getValue(FigPuddingBlock.BITES);
-					String suffix = "_" + serve;
-					return pvd.models().getBuilder(ctx.getName() + suffix)
-							.parent(new ModelFile.UncheckedModelFile(pvd.modLoc("block/fig_pudding_base" + suffix)))
-							.texture("top", "block/" + ctx.getName() + "_top")
-							.texture("bottom", "block/" + ctx.getName() + "_bottom")
-							.renderType("cutout");
-				}))
-				.item().model((ctx, pvd) -> pvd.generated(ctx)).build()
+						p -> new FigPuddingBlock(p))
+				.initialProperties(() -> Blocks.BROWN_WOOL)
+                .blockstate(() -> (ctx, pvd) -> FruitBlockModels.servings(ctx, pvd, FigPuddingBlock.BITES,
+                    "fruitsdelight:block/fig_pudding_base", value -> "_" + value, Map.of("top", "block/" + ctx.getName() + "_top", "bottom", "block/" + ctx.getName() + "_bottom"), "minecraft:cutout"))
+				.item().defaultModel().build()
 				.loot((pvd, block) -> pvd.add(block, LootTable.lootTable()
 						.withPool(LootPool.lootPool().add(LootItem.lootTableItem(block.asItem())
 								.when(ExplosionCondition.survivesExplosion())
@@ -98,15 +84,14 @@ public class FDBlocks {
 			FruitType type = FruitType.values()[i];
 			String name = type.name().toLowerCase(Locale.ROOT);
 			JAM[i] = FruitsDelight.REGISTRATE.block(name + "_jam_block", p ->
-							new JamBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.HONEY_BLOCK), type))
-					.blockstate((ctx, pvd) -> pvd.simpleBlock(ctx.get(), pvd.models()
-							.withExistingParent(ctx.getName(), pvd.modLoc("block/tinted"))
-							.texture("all", pvd.modLoc("block/jam"))
-							.renderType("translucent")))
+							new JamBlock(p, type))
+					.initialProperties(() -> Blocks.HONEY_BLOCK)
+                    .blockstate(() -> (ctx, pvd) -> FruitBlockModels.simple(ctx, pvd,
+                        "fruitsdelight:block/tinted", Map.of("all", "block/jam"), "minecraft:translucent"))
 					.lang(FDItems.toEnglishName(name) + " Jam Block")
-					.color(() -> () -> (s, l, p, x) -> type.color)
-					.item()
-					.color(() -> () -> (s, x) -> type.color)
+					.color(() -> () -> java.util.List.of(net.minecraft.client.color.block.BlockTintSources.constant(type.color)))
+					.item(dev.xkmc.fruitsdelight.content.item.FruitBlockItem::new)
+                    .model(() -> (ctx, pvd) -> pvd.generateTintedModel(ctx.get(), pvd.modLoc("block/" + ctx.getName()), new net.minecraft.client.color.item.Constant(type.color)))
 					.build()
 					.register();
 		}
@@ -116,14 +101,13 @@ public class FDBlocks {
 			FruitType type = FruitType.values()[i];
 			String name = type.name().toLowerCase(Locale.ROOT);
 			JELLO[i] = FruitsDelight.REGISTRATE.block(name + "_jello_block", p ->
-							new JelloBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SLIME_BLOCK), type))
-					.blockstate((ctx, pvd) -> pvd.simpleBlock(ctx.get(), pvd.models()
-							.withExistingParent(ctx.getName(), pvd.modLoc("block/tinted"))
-							.texture("all", pvd.modLoc("block/jello"))
-							.renderType("translucent")))
-					.color(() -> () -> (s, l, p, x) -> type.color)
-					.item()
-					.color(() -> () -> (s, x) -> type.color)
+							new JelloBlock(p, type))
+					.initialProperties(() -> Blocks.SLIME_BLOCK)
+                    .blockstate(() -> (ctx, pvd) -> FruitBlockModels.simple(ctx, pvd,
+                        "fruitsdelight:block/tinted", Map.of("all", "block/jello"), "minecraft:translucent"))
+					.color(() -> () -> java.util.List.of(net.minecraft.client.color.block.BlockTintSources.constant(type.color)))
+					.item(dev.xkmc.fruitsdelight.content.item.FruitBlockItem::new)
+                    .model(() -> (ctx, pvd) -> pvd.generateTintedModel(ctx.get(), pvd.modLoc("block/" + ctx.getName()), new net.minecraft.client.color.item.Constant(type.color)))
 					.build()
 					.register();
 		}

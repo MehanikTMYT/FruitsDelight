@@ -2,7 +2,7 @@ package dev.xkmc.fruitsdelight.init.plants;
 
 import com.tterrag.registrate.builders.ItemBuilder;
 import com.tterrag.registrate.providers.RegistrateDataMapProvider;
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.tterrag.registrate.providers.generators.RegistrateRecipeProvider;
 import dev.xkmc.fruitsdelight.compat.diet.DietTagGen;
 import dev.xkmc.l2core.init.reg.registrate.L2Registrate;
 import net.minecraft.core.registries.BuiltInRegistries;

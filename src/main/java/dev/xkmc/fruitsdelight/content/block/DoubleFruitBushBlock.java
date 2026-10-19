@@ -77,7 +77,7 @@ public class DoubleFruitBushBlock extends DoubleBushBlock implements Harvestable
 						1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
 				setGrowth(level, pos, 2, 2);
 			}
-			return InteractionResult.sidedSuccess(level.isClientSide());
+			return InteractionResult.SUCCESS;
 		} else {
 			return InteractionResult.PASS;
 		}

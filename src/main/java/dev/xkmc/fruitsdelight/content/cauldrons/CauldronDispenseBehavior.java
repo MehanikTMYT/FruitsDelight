@@ -20,12 +20,12 @@ public class CauldronDispenseBehavior extends DefaultDispenseItemBehavior {
 		BlockState state = level.getBlockState(pos);
 		if (state.getBlock() instanceof AbstractCauldronBlock cauldronBlock) {
 			var interactions = ((AbstractCauldronBlockAccessor) cauldronBlock).getInteractions();
-			if (interactions.map().get(stack.getItem()) instanceof FDCauldronInteraction action) {
+			if (interactions.get(stack) instanceof FDCauldronInteraction action) {
 				if (action.perform(state, level, pos, stack)) {
-					ItemStack remain = stack.getCraftingRemainingItem();
+					ItemStack remain = CauldronRecipe.craftingRemainder(stack);
 					stack.shrink(1);
 					if (!action.result().isEmpty()) {
-						Block.popResource(level, pos, action.result().getItem().getDefaultInstance());
+						Block.popResource(level, pos, action.result().copy());
 					}
 					if (!remain.isEmpty()) {
 						Block.popResource(level, pos, remain);

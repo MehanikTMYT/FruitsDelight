@@ -14,13 +14,10 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
-import net.neoforged.neoforge.client.model.generators.loaders.SeparateTransformsModelBuilder;
 
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
@@ -33,39 +30,25 @@ public class Durian {
 
 	public static Supplier<Item> buildItem(String s) {
 		FRUIT = FruitsDelight.REGISTRATE.block(s, p ->
-						new DurianBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_WOOD).noOcclusion()))
-				.blockstate((ctx, pvd) -> pvd.simpleBlock(ctx.get(), pvd.models().getBuilder(ctx.getName())
-						.parent(new ModelFile.UncheckedModelFile(pvd.modLoc("block/durian_base")))
-						.texture("top", pvd.modLoc("block/durian_top"))
-						.texture("side", pvd.modLoc("block/durian_side"))
-						.renderType("cutout")
-				)).tag(BlockTags.MINEABLE_WITH_AXE)
+						new DurianBlock(p.noOcclusion()))
+				.initialProperties(() -> Blocks.OAK_WOOD)
+                .blockstate(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitBlockModels.simple(ctx, pvd,
+                    "fruitsdelight:block/durian_base", java.util.Map.of("top", "block/durian_top", "side", "block/durian_side"), "minecraft:cutout")).tag(BlockTags.MINEABLE_WITH_AXE)
 				.simpleItem().register();
 		UPPER = FruitsDelight.REGISTRATE.item("durian_helmet", DurianHelmetItem::new)
-				.model((ctx, pvd) -> pvd.getBuilder(ctx.getName())
-						.guiLight(BlockModel.GuiLight.FRONT)
-						.customLoader(SeparateTransformsModelBuilder::begin)
-						.base(new ItemModelBuilder(null, pvd.existingFileHelper)
-								.parent(new ModelFile.UncheckedModelFile("item/generated"))
-								.texture("layer0", pvd.modLoc("item/durian_helmet")))
-						.perspective(ItemDisplayContext.HEAD,
-								new ItemModelBuilder(null, pvd.existingFileHelper)
-										.parent(new ModelFile.UncheckedModelFile(pvd.modLoc("item/durian_helmet_base")))
-										.texture("upper", pvd.modLoc("item/durian_helmet_side"))
-										.texture("inner", pvd.modLoc("item/durian_helmet_inner"))
-										.texture("top", pvd.modLoc("block/durian_top"))
-						))
+				.model(() -> dev.xkmc.fruitsdelight.init.data.FruitItemModels::helmet)
 				.register();
 		LOWER = FruitsDelight.REGISTRATE.item("durian_shell", Item::new)
-				.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/durian_shell")))
+				.model(() -> (ctx, pvd) -> pvd.generateFlatItem(ctx.get(), pvd.modItemTexture("durian_shell")))
 				.register();
 		return FRUIT::asItem;
 	}
 
 	public static ItemBuilder<? extends BlockItem, BlockBuilder<SaplingBlock, L2Registrate>> sapling(
 			BlockBuilder<SaplingBlock, L2Registrate> builder) {
-		return builder.item(ItemNameBlockItem::new)
-				.model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("item/durian_seed")))
+		return builder.item(BlockItem::new)
+				.properties(p -> p.useItemDescriptionPrefix())
+                .model(() -> (ctx, pvd) -> pvd.generateFlatItem(ctx.get(), pvd.modItemTexture("durian_seed")))
 				.lang("Durian Seed");
 	}
 

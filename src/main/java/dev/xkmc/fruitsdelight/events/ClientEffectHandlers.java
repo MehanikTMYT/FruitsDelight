@@ -21,7 +21,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 @EventBusSubscriber(value = Dist.CLIENT, modid = FruitsDelight.MODID)
 public class ClientEffectHandlers {
 	public static void suspiciousBlockAnimate(BlockState state, Level level, BlockPos pos, RandomSource random) {
-		var player = Proxy.getClientPlayer();
+		var player = net.minecraft.client.Minecraft.getInstance().player;
 		if (player == null) return;
 		if (!player.hasEffect(FDEffects.SUSPICIOUS_SMELL.holder())) return;
 		BlockState curState = state;
@@ -38,7 +38,7 @@ public class ClientEffectHandlers {
 					double d0 = curPos.getX() + random.nextDouble();
 					double d1 = curPos.getY() + 0.2D;
 					double d2 = curPos.getZ() + random.nextDouble();
-					level.addParticle(ParticleTypes.EFFECT, d0, d1, d2, 0, 0, 0);
+					level.addParticle(net.minecraft.core.particles.SpellParticleOption.create(ParticleTypes.EFFECT, -1, 1.0F), d0, d1, d2, 0, 0, 0);
 				}
 
 				break;
@@ -54,10 +54,10 @@ public class ClientEffectHandlers {
 		if (entity == null || !entity.hasEffect(FDEffects.SUSPICIOUS_SMELL.holder())) return;
 		ItemStack stack = event.getItemStack();
 		if (!stack.is(Items.SUSPICIOUS_STEW)) return;
-		FoodProperties food = stack.getFoodProperties(entity);
-		if (food != null && !food.effects().isEmpty()) {
-			FDFoodItem.getFoodEffects(food, event.getToolTip());
-		}
+        var stew = stack.get(net.minecraft.core.component.DataComponents.SUSPICIOUS_STEW_EFFECTS);
+        if (stew != null) {
+            for (var effect : stew.effects()) event.getToolTip().add(FDFoodItem.getTooltip(effect.createEffectInstance()));
+        }
 	}
 
 }

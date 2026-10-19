@@ -22,14 +22,14 @@ public class ReplaceItemLootModifier extends LootModifier {
 	private final double chance;
 	private final Item item;
 
-	private ReplaceItemLootModifier(LootItemCondition[] conditionsIn, double chance, Item item) {
-		super(conditionsIn);
+	private ReplaceItemLootModifier(LootItemCondition[] conditionsIn, int priority, double chance, Item item) {
+		super(conditionsIn, priority);
 		this.chance = chance;
 		this.item = item;
 	}
 
 	public ReplaceItemLootModifier(double chance, Item item, LootItemCondition... conditionsIn) {
-		super(conditionsIn);
+		super(conditionsIn, 0);
 		this.chance = chance;
 		this.item = item;
 	}

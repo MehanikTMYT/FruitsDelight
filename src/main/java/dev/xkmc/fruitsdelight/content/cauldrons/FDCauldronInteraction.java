@@ -42,7 +42,7 @@ public record FDCauldronInteraction(SimpleInteraction action, ItemStack result,
 	public InteractionResult interact(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, ItemStack stack) {
 		if (perform(state, level, pos, stack)) {
 			if (!level.isClientSide()) {
-				ItemStack remain = stack.getCraftingRemainingItem();
+				ItemStack remain = CauldronRecipe.craftingRemainder(stack);
 				if (!player.getAbilities().instabuild)
 					stack.shrink(1);
 				if (!result.isEmpty()) {
@@ -55,7 +55,7 @@ public record FDCauldronInteraction(SimpleInteraction action, ItemStack result,
 			}
 			return InteractionResult.CONSUME;
 		}
-		return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	public boolean perform(BlockState state, Level level, BlockPos pos, ItemStack stack) {

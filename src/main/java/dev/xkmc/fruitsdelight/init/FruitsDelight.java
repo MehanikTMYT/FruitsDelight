@@ -84,6 +84,11 @@ public class FruitsDelight {
 		});
 	}
 
+    @SubscribeEvent
+    public static void cauldronDispatchers(net.neoforged.neoforge.event.RegisterCauldronInteractionEvent.Dispatcher event) {
+        dev.xkmc.fruitsdelight.content.cauldrons.FDCauldronBlock.registerDispatchers(event);
+    }
+
 	@SubscribeEvent
 	public static void onCauldronRegistration(RegisterCauldronFluidContentEvent event) {
 		for (var e : FruitType.values()) {
@@ -93,7 +98,7 @@ public class FruitsDelight {
 	}
 
 	@SubscribeEvent(priority = EventPriority.HIGH)
-	public static void gatherData(GatherDataEvent event) {
+	public static void gatherData(GatherDataEvent.Client event) {
 		REGISTRATE.addDataGenerator(ProviderType.BLOCK_TAGS, TagGen::onBlockTagGen);
 		REGISTRATE.addDataGenerator(ProviderType.ITEM_TAGS, TagGen::onItemTagGen);
 		REGISTRATE.addDataGenerator(L2TagGen.EFF_TAGS, TagGen::onEffectTagGen);
@@ -106,13 +111,12 @@ public class FruitsDelight {
 		init.add(NeoForgeRegistries.Keys.BIOME_MODIFIERS, FDDatapackRegistriesGen::registerBiomeModifiers);
 
 
-		boolean server = event.includeServer();
+		boolean server = true;
 		var gen = event.getGenerator();
 		PackOutput output = gen.getPackOutput();
 		var pvd = event.getLookupProvider();
-		var helper = event.getExistingFileHelper();
-		gen.addProvider(server, new FDConfigGen(gen, pvd));
-		gen.addProvider(server, new FDBiomeTagsProvider(output, pvd, helper));
+		// Cuisine Delight config generation awaits its target API (src/disabled).
+		gen.addProvider(server, new FDBiomeTagsProvider(output, pvd));
 		gen.addProvider(server, new FDGLMProvider(output, pvd));
 	}
 

@@ -6,7 +6,7 @@ import dev.xkmc.fruitsdelight.init.registrate.FDEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.vehicle.Boat;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUseAnimation;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -78,9 +78,9 @@ public class EffectHandlers {
 	}
 
 	public static boolean isEatOrDrink(LivingEntity le, ItemStack stack) {
-		if (stack.getFoodProperties(le) == null) return true;
+		if (stack.get(net.minecraft.core.component.DataComponents.FOOD) == null) return true;
 		try {
-			var anim = stack.getItemUseAnimationation();
+			var anim = stack.getUseAnimation();
 			if (anim == ItemUseAnimation.EAT || anim == ItemUseAnimation.DRINK) return true;
 		} catch (Exception ignored) {
 
@@ -95,7 +95,7 @@ public class EffectHandlers {
 		return ans;
 	}
 
-	public static float getBoatFriction(Boat boat, float ans) {
+	public static float getBoatFriction(AbstractBoat boat, float ans) {
 		for (var e : boat.getPassengers()) {
 			if (e instanceof LivingEntity le && le.hasEffect(FDEffects.SLIDING)) {
 				return Math.max(0.98f, ans);

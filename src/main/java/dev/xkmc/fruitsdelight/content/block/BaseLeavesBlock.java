@@ -1,12 +1,12 @@
 package dev.xkmc.fruitsdelight.content.block;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
 import dev.xkmc.fruitsdelight.init.data.FDModConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.util.random.SimpleWeightedRandomList;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.FallingBlockEntity;
@@ -16,7 +16,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.LeavesBlock;
+import net.minecraft.world.level.block.TintedParticleLeavesBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
@@ -27,10 +27,10 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Predicate;
 
-public abstract class BaseLeavesBlock extends LeavesBlock {
+public abstract class BaseLeavesBlock extends TintedParticleLeavesBlock {
 
 	public BaseLeavesBlock(Properties props) {
-		super(props);
+		super(0.0F, props);
 	}
 
 	protected boolean canPassThrough(@Nullable Entity e) {
@@ -47,7 +47,7 @@ public abstract class BaseLeavesBlock extends LeavesBlock {
 	}
 
 	@Override
-	public void entityInside(BlockState pState, Level pLevel, BlockPos pPos, Entity pEntity) {
+	public void entityInside(BlockState pState, Level pLevel, BlockPos pPos, Entity pEntity, net.minecraft.world.entity.InsideBlockEffectApplier effectApplier, boolean isPrecise) {
 		if (pState.getValue(PERSISTENT)) return;
 		doClick(pLevel, pPos, pState);
 	}
@@ -58,7 +58,7 @@ public abstract class BaseLeavesBlock extends LeavesBlock {
 	protected BlockPos findNextFlowerTarget(Level level, BlockPos pos, Predicate<BlockState> pred) {
 		if (FDModConfig.SERVER.flowerDecayChance.get() > level.getRandom().nextDouble())
 			return null;
-		var builder = SimpleWeightedRandomList.<BlockPos>builder();
+		var builder = WeightedList.<BlockPos>builder();
 		for (var e : Direction.values()) {
 			var ipos = pos.relative(e);
 			var istate = level.getBlockState(ipos);
@@ -66,7 +66,7 @@ public abstract class BaseLeavesBlock extends LeavesBlock {
 			if (!pred.test(istate)) continue;
 			builder.add(ipos, istate.getValue(DISTANCE) + 2);
 		}
-		return builder.build().getRandomValue(level.getRandom()).orElse(null);
+		return builder.build().getRandom(level.getRandom()).orElse(null);
 	}
 
 	@Deprecated
@@ -78,7 +78,7 @@ public abstract class BaseLeavesBlock extends LeavesBlock {
 		return super.getCollisionShape(state, level, pos, ctx);
 	}
 
-	public abstract void buildLeavesModel(DataGenContext<Block, ? extends BaseLeavesBlock> ctx, RegistrateBlockstateProvider pvd, String name);
+	public abstract void buildLeavesModel(DataGenContext<Block, ? extends BaseLeavesBlock> ctx, RegistrateBlockModelGenerator pvd, String name);
 
 	public abstract void buildLoot(RegistrateBlockLootTables pvd, Block block, Block sapling, Item fruit);
 

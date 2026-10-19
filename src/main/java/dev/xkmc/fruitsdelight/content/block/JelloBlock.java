@@ -51,7 +51,6 @@ public class JelloBlock extends SlimeBlock {
 	public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
 	}
 
-	@Override
 	public void appendHoverText(ItemStack stack, Item.TooltipContext context, TooltipDisplay display, Consumer<Component> list, TooltipFlag tooltipFlag) {
 		list.accept(LangData.TOOLTIP_JELLO.get());
 	}

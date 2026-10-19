@@ -10,14 +10,13 @@ import net.minecraft.data.tags.BiomeTagsProvider;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.concurrent.CompletableFuture;
 
 public final class FDBiomeTagsProvider extends BiomeTagsProvider {
 
-	public FDBiomeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> pvd, ExistingFileHelper helper) {
-		super(output, pvd, FruitsDelight.MODID, helper);
+	public FDBiomeTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> pvd) {
+		super(output, pvd, FruitsDelight.MODID);
 	}
 
 	@SuppressWarnings("unchecked")

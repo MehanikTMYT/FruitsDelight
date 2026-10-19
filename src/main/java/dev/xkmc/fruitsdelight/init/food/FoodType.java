@@ -62,33 +62,28 @@ public enum FoodType {
 
 	public Item build(Item.Properties p, IFDFood type, @Nullable Block block) {
 		var val = new FoodProperties.Builder();
+		var consumable = net.minecraft.world.item.component.Consumable.builder();
 		val.nutrition(food).saturationModifier(sat);
-		if (fast) val.fast();
+		if (fast) consumable.consumeSeconds(0.8F);
 		if (alwaysEat) val.alwaysEdible();
 		Set<Holder<MobEffect>> set = new HashSet<>();
 		for (var e : type.getEffects()) {
-			val.effect(e::getEffect, e.chance());
+			consumable.onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(e.getEffect(), e.chance()));
 			set.add(e.eff());
 		}
 		if (effectLevel > 0)
 			for (var e : type.fruit().eff) {
 				if (set.contains(e.eff())) continue;
-				val.effect(() -> e.getEffect(effectLevel), e.getChance(effectLevel));
+				consumable.onConsume(new net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect(e.getEffect(effectLevel), e.getChance(effectLevel)));
 			}
-		return cls.build(block, p, type, val);
+		return cls.build(block, p, type, val, consumable);
 	}
 
 
 	public <T> ItemBuilder<Item, T> model(ItemBuilder<Item, T> b, int overlay, FruitType fruit) {
 		if (overlay > 0) {
-			return b.model((ctx, pvd) -> {
-						Identifier[] res = new Identifier[overlay + 1];
-						res[0] = pvd.modLoc("item/" + ctx.getName());
-						for (int i = 1; i <= overlay; i++) {
-							res[i] = pvd.modLoc("item/" + ctx.getName() + "_filler_" + (i - 1));
-						}
-						pvd.generated(ctx, res);
-					}).color(() -> () -> FDFoodItem::color)
+			return b.model(() -> (ctx, pvd) ->
+                    dev.xkmc.fruitsdelight.init.data.FruitItemModels.overlay(ctx, pvd, overlay))
 					.transform(e -> e.tab(FruitsDelight.TAB.key(), (a, x) -> {
 						if (e.getEntry() instanceof FDFoodItem item)
 							item.fillItemCategory(overlay, x);

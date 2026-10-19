@@ -12,11 +12,11 @@ import dev.xkmc.l2core.init.reg.simple.DCVal;
 import dev.xkmc.l2core.init.reg.simple.EnumCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.BlockAndTintGetter;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.model.generators.ModelFile;
+
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,22 +45,15 @@ public class FDItems {
 			String name = fruit.name().toLowerCase(Locale.ROOT);
 			FoodType food = FoodType.JAM;
 			JAM[j] = FruitsDelight.REGISTRATE.block(name + "_jam", p -> new JamBottleBlock(
-							BlockBehaviour.Properties.of().strength(0.3F).sound(SoundType.GLASS).noOcclusion(), fruit))
-					.blockstate((ctx, pvd) -> pvd.simpleBlock(ctx.get(), pvd.models().getBuilder(ctx.getName())
-							.parent(new ModelFile.UncheckedModelFile(pvd.modLoc("block/jam_bottle_block")))
-							.texture("cap_top", pvd.modLoc("block/jam_bottle_cap_top"))
-							.texture("cap_bottom", pvd.modLoc("block/jam_bottle_cap_bottom"))
-							.texture("body", pvd.modLoc("block/jam_bottle_body"))
-							.texture("content", pvd.modLoc("block/jam_content"))
-							.renderType("cutout")))
+							p.strength(0.3F).sound(SoundType.GLASS).noOcclusion(), fruit))
+					.blockstate(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitBlockModels.simple(ctx, pvd,
+                        "fruitsdelight:block/jam_bottle_block", java.util.Map.of("cap_top", "block/jam_bottle_cap_top",
+                        "cap_bottom", "block/jam_bottle_cap_bottom", "body", "block/jam_bottle_body", "content", "block/jam_content"), "minecraft:cutout"))
 					.item((b, p) -> food.build(p, new RecordFood(fruit, food), b))
-					.transform(b -> b.model((ctx, pvd) -> pvd.generated(ctx,
-									pvd.modLoc("item/jam_bottle"),
-									pvd.modLoc("item/" + fruit.name().toLowerCase(Locale.ROOT) + "_jam")))
-							.color(() -> () -> (stack, layer) -> layer == 0 ? -1 : fruit.color))
+					.model(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitItemModels.jam(ctx, pvd, name, fruit.color))
 					.tag(food.tags)
 					.build()
-					.color(() -> () -> FDItems::jamColor)
+					.color(() -> () -> java.util.List.of(net.minecraft.client.color.block.BlockTintSources.constant(fruit.color)))
 					.lang(FDItems.toEnglishName(name) + " Jam")
 					.register();
 		}

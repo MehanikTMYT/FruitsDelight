@@ -15,7 +15,8 @@ public class VirtualFluidBuilder<T extends BaseFlowingFluid, P> extends FluidBui
 							   Identifier stillTexture, Identifier flowingTexture,
 							   FluidBuilder.FluidTypeFactory typeFactory,
 							   NonNullFunction<BaseFlowingFluid.Properties, T> factory) {
-		super(owner, parent, name, callback, stillTexture, flowingTexture, typeFactory, factory);
+		super(owner, parent, name, callback, typeFactory, factory::apply);
+		model(() -> () -> ClientFruitFluid.model((FruitFluidType) getEntry().getFluidType()));
 		this.source(factory);
 	}
 

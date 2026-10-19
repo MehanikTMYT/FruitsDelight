@@ -100,7 +100,7 @@ public abstract class DoubleBushBlock extends DoublePlantBlock implements Boneme
 		level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
 	}
 
-	public BlockState updateShape(BlockState state, Direction dir, BlockState sourceState, LevelAccessor level, BlockPos pos, BlockPos sourcePos) {
+	public BlockState updateShape(BlockState state, net.minecraft.world.level.LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos pos, Direction dir, BlockPos sourcePos, BlockState sourceState, net.minecraft.util.RandomSource random) {
 		DoubleBlockHalf half = state.getValue(HALF);
 		if (half == DoubleBlockHalf.LOWER && dir == Direction.DOWN && !state.canSurvive(level, pos))
 			return Blocks.AIR.defaultBlockState();
@@ -114,14 +114,14 @@ public abstract class DoubleBushBlock extends DoublePlantBlock implements Boneme
 					return Blocks.AIR.defaultBlockState();
 			}
 		}
-		return super.updateShape(state, dir, sourceState, level, pos, sourcePos);
+		return super.updateShape(state, level, ticks, pos, dir, sourcePos, sourceState, random);
 	}
 
 	@Nullable
 	public BlockState getStateForPlacement(BlockPlaceContext ctx) {
 		BlockPos blockpos = ctx.getClickedPos();
 		Level level = ctx.getLevel();
-		return blockpos.getY() < level.getMaxBuildHeight() - 1 && level.getBlockState(blockpos.above()).canBeReplaced(ctx) ?
+		return blockpos.getY() < level.getMaxY() - 1 && level.getBlockState(blockpos.above()).canBeReplaced(ctx) ?
 				super.getStateForPlacement(ctx) : null;
 	}
 

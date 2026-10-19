@@ -1,6 +1,6 @@
 package dev.xkmc.fruitsdelight.init.plants;
 
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.tterrag.registrate.providers.generators.RegistrateRecipeProvider;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
 import com.tterrag.registrate.util.DataIngredient;
 import com.tterrag.registrate.util.entry.BlockEntry;
@@ -19,7 +19,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -46,7 +46,7 @@ public enum FDBushes implements FruitPlant<FDBushes> {
 	LEMON(4, 0.3f, false, 32, FDBushType.TALL),
 	CRANBERRY(2, 0.3f, true, 32, FDBushType.CROSS);
 
-	private final BlockEntry<? extends BushBlock> bush;
+	private final BlockEntry<? extends VegetationBlock> bush;
 	private final ItemEntry<BushFruitItem> seedItem;
 	private final ItemEntry<Item> mid;
 
@@ -67,7 +67,7 @@ public enum FDBushes implements FruitPlant<FDBushes> {
 		this.type = type;
 		bush = type.build(name + "_" + suffix, this);
 		if (type == FDBushType.TALL) {
-			mid = FruitsDelight.REGISTRATE.item(name, p -> new Item(p.food(food(food, sat, fast))))
+			mid = FruitsDelight.REGISTRATE.item(name, p -> new Item(food(p, food, sat, fast)))
 					.transform(b -> PlantDataEntry.addFruitTags(name, b))
 					.register();
 			seedItem = FruitsDelight.REGISTRATE
@@ -76,7 +76,7 @@ public enum FDBushes implements FruitPlant<FDBushes> {
 		} else {
 			mid = null;
 			seedItem = FruitsDelight.REGISTRATE
-					.item(name, p -> new BushFruitItem(getBush(), p.food(food(food, sat, fast))))
+					.item(name, p -> new BushFruitItem(getBush(), food(p, food, sat, fast)))
 					.transform(b -> PlantDataEntry.addFruitTags(name, b))
 					.register();
 		}
@@ -93,10 +93,11 @@ public enum FDBushes implements FruitPlant<FDBushes> {
 
 	public void registerConfigs(BootstrapContext<ConfiguredFeature<?, ?>> ctx) {
 		BlockState state = getBush().defaultBlockState().setValue(BaseBushBlock.AGE, 4);
-		FeatureUtils.register(ctx, configKey, Feature.RANDOM_PATCH,
-				FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
-						new SimpleBlockConfiguration(BlockStateProvider.simple(state)),
-						List.of(Blocks.GRASS_BLOCK), 20));
+        dev.xkmc.fruitsdelight.init.data.FruitPatchFeatures.register(ctx, configKey, state, 20, 7, 3,
+                net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.allOf(
+                        net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.ONLY_IN_AIR_PREDICATE,
+                        net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate.matchesBlocks(
+                                new net.minecraft.core.BlockPos(0, -1, 0), Blocks.GRASS_BLOCK)));
 	}
 
 	public void registerPlacements(BootstrapContext<PlacedFeature> ctx) {
@@ -127,7 +128,7 @@ public enum FDBushes implements FruitPlant<FDBushes> {
 		}
 	}
 
-	public void buildLoot(RegistrateBlockLootTables pvd, BushBlock block) {
+	public void buildLoot(RegistrateBlockLootTables pvd, VegetationBlock block) {
 		var helper = new LootHelper(pvd);
 		var table = LootTable.lootTable();
 		if (type != FDBushType.CROSS) {
@@ -150,7 +151,7 @@ public enum FDBushes implements FruitPlant<FDBushes> {
 		pvd.add(block, table);
 	}
 
-	public BushBlock getBush() {
+	public VegetationBlock getBush() {
 		return bush.get();
 	}
 
@@ -162,11 +163,12 @@ public enum FDBushes implements FruitPlant<FDBushes> {
 		return seedItem.get();
 	}
 
-	private static FoodProperties food(int food, float sat, boolean fast) {
+	private static Item.Properties food(Item.Properties properties, int food, float sat, boolean fast) {
 		var ans = new FoodProperties.Builder()
 				.nutrition(food).saturationModifier(sat);
-		if (fast) ans.fast();
-		return ans.build();
+		var consumable = net.minecraft.world.item.component.Consumable.builder();
+		if (fast) consumable.consumeSeconds(0.8F);
+		return properties.food(ans.build(), consumable.build());
 	}
 
 	public static void register() {

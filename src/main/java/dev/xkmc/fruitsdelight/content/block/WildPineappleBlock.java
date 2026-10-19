@@ -5,10 +5,10 @@ import dev.xkmc.fruitsdelight.init.data.TagGen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.VegetationBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class WildPineappleBlock extends BushBlock {
+public class WildPineappleBlock extends VegetationBlock {
 
 	public WildPineappleBlock(Properties properties) {
 		super(properties);
@@ -23,8 +23,8 @@ public class WildPineappleBlock extends BushBlock {
 	}
 
 	@Override
-	protected MapCodec<? extends BushBlock> codec() {
-		return null;//TODO
+	public MapCodec<? extends VegetationBlock> codec() {
+		return simpleCodec(WildPineappleBlock::new);
 	}
 
 }

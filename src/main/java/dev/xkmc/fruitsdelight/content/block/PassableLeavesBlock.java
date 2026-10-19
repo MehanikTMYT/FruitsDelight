@@ -1,7 +1,7 @@
 package dev.xkmc.fruitsdelight.content.block;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
 import dev.xkmc.fruitsdelight.init.data.FDModConfig;
 import dev.xkmc.l2core.serial.loot.LootHelper;
@@ -28,7 +28,6 @@ import net.minecraft.world.level.storage.loot.entries.AlternativesEntry;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.ExplosionCondition;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
@@ -140,23 +139,15 @@ public class PassableLeavesBlock extends BaseLeavesBlock implements Bonemealable
 		level.setBlockAndUpdate(pos, state.cycle(STATE));
 	}
 
-	protected ConfiguredModel[] buildModel(RegistrateBlockstateProvider pvd, String treeName, BlockState state) {
-		String name = treeName + "_" +
-				state.getValue(PassableLeavesBlock.STATE).getSerializedName();
-		return ConfiguredModel.builder()
-				.modelFile(pvd.models().withExistingParent(name, "block/leaves")
-						.texture("all", "block/" + name)).build();
-	}
 
-	public void buildLeavesModel(DataGenContext<Block, ? extends BaseLeavesBlock> ctx, RegistrateBlockstateProvider pvd, String name) {
-		pvd.getVariantBuilder(ctx.get())
-				.forAllStatesExcept(state -> buildModel(pvd, name, state),
-						LeavesBlock.DISTANCE, LeavesBlock.PERSISTENT, LeavesBlock.WATERLOGGED);
-	}
+
+	public void buildLeavesModel(DataGenContext<Block, ? extends BaseLeavesBlock> ctx, RegistrateBlockModelGenerator pvd, String name) {
+        dev.xkmc.fruitsdelight.init.data.FruitLeafModels.leaves(ctx.get(), name, pvd);
+    }
 
 	public void buildLoot(RegistrateBlockLootTables pvd, Block block, Block sapling, Item fruit) {
 		var helper = new LootHelper(pvd);
-		var cond = helper.silk().or(MatchTool.toolMatches(ItemPredicate.Builder.item().of(Tags.Items.TOOLS_SHEAR)));
+		var cond = helper.silk().or(MatchTool.toolMatches(ItemPredicate.Builder.item().of(pvd.itemLookup(), Tags.Items.TOOLS_SHEAR)));
 		var leaves = LootItem.lootTableItem(block).when(cond);
 		var fruits = LootItem.lootTableItem(fruit)
 				.when(helper.enumState(block, STATE, State.FRUITS))

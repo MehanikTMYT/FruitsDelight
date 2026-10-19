@@ -72,10 +72,9 @@ public abstract class BaseCakeBlock extends Block {
 		}
 	}
 
-	public BlockState updateShape(BlockState state, Direction direction, BlockState other, LevelAccessor level,
-								  BlockPos selfPos, BlockPos otherPos) {
+	public BlockState updateShape(BlockState state, LevelReader level, net.minecraft.world.level.ScheduledTickAccess ticks, BlockPos selfPos, Direction direction, BlockPos otherPos, BlockState other, net.minecraft.util.RandomSource random) {
 		return direction == Direction.DOWN && !state.canSurvive(level, selfPos) ? Blocks.AIR.defaultBlockState() :
-				super.updateShape(state, direction, other, level, selfPos, otherPos);
+				super.updateShape(state, level, ticks, selfPos, direction, otherPos, other, random);
 	}
 
 	public boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {

@@ -29,6 +29,11 @@ public class DurianBlock extends FallingBlock implements HarvestableBlock {
 		super(pProperties);
 	}
 
+	@Override
+	public int getDustColor(BlockState state, BlockGetter level, BlockPos pos) {
+		return state.getMapColor(level, pos).col;
+	}
+
 	protected void falling(FallingBlockEntity be) {
 		be.setHurtsEntities(2, 40);
 	}
@@ -45,6 +50,6 @@ public class DurianBlock extends FallingBlock implements HarvestableBlock {
 
 	@Override
 	protected MapCodec<? extends FallingBlock> codec() {
-		return null;//TODO
+		return simpleCodec(DurianBlock::new);
 	}
 }

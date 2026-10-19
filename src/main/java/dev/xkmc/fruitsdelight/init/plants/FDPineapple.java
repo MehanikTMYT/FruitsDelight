@@ -1,8 +1,8 @@
 package dev.xkmc.fruitsdelight.init.plants;
 
 import com.tterrag.registrate.providers.DataGenContext;
-import com.tterrag.registrate.providers.RegistrateBlockstateProvider;
-import com.tterrag.registrate.providers.RegistrateRecipeProvider;
+import com.tterrag.registrate.providers.generators.RegistrateBlockModelGenerator;
+import com.tterrag.registrate.providers.generators.RegistrateRecipeProvider;
 import com.tterrag.registrate.providers.loot.RegistrateBlockLootTables;
 import com.tterrag.registrate.util.entry.BlockEntry;
 import com.tterrag.registrate.util.entry.ItemEntry;
@@ -20,7 +20,7 @@ import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemNameBlockItem;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -28,7 +28,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration;
 import net.minecraft.world.level.levelgen.feature.configurations.SimpleBlockConfiguration;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
@@ -38,8 +37,7 @@ import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
-import vectorwing.farmersdelight.data.builder.CuttingBoardRecipeBuilder;
+import dev.xkmc.fruitsdelight.init.data.FruitCookingRecipes;
 
 import java.util.Locale;
 import java.util.function.BiConsumer;
@@ -51,7 +49,7 @@ public enum FDPineapple implements PlantDataEntry<FDPineapple> {
 	private final BlockEntry<WildPineappleBlock> WILD;
 
 	private final ItemEntry<Item> fruit, slice;
-	private final ItemEntry<ItemNameBlockItem> seed;
+	private final ItemEntry<BlockItem> seed;
 
 	public final ResourceKey<ConfiguredFeature<?, ?>> configKey;
 	public final ResourceKey<PlacedFeature> placementKey;
@@ -63,42 +61,45 @@ public enum FDPineapple implements PlantDataEntry<FDPineapple> {
 		this.placementKey = ResourceKey.create(Registries.PLACED_FEATURE,
 				FruitsDelight.loc(name));
 
-		PLANT = FruitsDelight.REGISTRATE.block(name, p -> new PineappleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.WHEAT)))
-				.blockstate(this::buildPlantModel)
+		PLANT = FruitsDelight.REGISTRATE.block(name, p -> new PineappleBlock(p))
+				.initialProperties(() -> Blocks.WHEAT)
+                .blockstate(() -> this::buildPlantModel)
 				.loot(this::buildPlantLoot)
 				.register();
 
-		WILD = FruitsDelight.REGISTRATE.block("wild_" + name, p -> new WildPineappleBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.SHORT_GRASS)))
-				.blockstate(this::buildWildModel)
+		WILD = FruitsDelight.REGISTRATE.block("wild_" + name, p -> new WildPineappleBlock(p))
+				.initialProperties(() -> Blocks.SHORT_GRASS)
+                .blockstate(() -> this::buildWildModel)
 				.loot(this::buildWildLoot)
-				.item().model((ctx, pvd) -> pvd.generated(ctx, pvd.modLoc("block/" + name + "_wild"))).build()
+				.item().model(() -> (ctx, pvd) -> {
+                    var id = FruitsDelight.loc("item/" + ctx.getName());
+                    dev.xkmc.fruitsdelight.init.data.FruitBushModels.emit(pvd.modelOutput, id,
+                            "minecraft:item/generated", java.util.Map.of("layer0", "block/" + name + "_wild"), false);
+                    pvd.itemModelOutput.accept(ctx.get(), net.minecraft.client.data.models.model.ItemModelUtils.plainModel(id));
+                }).build()
 				.register();
 
 		fruit = FruitsDelight.REGISTRATE.item(name, Item::new)
 				.transform(b -> PlantDataEntry.addFruitTags(name, b))
 				.register();
 
-		slice = FruitsDelight.REGISTRATE.item(name + "_slice", p -> new Item(p.food(food(food, sat, fast))))
+		slice = FruitsDelight.REGISTRATE.item(name + "_slice", p -> new Item(food(p, food, sat, fast)))
 				.register();
 
 		seed = FruitsDelight.REGISTRATE
-				.item(name + "_sapling", p -> new ItemNameBlockItem(getPlant(), p))
+				.item(name + "_sapling", p -> new BlockItem(getPlant(), p))
 				.register();
 
 	}
 
-	private void buildPlantModel(DataGenContext<Block, PineappleBlock> ctx, RegistrateBlockstateProvider pvd) {
-		pvd.getVariantBuilder(ctx.get()).forAllStates(state -> {
-			int age = state.getValue(PineappleBlock.AGE);
-			String tex = getName() + "_stage_" + age;
-			return ConfiguredModel.builder().modelFile(pvd.models().cross(tex, pvd.modLoc("block/" + tex)).renderType("cutout")).build();
-		});
-	}
+    private void buildPlantModel(DataGenContext<Block, PineappleBlock> ctx, RegistrateBlockModelGenerator pvd) {
+        dev.xkmc.fruitsdelight.init.data.FruitBlockModels.stages(ctx, pvd, PineappleBlock.AGE, getName() + "_stage_");
+    }
 
-	private void buildWildModel(DataGenContext<Block, WildPineappleBlock> ctx, RegistrateBlockstateProvider pvd) {
-		String tex = getName() + "_wild";
-		pvd.simpleBlock(ctx.get(), pvd.models().cross(tex, pvd.modLoc("block/" + tex)).renderType("cutout"));
-	}
+    private void buildWildModel(DataGenContext<Block, WildPineappleBlock> ctx, RegistrateBlockModelGenerator pvd) {
+        dev.xkmc.fruitsdelight.init.data.FruitBlockModels.simple(ctx, pvd, "minecraft:block/cross",
+            java.util.Map.of("cross", "block/" + getName() + "_wild"), "minecraft:cutout");
+    }
 
 	private void buildPlantLoot(RegistrateBlockLootTables pvd, PineappleBlock block) {
 		var helper = new LootHelper(pvd);
@@ -119,8 +120,8 @@ public enum FDPineapple implements PlantDataEntry<FDPineapple> {
 	}
 
 	public void genRecipe(RegistrateRecipeProvider pvd) {
-		CuttingBoardRecipeBuilder.cuttingRecipe(Ingredient.of(getWholeFruit()),
-						Ingredient.of(TagRef.KNIFE), getSlice(), 6, 1)
+		FruitCookingRecipes.cutting(Ingredient.of(getWholeFruit()),
+						Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(TagRef.KNIFE)), getSlice(), 6, 1)
 				.addResult(getSapling())
 				.addResultWithChance(getSapling(), 0.5f)
 				.save(pvd);
@@ -156,12 +157,10 @@ public enum FDPineapple implements PlantDataEntry<FDPineapple> {
 
 	@Override
 	public void registerConfigs(BootstrapContext<ConfiguredFeature<?, ?>> ctx) {
-		FeatureUtils.register(ctx, configKey, Feature.RANDOM_PATCH,
-				new RandomPatchConfiguration(24, 5, 3,
-						PlacementUtils.filtered(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(
-										BlockStateProvider.simple(getWildPlant())),
-								BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.noFluid(),
-										BlockPredicate.matchesBlocks(Direction.DOWN.getNormal(), Blocks.SAND)))));
+        dev.xkmc.fruitsdelight.init.data.FruitPatchFeatures.register(ctx, configKey,
+                getWildPlant().defaultBlockState(), 24, 5, 3,
+                BlockPredicate.allOf(BlockPredicate.replaceable(), BlockPredicate.noFluid(),
+                        BlockPredicate.matchesBlocks(new net.minecraft.core.BlockPos(0, -1, 0), Blocks.SAND)));
 	}
 
 	@Override
@@ -180,11 +179,12 @@ public enum FDPineapple implements PlantDataEntry<FDPineapple> {
 		return placementKey;
 	}
 
-	private static FoodProperties food(int food, float sat, boolean fast) {
+	private static Item.Properties food(Item.Properties properties, int food, float sat, boolean fast) {
 		var ans = new FoodProperties.Builder()
 				.nutrition(food).saturationModifier(sat);
-		if (fast) ans.fast();
-		return ans.build();
+		var consumable = net.minecraft.world.item.component.Consumable.builder();
+		if (fast) consumable.consumeSeconds(0.8F);
+		return properties.food(ans.build(), consumable.build());
 	}
 
 	public static void register() {

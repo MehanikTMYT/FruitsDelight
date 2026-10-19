@@ -86,12 +86,12 @@ public class FigPuddingBlock extends BaseCakeBlock {
 			}
 			popResource(level, pos, FDFood.FIG_PUDDING_SLICE.get().getDefaultInstance());
 		}
-		return InteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+		return InteractionResult.TRY_WITH_EMPTY_HAND;
 	}
 
 	@Override
 	protected void eat(Player player) {
-		player.eat(player.level(), FDFood.FIG_PUDDING_SLICE.item.asStack());
+		FDFood.FIG_PUDDING_SLICE.item.asStack().finishUsingItem(player.level(), player);
 	}
 
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

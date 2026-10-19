@@ -8,7 +8,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.animal.Fox;
+import net.minecraft.world.entity.animal.fox.Fox;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.Vec3;
@@ -27,7 +27,7 @@ public class ChorusEffect extends MobEffect {
 	}
 
 	@Override
-	public boolean applyEffectTick(LivingEntity user, int lv) {
+	public boolean applyEffectTick(net.minecraft.server.level.ServerLevel serverLevel, LivingEntity user, int lv) {
 		teleport(user);
 		return true;
 	}
@@ -41,7 +41,7 @@ public class ChorusEffect extends MobEffect {
 
 		for (int i = 0; i < 16; ++i) {
 			double d3 = target.getX() + (target.getRandom().nextDouble() - 0.5D) * 16.0D;
-			double d4 = Mth.clamp(target.getY() + (double) (target.getRandom().nextInt(16) - 8), level.getMinBuildHeight(), level.getMinBuildHeight() + ((ServerLevel) level).getLogicalHeight() - 1);
+			double d4 = Mth.clamp(target.getY() + (double) (target.getRandom().nextInt(16) - 8), level.getMinY(), level.getMinY() + ((ServerLevel) level).getLogicalHeight() - 1);
 			double d5 = target.getZ() + (target.getRandom().nextDouble() - 0.5D) * 16.0D;
 			if (target.isPassenger()) {
 				target.stopRiding();
@@ -49,9 +49,7 @@ public class ChorusEffect extends MobEffect {
 
 			Vec3 vec3 = target.position();
 			level.gameEvent(GameEvent.TELEPORT, vec3, GameEvent.Context.of(target));
-			EntityTeleportEvent.ChorusFruit event = EventHooks.onChorusFruitTeleport(target, d3, d4, d5);
-			if (event.isCanceled()) return;
-			if (target.randomTeleport(event.getTargetX(), event.getTargetY(), event.getTargetZ(), true)) {
+            if (target.randomTeleport(d3, d4, d5, true, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHORUS_FRUIT))) {
 				SoundEvent soundevent = target instanceof Fox ? SoundEvents.FOX_TELEPORT : SoundEvents.CHORUS_FRUIT_TELEPORT;
 				level.playSound(null, d0, d1, d2, soundevent, SoundSource.PLAYERS, 1.0F, 1.0F);
 				target.playSound(soundevent, 1.0F, 1.0F);

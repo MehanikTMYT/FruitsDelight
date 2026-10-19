@@ -15,13 +15,13 @@ public enum ModBiomeKeys {
 	HOT_DRY, HOT_HUMID, WARM, COLD,
 	BEACH, DESERT;
 
-	public final List<Consumer<TagsProvider.TagAppender<Biome>>> list = new ArrayList<>();
+	public final List<Consumer<net.minecraft.data.tags.TagAppender<net.minecraft.resources.ResourceKey<Biome>, Biome>>> list = new ArrayList<>();
 
 	public TagKey<Biome> asTag() {
 		return FDBiomeTagsProvider.asTag("compat/" + name().toLowerCase(Locale.ROOT));
 	}
 
-	public static void generate(Function<TagKey<Biome>, TagsProvider.TagAppender<Biome>> pvd) {
+	public static void generate(Function<TagKey<Biome>, net.minecraft.data.tags.TagAppender<net.minecraft.resources.ResourceKey<Biome>, Biome>> pvd) {
 		BOPBiomeCompat.register();
 		TerralithBiomeCompat.register();
 		for (var e : ModBiomeKeys.values()) {
