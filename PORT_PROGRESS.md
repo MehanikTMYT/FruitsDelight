@@ -93,3 +93,19 @@ spreads retained; generated resources and runtime behavior still require QA.
 - DONE: `mixin-final.log`: ten mixins, one Accessor, zero Invokers, zero problems. Resource parity script passes again, including archived Cuisine configuration.
 - BLOCKED: BotanyPots, Cuisine Delight and Thirst integrations await verified target APIs; their sources/resources remain archived. Cultural Delights remains excluded by request.
 - QA: client/EMI loading, rendering, cauldron interactions, effects and harvest interoperability still require runtime verification. Server smoke and resource parity do not establish full gameplay correctness. No release-ready claim.
+
+
+## Initial client findings — 2026-10-20
+
+- `client-1.log`: Xvfb client reaches the world, then the installed Create 6.0.11 jar overflows the stack in recursive `CreateClientAccess.level()` calls. This blocks the combined client test; Create source is not modified here.
+- Both server/client logs report 12 recipe parse failures in Farmer's Delight's own `farmersdelight:integration/create` resources, not Fruits recipes. Server smoke is successful startup/save, not a clean bill of health for these external integrations.
+- Client also reports missing Domum Ornamentum `materially_textured` model loader and Mesa GLSL 4.60 support errors. These are separate environment/dependency findings.
+- Fruits durian helmet mixed item and block atlases. Its top now uses a byte-identical texture under the item atlas, with both generator and generated model updated. `followup-31-build.log` passes; a second client run without optional Create checks the fix and EMI.
+- Original Fruits `1.21` head rechecked: `f9ec48a2e05399495e8b7a34fe35bd1861b2446b`; no `26.1`/`26.1.2` branch heads.
+
+
+## Client smoke without optional Create — 2026-10-20
+
+- DONE: `client-2.log` reaches the saved world with the four embedded libraries, real FD, EMI, MineColonies, Compatibility, Tweaks and Domum Ornamentum. Fruits EMI plugin reloads successfully; EMI completes reload in 8650 ms.
+- DONE: corrected durian helmet model bakes without the previous missing-model/mixed-atlas errors. Inventory and item search render. `port-logs/client-2-cauldron.png` captures the selected apple jam cauldron recipe: input cauldron plus three bottles, empty cauldron plus three jam jars. One cauldron category tab is visible for that result; this is not an exhaustive category uniqueness test.
+- QA: actual crafting/cauldron interactions, aura effects, harvest controller interoperability, exhaustive category checks and combined Create client remain unverified. EMI dev mode also reports missing tag translations and pre-existing synthetic MineColonies recipe ID warnings. This is a successful limited smoke test, not full release QA.

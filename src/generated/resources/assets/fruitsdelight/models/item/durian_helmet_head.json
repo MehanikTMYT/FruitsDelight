@@ -2,7 +2,7 @@
   "parent": "fruitsdelight:item/durian_helmet_base",
   "textures": {
     "inner": "fruitsdelight:item/durian_helmet_inner",
-    "top": "fruitsdelight:block/durian_top",
+    "top": "fruitsdelight:item/durian_helmet_top",
     "upper": "fruitsdelight:item/durian_helmet_side"
   }
 }

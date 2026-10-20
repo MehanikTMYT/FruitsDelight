@@ -49,7 +49,7 @@ public final class FruitItemModels {
         Identifier head = pvd.modLoc("item/durian_helmet_head");
         FruitBushModels.emit(pvd.modelOutput, flat, "minecraft:item/generated", Map.of("layer0", "item/durian_helmet"), false);
         FruitBushModels.emit(pvd.modelOutput, head, "fruitsdelight:item/durian_helmet_base",
-            Map.of("upper", "item/durian_helmet_side", "inner", "item/durian_helmet_inner", "top", "block/durian_top"), false);
+            Map.of("upper", "item/durian_helmet_side", "inner", "item/durian_helmet_inner", "top", "item/durian_helmet_top"), false);
         pvd.itemModelOutput.accept(ctx.get(), ItemModelUtils.select(
             new net.minecraft.client.renderer.item.properties.select.DisplayContext(), ItemModelUtils.plainModel(flat),
             ItemModelUtils.when(net.minecraft.world.item.ItemDisplayContext.HEAD, ItemModelUtils.plainModel(head))));
