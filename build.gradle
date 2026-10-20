@@ -20,8 +20,46 @@ if (providers.gradleProperty('platformClasspath').isPresent()) {
         server { argument '--nogui' }
     }
 }
+// Only the libraries actually used by Fruits are embedded. NeoForge Jar-in-Jar
+// selects one shared version when another mod (for example Create) embeds it too.
+def bundledLibraries = [
+    [group: 'com.tterrag.registrate', artifact: 'Registrate', version: 'MC26.1-1.5.7', range: '[MC26.1-1.5.0,MC26.2)'],
+    [group: 'dev.xkmc', artifact: 'l2core', version: '26.1.2.0+20', range: '[26.1.2.0+20,)'],
+    [group: 'dev.xkmc', artifact: 'l2serial', version: '26.1.0.9', range: '[26.1.0.9,)'],
+    [group: 'dev.xkmc', artifact: 'l2harvester', version: '3.0.0-26.1.2-port.1', range: '[3.0.0-26.1.2-port.1,)']
+]
+def bundledLibsDir = file(providers.gradleProperty('bundledLibsDir').getOrElse('port-bundle'))
+def bundledFiles = bundledLibraries.collect { new File(bundledLibsDir, "${it.artifact}-${it.version}.jar") }
 dependencies {
-    compileOnly fileTree('port-libs') { include '*.jar'; exclude 'upstream-*.jar', 'l2library.jar' }
+    compileOnly files(bundledFiles)
+    compileOnly files(providers.gradleProperty('farmersDelightJar').getOrElse('port-libs/farmersdelight.jar'))
+    // Optional integrations are compiled against real APIs, never embedded.
+    if (providers.gradleProperty('createJar').isPresent()) compileOnly files(providers.gradleProperty('createJar').get())
+    if (providers.gradleProperty('emiJar').isPresent()) compileOnly files(providers.gradleProperty('emiJar').get())
+}
+def jarJarMetadata = layout.buildDirectory.file('generated/bundled-libraries/metadata.json')
+def writeBundledMetadata = tasks.register('writeBundledMetadata') {
+    inputs.property('libraries', groovy.json.JsonOutput.toJson(bundledLibraries))
+    outputs.file(jarJarMetadata)
+    doLast {
+        def target = jarJarMetadata.get().asFile
+        target.parentFile.mkdirs()
+        target.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([jars: bundledLibraries.collect { lib ->
+            [identifier: [group: lib.group, artifact: lib.artifact],
+             version: [range: lib.range, artifactVersion: lib.version],
+             path: "META-INF/jarjar/${lib.artifact}-${lib.version}.jar", isObfuscated: false]
+        }]))
+    }
+}
+tasks.named('jar', Jar) {
+    dependsOn writeBundledMetadata
+    from(bundledFiles) { into 'META-INF/jarjar' }
+    from(jarJarMetadata) { into 'META-INF/jarjar' }
+    doFirst {
+        bundledFiles.each { lib ->
+            if (!lib.isFile()) throw new GradleException("Missing real bundled library: ${lib}; see DEPENDENCIES.md")
+        }
+    }
 }
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'

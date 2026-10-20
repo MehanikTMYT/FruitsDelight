@@ -3,12 +3,20 @@ package dev.xkmc.fruitsdelight.content.cauldrons;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import java.util.Optional;
 import net.minecraft.world.item.Items;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public record CauldronRecipe(Item block, Item item, int count, Item outBlock, ItemStack outItem, boolean requiresHeat) {
+public record CauldronRecipe(Item block, Item item, int count, Item outBlock, Optional<ItemStackTemplate> output, boolean requiresHeat) {
+
+    public CauldronRecipe(Item block, Item item, int count, Item outBlock, ItemStack outItem, boolean requiresHeat) {
+        this(block, item, count, outBlock, outItem.isEmpty() ? Optional.empty() : Optional.of(ItemStackTemplate.fromNonEmptyStack(outItem)), requiresHeat);
+    }
+
+    public ItemStack outItem() { return output.map(ItemStackTemplate::create).orElse(ItemStack.EMPTY); }
 
     public static ItemStack craftingRemainder(ItemStack input) {
         var template = input.getItem().getCraftingRemainder(input);
@@ -19,7 +27,7 @@ public record CauldronRecipe(Item block, Item item, int count, Item outBlock, It
 
 	public static void create(CauldronInteraction.Dispatcher map, Item block, Item item, int count, FDCauldronInteraction action, Item outBlock) {
 		map.put(item, action);
-		LIST.add(new CauldronRecipe(block, item, count, outBlock, action.result(), action.requiresHeat()));
+		LIST.add(new CauldronRecipe(block, item, count, outBlock, action.output(), action.requiresHeat()));
 	}
 
 	public static void create(CauldronInteraction.Dispatcher map, Item block, Item item, FDCauldronInteraction action, Item outBlock) {

@@ -1,0 +1,17 @@
+Fruits Delight includes unmodified Registrate, L2Core and L2Serial library jars,
+and the 26.1.2 port of L2Harvester. Each is a separately replaceable nested jar
+selected by NeoForge Jar-in-Jar, not shaded classes.
+
+Registrate MC26.1-1.5.7: tterrag1098 and contributors; MPL-2.0.
+Source: https://github.com/tterrag1098/Registrate
+L2Core 26.1.2.0+20: lcy0x1 and contributors; LGPL-2.1.
+Source: https://github.com/Minecraft-LightLand/L2Core
+L2Serial 26.1.0.9: lcy0x1 and contributors; LGPL-2.1.
+Source: https://github.com/Minecraft-LightLand/L2Serial/tree/fd21e90c7f580fa1ce8dad360758ed6c2f270091
+L2Harvester 3.0.0-26.1.2-port.1: lcy0x1 and contributors; LGPL-2.1.
+Original source: https://github.com/Minecraft-LightLand/L2Harvester
+Local port source: worktrees/l2harvester-26.1.2-codex-followup,
+branch codex/runtime-fixes-26.1.2, commit 3082f2f.
+
+License texts accompany this notice. Build inputs and extraction instructions
+are documented in DEPENDENCIES.md in the Fruits Delight source tree.

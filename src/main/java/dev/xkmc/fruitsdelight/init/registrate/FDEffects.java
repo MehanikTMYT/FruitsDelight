@@ -35,11 +35,15 @@ public class FDEffects {
 			"Eat and drink even when you are full.");
 
 	public static final LegacyHolder<MobEffect> RAGE_AURA = genEffect("rage_aura", () ->
-					new RageAuraEffect(MobEffectCategory.NEUTRAL, FruitType.MANGO.color),
+					net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT
+                        ? dev.xkmc.fruitsdelight.content.client.ClientAuraEffects.rage(MobEffectCategory.NEUTRAL, FruitType.MANGO.color)
+                        : new RageAuraEffect(MobEffectCategory.NEUTRAL, FruitType.MANGO.color),
 			"Mobs around you will be hostile to you");
 
 	public static final LegacyHolder<MobEffect> HEAL_AURA = genEffect("heal_aura", () ->
-					new HealAuraEffect(MobEffectCategory.BENEFICIAL, FruitType.PEACH.color),
+					net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT
+                        ? dev.xkmc.fruitsdelight.content.client.ClientAuraEffects.heal(MobEffectCategory.BENEFICIAL, FruitType.PEACH.color)
+                        : new HealAuraEffect(MobEffectCategory.BENEFICIAL, FruitType.PEACH.color),
 			"Apply instant health to mobs around you");
 
 	public static final LegacyHolder<MobEffect> REFRESHING = genEffect("refreshing", () ->
@@ -85,7 +89,9 @@ public class FDEffects {
 			"Entity with this effect will not breed");
 
 	public static final LegacyHolder<MobEffect> ALIENATING = genEffect("alienating", () ->
-					new AlienatingAuraEffect(MobEffectCategory.BENEFICIAL, FruitType.DURIAN.color),
+					net.neoforged.fml.loading.FMLEnvironment.getDist() == net.neoforged.api.distmarker.Dist.CLIENT
+                        ? dev.xkmc.fruitsdelight.content.client.ClientAuraEffects.alienating(MobEffectCategory.BENEFICIAL, FruitType.DURIAN.color)
+                        : new AlienatingAuraEffect(MobEffectCategory.BENEFICIAL, FruitType.DURIAN.color),
 			"Apply disgusted and weakness effect to surrounding entities without this effect");
 
 	public static final LegacyHolder<MobEffect> SUSPICIOUS_SMELL = genEffect("suspicious_smell", () ->

@@ -33,6 +33,11 @@ public final class FruitItemModels {
             new Constant(-1), new Constant(color));
     }
 
+    public static <T extends Item> void tintedBlock(DataGenContext<Item, T> ctx,
+                                                   RegistrateItemModelGenerator pvd, int color) {
+        pvd.generateTintedModel(ctx.get(), pvd.modLoc("block/" + ctx.getName()), new Constant(color));
+    }
+
     private static <T extends Item> void generated(DataGenContext<Item, T> ctx,
             RegistrateItemModelGenerator pvd, Map<String, String> textures, ItemTintSource... tints) {
         Identifier id = pvd.modLoc("item/" + ctx.getName());

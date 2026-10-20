@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check regenerated recipe identity and FD recipe parity against original 1.2.14."""
+"""Check regenerated recipe identity and FD/Create parity against original 1.2.14."""
 import io
 import json
 from pathlib import Path
@@ -37,7 +37,7 @@ def normalize(value):
 
 recipes = {key for key in original if "/recipe/" in key}
 blocked = {key for key in recipes if original[key].get("type") == "botanypots:crop"}
-for key in blocked:
+for key in blocked | {key for key in original if "/cuisinedelight_config/" in key}:
     assert json.loads((ROOT / "src/disabled/resources" / key).read_text()) == original[key], f"Lost archived recipe: {key}"
 missing = sorted(recipes - blocked - current.keys())
 assert not missing, f"Missing original recipe IDs: {missing}"
@@ -56,4 +56,4 @@ legacy_patches = [key for key, value in current.items()
 assert not legacy_patches, f"Removed random_patch feature remains: {legacy_patches}"
 print(f"PASS: {len(recipes) - len(blocked)} active recipe IDs retained; {len(blocked)} BotanyPots recipes archived; {checked} FD/Create recipes preserve inputs, outputs and settings")
 print(f"PASS: {len(items)} native item definitions; no duplicate cutting IDs or removed random_patch features")
-print("This checks resource structure and FD parity, not runtime codecs or gameplay.")
+print("This checks resource structure and FD/Create parity, not runtime codecs or gameplay.")

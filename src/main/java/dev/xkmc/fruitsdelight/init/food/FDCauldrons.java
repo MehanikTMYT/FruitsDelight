@@ -95,13 +95,13 @@ public class FDCauldrons {
 			CauldronRecipe.empty(jam, Items.GLASS_BOTTLE, 3, FDCauldronInteraction.of(state ->
 									state.getValue(jamProp) == 1 ? Blocks.CAULDRON.defaultBlockState() :
 											state.setValue(jamProp, state.getValue(jamProp) - 1),
-							type.getJam().getDefaultInstance(), SoundEvents.BOTTLE_FILL),
+							new net.minecraft.world.item.ItemStackTemplate(type.getJam()), SoundEvents.BOTTLE_FILL),
 					Items.CAULDRON);
 
 			CauldronRecipe.empty(jello, Items.BOWL, 3, FDCauldronInteraction.of(state ->
 									state.getValue(jamProp) == 1 ? Blocks.CAULDRON.defaultBlockState() :
 											state.setValue(jamProp, state.getValue(jamProp) - 1),
-							type.getJello().getDefaultInstance(), SoundEvents.BOTTLE_FILL),
+							new net.minecraft.world.item.ItemStackTemplate(type.getJello()), SoundEvents.BOTTLE_FILL),
 					Items.CAULDRON);
 
 			DispenserBlock.registerBehavior(type.getJam(), new CauldronDispenseBehavior());

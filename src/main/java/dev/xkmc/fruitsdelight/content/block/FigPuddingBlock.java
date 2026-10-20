@@ -2,7 +2,6 @@ package dev.xkmc.fruitsdelight.content.block;
 
 import dev.xkmc.fruitsdelight.init.data.TagRef;
 import dev.xkmc.fruitsdelight.init.food.FDFood;
-import dev.xkmc.l2modularblock.core.VoxelBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -33,30 +32,30 @@ public class FigPuddingBlock extends BaseCakeBlock {
 	protected static final VoxelShape[][] SHAPES = new VoxelShape[4][4];
 
 	static {
-		var root = new VoxelBuilder(8, 0, 8, 13, 6, 13);
-		var peak = new VoxelBuilder(8, 6, 8, 10, 8, 10);
+		var root = Shapes.rotateHorizontal(Block.box(8, 0, 8, 13, 6, 13));
+		var peak = Shapes.rotateHorizontal(Block.box(8, 6, 8, 10, 8, 10));
 		var complete = Block.box(3, 0, 3, 13, 6, 13);
 		for (var dir : Direction.values()) {
 			if (dir.getAxis() == Direction.Axis.Y) continue;
 			for (int bite = 0; bite < 4; bite++) {
 				SHAPES[dir.get2DDataValue()][bite] = switch (bite) {
 					case 0 -> Shapes.or(
-							peak.rotateFromNorth(dir),
-							root.rotateFromNorth(dir)
+							peak.get(dir),
+							root.get(dir)
 					);
 					case 1 -> Shapes.or(
-							peak.rotateFromNorth(dir),
-							root.rotateFromNorth(dir),
-							root.rotateFromNorth(dir.getClockWise())
+							peak.get(dir),
+							root.get(dir),
+							root.get(dir.getClockWise())
 					);
 					case 2 -> Shapes.or(
-							peak.rotateFromNorth(dir),
-							root.rotateFromNorth(dir),
-							root.rotateFromNorth(dir.getClockWise()),
-							root.rotateFromNorth(dir.getCounterClockWise())
+							peak.get(dir),
+							root.get(dir),
+							root.get(dir.getClockWise()),
+							root.get(dir.getCounterClockWise())
 					);
 					default -> Shapes.or(
-							peak.rotateFromNorth(dir),
+							peak.get(dir),
 							complete
 					);
 				};

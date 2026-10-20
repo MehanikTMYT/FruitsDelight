@@ -83,3 +83,13 @@ spreads retained; generated resources and runtime behavior still require QA.
 - Compatibility stock keeper registration fix is separate commit `0917ad6b` in its own worktree. Compilation passed; combined runtime remains pending.
 - Create's nested Registrate is selected as `MC26.1-1.5.0+nknown`; adding a loose `MC26.1-1.5.7` produces a duplicate-module failure. Do not install both loose and nested copies.
 - Final packaging/build after regeneration, mixin check, dedicated server and Xvfb gameplay QA remain pending. Dependency minimization is the next authorized task.
+
+
+## Reduced library package and server QA — 2026-10-20
+
+- DONE: `followup-30-build.log` passes full Gradle build. Four actual libraries are nested in the Fruits jar; the L2Library umbrella and five unused modules are no longer required. Integrations are retained. See `DEPENDENCIES.md` for reproducible library preparation and source/license notices.
+- DONE: pudding shape rotation now uses native Minecraft shapes. Client aura interfaces are isolated in client subclasses; common registration no longer verifies client-only tint classes. Cauldron output registration retains immutable `ItemStackTemplate` values until components are bound, creating fresh gameplay stacks with their components.
+- DONE: `server-6.log` reaches ready state with real FD/Create plus MineColonies, Compatibility, Tweaks and Domum Ornamentum. `server-6-rcon.log` confirms apple cauldron and mature pineapple placement. Server stops and saves all dimensions cleanly. This also exercises Compatibility stock keeper fix `0917ad6b`.
+- DONE: `mixin-final.log`: ten mixins, one Accessor, zero Invokers, zero problems. Resource parity script passes again, including archived Cuisine configuration.
+- BLOCKED: BotanyPots, Cuisine Delight and Thirst integrations await verified target APIs; their sources/resources remain archived. Cultural Delights remains excluded by request.
+- QA: client/EMI loading, rendering, cauldron interactions, effects and harvest interoperability still require runtime verification. Server smoke and resource parity do not establish full gameplay correctness. No release-ready claim.

@@ -10,16 +10,29 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import java.util.Optional;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import vectorwing.farmersdelight.common.tag.ModTags;
 
 import java.util.function.Predicate;
 
-public record FDCauldronInteraction(SimpleInteraction action, ItemStack result,
+public record FDCauldronInteraction(SimpleInteraction action, Optional<ItemStackTemplate> output,
 									SoundEvent sound, Predicate<ItemStack> pred,
 									boolean requiresHeat)
 		implements CauldronInteraction {
+
+    public FDCauldronInteraction(SimpleInteraction action, ItemStack result, SoundEvent sound,
+                                Predicate<ItemStack> pred, boolean requiresHeat) {
+        this(action, result.isEmpty() ? Optional.empty() : Optional.of(ItemStackTemplate.fromNonEmptyStack(result)), sound, pred, requiresHeat);
+    }
+
+    public ItemStack result() { return output.map(ItemStackTemplate::create).orElse(ItemStack.EMPTY); }
+
+    public static FDCauldronInteraction of(SimpleInteraction action, ItemStackTemplate result, SoundEvent sound) {
+        return new FDCauldronInteraction(action, Optional.of(result), sound, stack -> true, false);
+    }
 
 	public static FDCauldronInteraction of(SimpleInteraction action) {
 		return of(action, ItemStack.EMPTY, SoundEvents.GENERIC_SPLASH);
@@ -45,8 +58,8 @@ public record FDCauldronInteraction(SimpleInteraction action, ItemStack result,
 				ItemStack remain = CauldronRecipe.craftingRemainder(stack);
 				if (!player.getAbilities().instabuild)
 					stack.shrink(1);
-				if (!result.isEmpty()) {
-					player.getInventory().placeItemBackInInventory(result.copy());
+				if (output.isPresent()) {
+					player.getInventory().placeItemBackInInventory(result());
 					level.playSound(player, player, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
 				}
 				if (!remain.isEmpty()) {

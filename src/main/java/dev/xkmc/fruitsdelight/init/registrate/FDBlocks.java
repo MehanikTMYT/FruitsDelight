@@ -91,7 +91,7 @@ public class FDBlocks {
 					.lang(FDItems.toEnglishName(name) + " Jam Block")
 					.color(() -> () -> java.util.List.of(net.minecraft.client.color.block.BlockTintSources.constant(type.color)))
 					.item(dev.xkmc.fruitsdelight.content.item.FruitBlockItem::new)
-                    .model(() -> (ctx, pvd) -> pvd.generateTintedModel(ctx.get(), pvd.modLoc("block/" + ctx.getName()), new net.minecraft.client.color.item.Constant(type.color)))
+                    .model(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitItemModels.tintedBlock(ctx, pvd, type.color))
 					.build()
 					.register();
 		}
@@ -107,7 +107,7 @@ public class FDBlocks {
                         "fruitsdelight:block/tinted", Map.of("all", "block/jello"), "minecraft:translucent"))
 					.color(() -> () -> java.util.List.of(net.minecraft.client.color.block.BlockTintSources.constant(type.color)))
 					.item(dev.xkmc.fruitsdelight.content.item.FruitBlockItem::new)
-                    .model(() -> (ctx, pvd) -> pvd.generateTintedModel(ctx.get(), pvd.modLoc("block/" + ctx.getName()), new net.minecraft.client.color.item.Constant(type.color)))
+                    .model(() -> (ctx, pvd) -> dev.xkmc.fruitsdelight.init.data.FruitItemModels.tintedBlock(ctx, pvd, type.color))
 					.build()
 					.register();
 		}
