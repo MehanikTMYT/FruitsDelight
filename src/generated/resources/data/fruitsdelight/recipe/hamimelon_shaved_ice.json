@@ -2,27 +2,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:ice"
-    }
+    "minecraft:glass_bottle",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice",
+    "#c:drinks/milk",
+    "minecraft:sugar",
+    "minecraft:ice"
   ],
   "result": {
-    "count": 1,
     "id": "fruitsdelight:hamimelon_shaved_ice"
   }
 }

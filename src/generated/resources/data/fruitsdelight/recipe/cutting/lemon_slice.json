@@ -7,16 +7,12 @@
   ],
   "type": "create:cutting",
   "ingredients": [
-    {
-      "item": "fruitsdelight:lemon"
-    }
+    "fruitsdelight:lemon"
   ],
   "results": [
     {
       "count": 4,
-      "item": {
-        "id": "fruitsdelight:lemon_slice"
-      }
+      "id": "fruitsdelight:lemon_slice"
     }
   ]
 }

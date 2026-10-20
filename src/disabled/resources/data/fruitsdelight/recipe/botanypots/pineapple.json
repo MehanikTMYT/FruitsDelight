@@ -1,0 +1,56 @@
+{
+  "display": {
+    "block_state": {
+      "block": "fruitsdelight:pineapple",
+      "properties": {
+        "age": "0"
+      }
+    },
+    "options": {},
+    "type": "botanypots:simple"
+  },
+  "drops": {
+    "items": [
+      {
+        "result": {
+          "count": 2,
+          "id": "fruitsdelight:pineapple_slice"
+        }
+      },
+      {
+        "chance": 0.5,
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:pineapple_slice"
+        }
+      },
+      {
+        "chance": 0.5,
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:pineapple_slice"
+        }
+      },
+      {
+        "chance": 0.1,
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:pineapple"
+        }
+      }
+    ],
+    "type": "botanypots:items"
+  },
+  "input": {
+    "item": "fruitsdelight:pineapple_sapling"
+  },
+  "light_level": 12,
+  "neoforge:conditions": [
+    {
+      "modid": "botanypots",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "type": "botanypots:crop",
+  "yield_scale": 0.0
+}

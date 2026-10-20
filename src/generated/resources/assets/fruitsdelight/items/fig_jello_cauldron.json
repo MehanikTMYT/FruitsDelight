@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fruitsdelight:block/fig_jello_cauldron",
+    "tints": [
+      {
+        "type": "fruitsdelight:cauldron"
+      }
+    ]
+  }
+}

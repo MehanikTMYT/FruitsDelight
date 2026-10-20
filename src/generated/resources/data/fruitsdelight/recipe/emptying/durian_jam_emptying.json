@@ -7,15 +7,11 @@
   ],
   "type": "create:emptying",
   "ingredients": [
-    {
-      "item": "fruitsdelight:durian_jam"
-    }
+    "fruitsdelight:durian_jam"
   ],
   "results": [
     {
-      "item": {
-        "id": "minecraft:glass_bottle"
-      }
+      "id": "minecraft:glass_bottle"
     },
     {
       "amount": 125,

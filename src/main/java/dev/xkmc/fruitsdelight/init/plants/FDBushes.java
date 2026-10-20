@@ -135,7 +135,10 @@ public enum FDBushes implements FruitPlant<FDBushes> {
 			var pool = LootPool.lootPool()
 					.add(LootItem.lootTableItem(getBush().asItem())
 							.when(helper.silk())
-							.when(helper.intRangeState(block, FruitBushBlock.AGE, 2, 4)))
+							.when(net.minecraft.world.level.storage.loot.predicates.AnyOfCondition.anyOf(
+								helper.intState(block, FruitBushBlock.AGE, 2),
+								helper.intState(block, FruitBushBlock.AGE, 3),
+								helper.intState(block, FruitBushBlock.AGE, 4))))
 					.when(ExplosionCondition.survivesExplosion());
 			table.withPool(pool);
 		}

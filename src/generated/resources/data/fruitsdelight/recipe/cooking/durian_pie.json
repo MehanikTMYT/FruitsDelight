@@ -2,21 +2,11 @@
   "type": "farmersdelight:cooking",
   "experience": 0.1,
   "ingredients": [
-    {
-      "item": "fruitsdelight:durian_flesh"
-    },
-    {
-      "item": "fruitsdelight:durian_flesh"
-    },
-    {
-      "item": "farmersdelight:pie_crust"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "fruitsdelight:durian_flesh",
+    "fruitsdelight:durian_flesh",
+    "farmersdelight:pie_crust",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "meals",
   "result": {

@@ -7,20 +7,15 @@
   ],
   "type": "create:filling",
   "ingredients": [
+    "minecraft:glass_bottle",
     {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 125,
-      "fluid": "fruitsdelight:glowberry_jam"
+      "ingredient": "fruitsdelight:glowberry_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:glowberry_jam"
-      }
+      "id": "fruitsdelight:glowberry_jam"
     }
   ]
 }

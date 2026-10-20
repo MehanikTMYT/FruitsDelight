@@ -8,13 +8,10 @@
   "type": "create:mixing",
   "heat_requirement": "heated",
   "ingredients": [
+    "minecraft:slime_ball",
     {
-      "item": "minecraft:slime_ball"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 125,
-      "fluid": "fruitsdelight:apple_jam"
+      "ingredient": "fruitsdelight:apple_jam"
     }
   ],
   "results": [

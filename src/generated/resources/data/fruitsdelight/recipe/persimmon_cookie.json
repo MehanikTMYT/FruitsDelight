@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "A": {
-      "item": "minecraft:wheat"
-    },
-    "B": {
-      "item": "fruitsdelight:dried_persimmon"
-    }
+    "A": "minecraft:wheat",
+    "B": "fruitsdelight:dried_persimmon"
   },
   "pattern": [
     "ABA"

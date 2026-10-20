@@ -2,24 +2,12 @@
   "type": "farmersdelight:cooking",
   "experience": 0.1,
   "ingredients": [
-    {
-      "tag": "c:foods/fruits/cranberry"
-    },
-    {
-      "tag": "c:foods/fruits/cranberry"
-    },
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruits/cranberry",
+    "#c:foods/fruits/cranberry",
+    "#c:foods/dough",
+    "#c:drinks/milk",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "meals",
   "result": {

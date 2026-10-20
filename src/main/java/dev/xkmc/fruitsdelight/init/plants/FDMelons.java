@@ -171,7 +171,7 @@ public enum FDMelons implements PlantDataEntry<FDMelons> {
 		pvd.singleItem(DataIngredient.items(getSlice()), RecipeCategory.MISC, this::getSeed, 1, 1);
 		pvd.square(DataIngredient.items(getSlice()), RecipeCategory.MISC, this::getMelonBlock, false);
 		FruitCookingRecipes.cutting(Ingredient.of(getMelonBlock()),
-				Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(TagRef.KNIFE)), getSlice(), 9, 1).save(pvd);
+				Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(TagRef.KNIFE)), getSlice(), 9, 1).save(pvd, FruitsDelight.loc("cutting/" + name().toLowerCase(Locale.ROOT)));
 	}
 
     private void buildMelonModel(DataGenContext<Block, Block> ctx, RegistrateBlockModelGenerator pvd) {

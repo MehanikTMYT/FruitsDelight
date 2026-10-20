@@ -2,33 +2,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "fruitsdelight:mango_jello"
-    },
-    {
-      "item": "fruitsdelight:mango_jello"
-    },
-    {
-      "item": "fruitsdelight:mango_jello"
-    },
-    {
-      "item": "fruitsdelight:mango_jello"
-    },
-    {
-      "item": "fruitsdelight:mango_jello"
-    },
-    {
-      "item": "fruitsdelight:mango_jello"
-    },
-    {
-      "item": "fruitsdelight:mango_jello"
-    },
-    {
-      "item": "fruitsdelight:mango_jello"
-    }
+    "fruitsdelight:mango_jello",
+    "fruitsdelight:mango_jello",
+    "fruitsdelight:mango_jello",
+    "fruitsdelight:mango_jello",
+    "fruitsdelight:mango_jello",
+    "fruitsdelight:mango_jello",
+    "fruitsdelight:mango_jello",
+    "fruitsdelight:mango_jello"
   ],
   "result": {
-    "count": 1,
     "id": "fruitsdelight:mango_jello_block"
   }
 }

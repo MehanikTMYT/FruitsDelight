@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:durian_jam"
+      "ingredient": "fruitsdelight:durian_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:durian_jam_block"
-      }
+      "id": "fruitsdelight:durian_jam_block"
     }
   ]
 }

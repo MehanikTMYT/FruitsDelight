@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:peach_jam"
+      "ingredient": "fruitsdelight:peach_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:peach_jam_block"
-      }
+      "id": "fruitsdelight:peach_jam_block"
     }
   ]
 }

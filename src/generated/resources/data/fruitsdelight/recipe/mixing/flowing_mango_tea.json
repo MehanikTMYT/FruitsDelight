@@ -8,22 +8,13 @@
   "type": "create:mixing",
   "heat_requirement": "heated",
   "ingredients": [
+    "minecraft:sugar",
+    "#minecraft:leaves",
+    "#c:foods/fruits/mango",
+    "#c:foods/fruits/mango",
     {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "minecraft:leaves"
-    },
-    {
-      "tag": "c:foods/fruits/mango"
-    },
-    {
-      "tag": "c:foods/fruits/mango"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 250,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

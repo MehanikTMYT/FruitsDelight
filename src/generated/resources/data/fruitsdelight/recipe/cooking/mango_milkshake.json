@@ -1,24 +1,16 @@
 {
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:glass_bottle"
   },
   "experience": 0.1,
   "ingredients": [
-    {
-      "tag": "c:foods/fruits/mango"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruits/mango",
+    "#c:drinks/milk",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 1,
     "id": "fruitsdelight:mango_milkshake"
   }
 }

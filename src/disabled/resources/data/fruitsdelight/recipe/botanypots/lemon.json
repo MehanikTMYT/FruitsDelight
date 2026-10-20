@@ -1,0 +1,43 @@
+{
+  "display": {
+    "block_state": {
+      "block": "fruitsdelight:lemon_tree",
+      "properties": {
+        "age": "2",
+        "half": "lower"
+      }
+    },
+    "options": {},
+    "type": "botanypots:simple"
+  },
+  "drops": {
+    "items": [
+      {
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:lemon"
+        }
+      },
+      {
+        "chance": 0.05,
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:lemon"
+        }
+      }
+    ],
+    "type": "botanypots:items"
+  },
+  "input": {
+    "item": "fruitsdelight:lemon_seeds"
+  },
+  "light_level": 12,
+  "neoforge:conditions": [
+    {
+      "modid": "botanypots",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "type": "botanypots:crop",
+  "yield_scale": 0.0
+}

@@ -8,22 +8,13 @@
   "type": "create:mixing",
   "heat_requirement": "heated",
   "ingredients": [
+    "#c:foods/fruits/bayberry",
+    "#c:foods/fruits/bayberry",
+    "#c:foods/fruits/bayberry",
+    "#c:foods/fruits/bayberry",
     {
-      "tag": "c:foods/fruits/bayberry"
-    },
-    {
-      "tag": "c:foods/fruits/bayberry"
-    },
-    {
-      "tag": "c:foods/fruits/bayberry"
-    },
-    {
-      "tag": "c:foods/fruits/bayberry"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 250,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

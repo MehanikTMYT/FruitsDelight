@@ -3,21 +3,14 @@
   "category": "misc",
   "ingredients": [
     {
-      "type": "l2core:potion",
+      "neoforge:ingredient_type": "l2core:potion",
       "potion": "minecraft:water"
     },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruits/lemon"
-    },
-    {
-      "tag": "c:foods/fruits/lemon"
-    }
+    "minecraft:sugar",
+    "#c:foods/fruits/lemon",
+    "#c:foods/fruits/lemon"
   ],
   "result": {
-    "count": 1,
     "id": "fruitsdelight:lemon_juice"
   }
 }

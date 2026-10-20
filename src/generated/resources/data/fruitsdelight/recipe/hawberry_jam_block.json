@@ -2,33 +2,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "fruitsdelight:hawberry_jam"
-    },
-    {
-      "item": "fruitsdelight:hawberry_jam"
-    },
-    {
-      "item": "fruitsdelight:hawberry_jam"
-    },
-    {
-      "item": "fruitsdelight:hawberry_jam"
-    },
-    {
-      "item": "fruitsdelight:hawberry_jam"
-    },
-    {
-      "item": "fruitsdelight:hawberry_jam"
-    },
-    {
-      "item": "fruitsdelight:hawberry_jam"
-    },
-    {
-      "item": "fruitsdelight:hawberry_jam"
-    }
+    "fruitsdelight:hawberry_jam",
+    "fruitsdelight:hawberry_jam",
+    "fruitsdelight:hawberry_jam",
+    "fruitsdelight:hawberry_jam",
+    "fruitsdelight:hawberry_jam",
+    "fruitsdelight:hawberry_jam",
+    "fruitsdelight:hawberry_jam",
+    "fruitsdelight:hawberry_jam"
   ],
   "result": {
-    "count": 1,
     "id": "fruitsdelight:hawberry_jam_block"
   }
 }

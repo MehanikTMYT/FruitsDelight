@@ -7,21 +7,11 @@
   ],
   "type": "create:mixing",
   "ingredients": [
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    }
+    "minecraft:glass_bottle",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice"
   ],
   "results": [
     {

@@ -7,20 +7,15 @@
   ],
   "type": "create:filling",
   "ingredients": [
+    "minecraft:bowl",
     {
-      "item": "minecraft:bowl"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 125,
-      "fluid": "fruitsdelight:durian_jello"
+      "ingredient": "fruitsdelight:durian_jello"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:durian_jello"
-      }
+      "id": "fruitsdelight:durian_jello"
     }
   ]
 }

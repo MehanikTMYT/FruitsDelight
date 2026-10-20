@@ -1,0 +1,19 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "fruitsdelight:item/durian_helmet_head"
+        },
+        "when": "head"
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "fruitsdelight:item/durian_helmet_flat"
+    },
+    "property": "minecraft:display_context"
+  }
+}

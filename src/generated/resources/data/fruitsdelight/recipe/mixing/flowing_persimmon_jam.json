@@ -8,22 +8,13 @@
   "type": "create:mixing",
   "heat_requirement": "heated",
   "ingredients": [
+    "fruitsdelight:lemon_slice",
+    "minecraft:sugar",
+    "#c:foods/fruits/persimmon",
+    "#c:foods/fruits/persimmon",
     {
-      "item": "fruitsdelight:lemon_slice"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruits/persimmon"
-    },
-    {
-      "tag": "c:foods/fruits/persimmon"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 100,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

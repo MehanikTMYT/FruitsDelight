@@ -7,16 +7,12 @@
   ],
   "type": "create:cutting",
   "ingredients": [
-    {
-      "item": "fruitsdelight:pineapple"
-    }
+    "fruitsdelight:pineapple"
   ],
   "results": [
     {
       "count": 8,
-      "item": {
-        "id": "fruitsdelight:pineapple_slice"
-      }
+      "id": "fruitsdelight:pineapple_slice"
     }
   ]
 }

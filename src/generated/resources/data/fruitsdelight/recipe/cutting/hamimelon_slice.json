@@ -7,16 +7,12 @@
   ],
   "type": "create:cutting",
   "ingredients": [
-    {
-      "item": "fruitsdelight:hamimelon"
-    }
+    "fruitsdelight:hamimelon"
   ],
   "results": [
     {
       "count": 9,
-      "item": {
-        "id": "fruitsdelight:hamimelon_slice"
-      }
+      "id": "fruitsdelight:hamimelon_slice"
     }
   ]
 }

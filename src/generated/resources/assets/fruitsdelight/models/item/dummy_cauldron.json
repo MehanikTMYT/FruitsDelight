@@ -14,5 +14,13 @@
       ]
     }
   },
-  "gui_light": "side"
+  "gui_light": "side",
+  "textures": {
+    "bottom": "minecraft:block/cauldron_bottom",
+    "content": "minecraft:block/water_still",
+    "inside": "minecraft:block/cauldron_inner",
+    "particle": "minecraft:block/cauldron_side",
+    "side": "minecraft:block/cauldron_side",
+    "top": "minecraft:block/cauldron_top"
+  }
 }

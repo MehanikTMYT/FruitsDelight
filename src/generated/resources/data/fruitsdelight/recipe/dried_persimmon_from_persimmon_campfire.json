@@ -3,11 +3,8 @@
   "category": "food",
   "cookingtime": 600,
   "experience": 0.1,
-  "ingredient": {
-    "tag": "c:foods/fruits/persimmon"
-  },
+  "ingredient": "#c:foods/fruits/persimmon",
   "result": {
-    "count": 1,
     "id": "fruitsdelight:dried_persimmon"
   }
 }

@@ -46,8 +46,7 @@ public class Durian {
 
 	public static ItemBuilder<? extends BlockItem, BlockBuilder<SaplingBlock, L2Registrate>> sapling(
 			BlockBuilder<SaplingBlock, L2Registrate> builder) {
-		return builder.item(BlockItem::new)
-				.properties(p -> p.useItemDescriptionPrefix())
+		return builder.item((block, p) -> new BlockItem(block, p.useItemDescriptionPrefix()))
                 .model(() -> (ctx, pvd) -> pvd.generateFlatItem(ctx.get(), pvd.modItemTexture("durian_seed")))
 				.lang("Durian Seed");
 	}

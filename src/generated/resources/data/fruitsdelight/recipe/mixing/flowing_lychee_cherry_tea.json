@@ -8,28 +8,15 @@
   "type": "create:mixing",
   "heat_requirement": "heated",
   "ingredients": [
+    "minecraft:sugar",
+    "minecraft:cherry_leaves",
+    "#c:foods/fruits/lychee",
+    "#c:foods/fruits/lychee",
+    "#c:foods/fruits/lychee",
+    "#c:foods/fruits/lychee",
     {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:cherry_leaves"
-    },
-    {
-      "tag": "c:foods/fruits/lychee"
-    },
-    {
-      "tag": "c:foods/fruits/lychee"
-    },
-    {
-      "tag": "c:foods/fruits/lychee"
-    },
-    {
-      "tag": "c:foods/fruits/lychee"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 250,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

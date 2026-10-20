@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fruitsdelight:item/dummy_cauldron",
+    "tints": [
+      {
+        "type": "fruitsdelight:cauldron"
+      }
+    ]
+  }
+}

@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:bayberry_jam"
+      "ingredient": "fruitsdelight:bayberry_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:bayberry_jam_block"
-      }
+      "id": "fruitsdelight:bayberry_jam_block"
     }
   ]
 }

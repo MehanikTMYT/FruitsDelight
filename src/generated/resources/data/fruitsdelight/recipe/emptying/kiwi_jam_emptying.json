@@ -7,15 +7,11 @@
   ],
   "type": "create:emptying",
   "ingredients": [
-    {
-      "item": "fruitsdelight:kiwi_jam"
-    }
+    "fruitsdelight:kiwi_jam"
   ],
   "results": [
     {
-      "item": {
-        "id": "minecraft:glass_bottle"
-      }
+      "id": "minecraft:glass_bottle"
     },
     {
       "amount": 125,

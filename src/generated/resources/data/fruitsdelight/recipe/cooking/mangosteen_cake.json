@@ -1,33 +1,19 @@
 {
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 0.1,
   "ingredients": [
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:wheat"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruits/mangosteen"
-    },
-    {
-      "tag": "c:foods/fruits/mangosteen"
-    }
+    "minecraft:wheat",
+    "minecraft:wheat",
+    "minecraft:sugar",
+    "minecraft:sugar",
+    "#c:foods/fruits/mangosteen",
+    "#c:foods/fruits/mangosteen"
   ],
   "recipe_book_tab": "meals",
   "result": {
-    "count": 1,
     "id": "fruitsdelight:mangosteen_cake"
   }
 }

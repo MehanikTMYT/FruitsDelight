@@ -7,25 +7,20 @@
   ],
   "type": "create:filling",
   "ingredients": [
+    "minecraft:bread",
     {
-      "item": "minecraft:bread"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 125,
-      "fluid": "fruitsdelight:peach_jam"
+      "ingredient": "fruitsdelight:peach_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "components": {
-          "fruitsdelight:fruits": [
-            "PEACH"
-          ]
-        },
-        "id": "fruitsdelight:jam_bread"
-      }
+      "components": {
+        "fruitsdelight:fruits": [
+          "PEACH"
+        ]
+      },
+      "id": "fruitsdelight:jam_bread"
     }
   ]
 }

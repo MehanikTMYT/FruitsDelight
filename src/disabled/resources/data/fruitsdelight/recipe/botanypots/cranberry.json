@@ -1,0 +1,42 @@
+{
+  "display": {
+    "block_state": {
+      "block": "fruitsdelight:cranberry_bush",
+      "properties": {
+        "age": "2"
+      }
+    },
+    "options": {},
+    "type": "botanypots:simple"
+  },
+  "drops": {
+    "items": [
+      {
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:cranberry"
+        }
+      },
+      {
+        "chance": 0.05,
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:cranberry"
+        }
+      }
+    ],
+    "type": "botanypots:items"
+  },
+  "input": {
+    "item": "fruitsdelight:cranberry"
+  },
+  "light_level": 12,
+  "neoforge:conditions": [
+    {
+      "modid": "botanypots",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "type": "botanypots:crop",
+  "yield_scale": 0.0
+}

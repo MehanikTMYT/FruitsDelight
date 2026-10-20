@@ -60,3 +60,26 @@ spreads retained; generated resources and runtime behavior still require QA.
 - Effect immunity checks dereference the effect holder before checking `EffectRemovalEffect`.
 - The current archived generated resources still contain legacy random patches and lack native
   item definitions. Regeneration is in progress; successful compilation is NOT release readiness.
+
+## Datagen follow-up — 2026-10-20
+
+- Official upstream `1.21` remains `f9ec48a`; no `26.1` or `26.1.2` heads.
+- Full build passed in `port-logs/followup-22-build.log`.
+- FD cooking uses its public recipe codec and `ItemStackTemplate`, preserving forward tag references without creating live stacks before components are bound.
+- FD cutting uses real `ChanceResult` templates. Original `cutting/durian` and `cutting/fig_pudding` IDs are retained explicitly.
+- Pineapple overrides the copied wheat map-color function, which reads an incompatible AGE property. Durian seed keeps its original item translation key.
+- The L2Core `intRangeState` helper accesses a private Minecraft constructor at runtime. Fruits uses public exact predicates for bush ages 2, 3 and 4 instead; the accepted states are unchanged.
+- `python3 qa/check_generated.py` compares against the original git commit: 480 recipe IDs retained, 51 FD recipes checked, 274 native item definitions, no old random-patch features. Re-run after complete datagen; this does not validate game codecs or gameplay.
+- Create-enabled datagen exposed an unrelated Compatibility `CitizenStockKeeperBlock` registration without an ID (`data-13.log`). The datagen harness now excludes the host Compatibility mod while retaining real dependency jars. Combined runtime still needs verification.
+- Full datagen, final packaged resources, dedicated-server and Xvfb client QA are still pending. No release-ready claim.
+
+## Generated resources verified — 2026-10-20
+
+- `followup-25-build.log`: full build passed. `data-18.log`: complete datagen with real FD and Create passed.
+- `resource-parity.log`: 462 active original recipe IDs/types retained; 312 FD/Create recipes preserve ingredients, counts, fluid types/volumes, heat, container and component data after codec-format normalization.
+- 18 original BotanyPots recipes are preserved in `src/disabled/resources`; their generator remains disabled pending a tested target BotanyPots API. They are intentionally not packaged as validated target recipes.
+- 274 native item definitions generated. Legacy item model wrappers were replaced by direct block-model references where appropriate. All five old random-patch features were regenerated.
+- Create fluid inputs explicitly use still fluids, matching the original API; fluid outputs use templates during datagen. Cutting IDs stay separate for FD and Create.
+- Compatibility stock keeper registration fix is separate commit `0917ad6b` in its own worktree. Compilation passed; combined runtime remains pending.
+- Create's nested Registrate is selected as `MC26.1-1.5.0+nknown`; adding a loose `MC26.1-1.5.7` produces a duplicate-module failure. Do not install both loose and nested copies.
+- Final packaging/build after regeneration, mixin check, dedicated server and Xvfb gameplay QA remain pending. Dependency minimization is the next authorized task.

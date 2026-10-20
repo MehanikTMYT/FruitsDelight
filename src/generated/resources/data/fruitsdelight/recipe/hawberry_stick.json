@@ -2,27 +2,14 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "c:foods/fruits/hawberry"
-    },
-    {
-      "tag": "c:foods/fruits/hawberry"
-    },
-    {
-      "tag": "c:foods/fruits/hawberry"
-    },
-    {
-      "item": "minecraft:stick"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruits/hawberry",
+    "#c:foods/fruits/hawberry",
+    "#c:foods/fruits/hawberry",
+    "minecraft:stick",
+    "minecraft:sugar",
+    "minecraft:sugar"
   ],
   "result": {
-    "count": 1,
     "id": "fruitsdelight:hawberry_stick"
   }
 }

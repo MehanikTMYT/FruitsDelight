@@ -8,28 +8,15 @@
   "type": "create:mixing",
   "heat_requirement": "heated",
   "ingredients": [
+    "fruitsdelight:lemon_slice",
+    "minecraft:sugar",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice",
+    "fruitsdelight:hamimelon_slice",
     {
-      "item": "fruitsdelight:lemon_slice"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "item": "fruitsdelight:hamimelon_slice"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 100,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

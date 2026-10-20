@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:lychee_jello"
+      "ingredient": "fruitsdelight:lychee_jello"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:lychee_jello_block"
-      }
+      "id": "fruitsdelight:lychee_jello_block"
     }
   ]
 }

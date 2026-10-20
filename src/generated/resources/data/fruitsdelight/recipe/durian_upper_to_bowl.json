@@ -2,12 +2,9 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "fruitsdelight:durian_shell"
-    }
+    "fruitsdelight:durian_shell"
   ],
   "result": {
-    "count": 1,
     "id": "minecraft:bowl"
   }
 }

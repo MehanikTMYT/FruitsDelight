@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:durian_jello"
+      "ingredient": "fruitsdelight:durian_jello"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:durian_jello_block"
-      }
+      "id": "fruitsdelight:durian_jello_block"
     }
   ]
 }

@@ -5,7 +5,7 @@
         "model": "fruitsdelight:block/durian_leaves"
       },
       "when": {
-        "leaf": "leaf|budding"
+        "leaf": "budding|leaf"
       }
     },
     {

@@ -63,6 +63,7 @@ public enum FDPineapple implements PlantDataEntry<FDPineapple> {
 
 		PLANT = FruitsDelight.REGISTRATE.block(name, p -> new PineappleBlock(p))
 				.initialProperties(() -> Blocks.WHEAT)
+                .properties(p -> p.mapColor(net.minecraft.world.level.material.MapColor.PLANT))
                 .blockstate(() -> this::buildPlantModel)
 				.loot(this::buildPlantLoot)
 				.register();
@@ -124,7 +125,7 @@ public enum FDPineapple implements PlantDataEntry<FDPineapple> {
 						Ingredient.of(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM).getOrThrow(TagRef.KNIFE)), getSlice(), 6, 1)
 				.addResult(getSapling())
 				.addResultWithChance(getSapling(), 0.5f)
-				.save(pvd);
+				.save(pvd, FruitsDelight.loc("cutting/" + name().toLowerCase(Locale.ROOT)));
 	}
 
 	public BaseBushBlock getPlant() {

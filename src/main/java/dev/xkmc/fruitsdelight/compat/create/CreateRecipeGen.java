@@ -49,33 +49,33 @@ public class CreateRecipeGen {
 			int cost = e.jamCost;
 
 			var b = mixing(jamFluid.getId());
-			b.withFluidIngredients(SizedFluidIngredient.of(Fluids.WATER, 100));
+			b.withFluidIngredients(fluidIngredient(Fluids.WATER, 100));
 			List<Ingredient> list = new ArrayList<>(List.of(
 					Ingredient.of(FDFood.LEMON_SLICE.get()), Ingredient.of(Items.SUGAR)));
 			for (int i = 0; i < cost; i++)
-				list.add(e.getFruitTag());
+				list.add(e.getFruitTag(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM)));
 			b.withItemIngredients(list.toArray(Ingredient[]::new));
 			b.output(jamFluid.get(), 125);
 			b.requiresHeat(HeatCondition.HEATED);
 			b.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			mixing(jelloFluid.getId())
-					.withFluidIngredients(SizedFluidIngredient.of(jamFluid.get(), 125))
+					.withFluidIngredients(fluidIngredient(jamFluid.get(), 125))
 					.withItemIngredients(Ingredient.of(Items.SLIME_BALL))
 					.requiresHeat(HeatCondition.HEATED)
 					.output(jelloFluid.get(), 125)
 					.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			filling(jamItem.getId().withSuffix("_bread"))
-					.withFluidIngredients(SizedFluidIngredient.of(jamFluid.get(), 125))
+					.withFluidIngredients(fluidIngredient(jamFluid.get(), 125))
 					.withItemIngredients(Ingredient.of(Items.BREAD))
-					.output(FDFoodItem.setContent(FDFood.JAM_BREAD.get(), e))
+					.output(fruitOutput(FDFood.JAM_BREAD.get(), e))
 					.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			filling(jamItem.getId().withSuffix("_roll"))
-					.withFluidIngredients(SizedFluidIngredient.of(jamFluid.get(), 125))
+					.withFluidIngredients(fluidIngredient(jamFluid.get(), 125))
 					.withItemIngredients(Ingredient.of(FDFood.HAWBERRY_SHEET.get()))
-					.output(FDFoodItem.setContent(FDFood.HAWBERRY_ROLL.get(), e))
+					.output(fruitOutput(FDFood.HAWBERRY_ROLL.get(), e))
 					.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			fluidRecipes(pvd, jamBlock, jamFluid, jamItem, Items.GLASS_BOTTLE);
@@ -86,11 +86,11 @@ public class CreateRecipeGen {
 			var juice = FDFluids.JUICE[e.ordinal()];
 			var builder = mixing(juice.getId());
 			if (e.type.category.waterMix) {
-				builder.withFluidIngredients(SizedFluidIngredient.of(Fluids.WATER, 250));
+				builder.withFluidIngredients(fluidIngredient(Fluids.WATER, 250));
 			}
-			List<Ingredient> list = new ArrayList<>(e.type.list.get());
+			List<Ingredient> list = new ArrayList<>(e.type.list.apply(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM)));
 			for (int i = 0; i < e.fruit.jamCost; i++)
-				list.add(e.getFruitTag());
+				list.add(e.getFruitTag(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM)));
 			builder.withItemIngredients(list.toArray(Ingredient[]::new));
 			builder.output(juice.get(), 250);
 			if (e.type.category.heated)
@@ -98,7 +98,7 @@ public class CreateRecipeGen {
 			builder.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 			filling(e.item.getId())
-					.withFluidIngredients(SizedFluidIngredient.of(juice.get(), 250))
+					.withFluidIngredients(fluidIngredient(juice.get(), 250))
 					.withItemIngredients(Ingredient.of(Items.GLASS_BOTTLE))
 					.output(e.item)
 					.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
@@ -144,6 +144,15 @@ public class CreateRecipeGen {
 		}
 	}
 
+    private static SizedFluidIngredient fluidIngredient(net.minecraft.world.level.material.Fluid fluid, int amount) {
+        return SizedFluidIngredient.of(com.simibubi.create.foundation.fluid.FluidHelper.convertToStill(fluid), amount);
+    }
+
+    private static net.minecraft.world.item.ItemStackTemplate fruitOutput(Item item, FruitType fruit) {
+        return new net.minecraft.world.item.ItemStackTemplate(item,
+                net.minecraft.core.component.DataComponentPatch.builder().set(FDItems.FRUITS.get(), List.of(fruit)).build());
+    }
+
 	private static void fluidRecipes(RegistrateRecipeProvider pvd,
 									 BlockEntry<?> block,
 									 FluidEntry<?> fluid,
@@ -151,12 +160,12 @@ public class CreateRecipeGen {
 									 Item container) {
 
 		compacting(block.getId())
-				.withFluidIngredients(SizedFluidIngredient.of(fluid.get(), 1000))
+				.withFluidIngredients(fluidIngredient(fluid.get(), 1000))
 				.output(block)
 				.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
 
 		filling(item.getId())
-				.withFluidIngredients(SizedFluidIngredient.of(fluid.get(), 125))
+				.withFluidIngredients(fluidIngredient(fluid.get(), 125))
 				.withItemIngredients(Ingredient.of(container))
 				.output(item)
 				.build(ConditionalRecipeWrapper.mod(pvd, Create.ID));
@@ -169,23 +178,47 @@ public class CreateRecipeGen {
 	}
 
 	private static StandardProcessingRecipe.Builder<MixingRecipe> mixing(Identifier id) {
-		return new StandardProcessingRecipe.Builder<>(MixingRecipe::new, id);
+		return new TemplateBuilder<>(MixingRecipe::new, id);
 	}
 
 	private static StandardProcessingRecipe.Builder<CompactingRecipe> compacting(Identifier id) {
-		return new StandardProcessingRecipe.Builder<>(CompactingRecipe::new, id);
+		return new TemplateBuilder<>(CompactingRecipe::new, id);
 	}
 
 	private static StandardProcessingRecipe.Builder<FillingRecipe> filling(Identifier id) {
-		return new StandardProcessingRecipe.Builder<>(FillingRecipe::new, id);
+		return new TemplateBuilder<>(FillingRecipe::new, id);
 	}
 
 	private static StandardProcessingRecipe.Builder<EmptyingRecipe> emptying(Identifier id) {
-		return new StandardProcessingRecipe.Builder<>(EmptyingRecipe::new, id);
+		return new TemplateBuilder<>(EmptyingRecipe::new, id);
 	}
 
 	private static StandardProcessingRecipe.Builder<CuttingRecipe> cutting(Identifier id) {
-		return new StandardProcessingRecipe.Builder<>(CuttingRecipe::new, id);
+		return new TemplateBuilder<>(CuttingRecipe::new, id);
 	}
+
+    /** Create's fluid convenience overload creates live stacks before datagen components bind. */
+    private static final class TemplateBuilder<R extends StandardProcessingRecipe<?>>
+            extends StandardProcessingRecipe.Builder<R> {
+        private TemplateBuilder(StandardProcessingRecipe.Factory<R> factory, Identifier id) {
+            super(factory, id);
+        }
+
+        @Override
+        protected TemplateParams createParams() { return new TemplateParams(); }
+
+        @Override
+        public StandardProcessingRecipe.Builder<R> output(net.minecraft.world.level.material.Fluid fluid, int amount) {
+            ((TemplateParams) params).addFluid(
+                    com.simibubi.create.foundation.fluid.FluidHelper.convertToStill(fluid), amount);
+            return this;
+        }
+    }
+
+    private static final class TemplateParams extends com.simibubi.create.content.processing.recipe.ProcessingRecipeParams {
+        private void addFluid(net.minecraft.world.level.material.Fluid fluid, int amount) {
+            fluidResultTemplates.add(new net.neoforged.neoforge.fluids.FluidStackTemplate(fluid, amount));
+        }
+    }
 
 }

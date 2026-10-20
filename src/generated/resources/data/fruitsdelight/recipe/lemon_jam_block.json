@@ -2,33 +2,16 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "item": "fruitsdelight:lemon_jam"
-    },
-    {
-      "item": "fruitsdelight:lemon_jam"
-    },
-    {
-      "item": "fruitsdelight:lemon_jam"
-    },
-    {
-      "item": "fruitsdelight:lemon_jam"
-    },
-    {
-      "item": "fruitsdelight:lemon_jam"
-    },
-    {
-      "item": "fruitsdelight:lemon_jam"
-    },
-    {
-      "item": "fruitsdelight:lemon_jam"
-    },
-    {
-      "item": "fruitsdelight:lemon_jam"
-    }
+    "fruitsdelight:lemon_jam",
+    "fruitsdelight:lemon_jam",
+    "fruitsdelight:lemon_jam",
+    "fruitsdelight:lemon_jam",
+    "fruitsdelight:lemon_jam",
+    "fruitsdelight:lemon_jam",
+    "fruitsdelight:lemon_jam",
+    "fruitsdelight:lemon_jam"
   ],
   "result": {
-    "count": 1,
     "id": "fruitsdelight:lemon_jam_block"
   }
 }

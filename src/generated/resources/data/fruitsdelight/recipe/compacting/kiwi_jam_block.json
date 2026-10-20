@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:kiwi_jam"
+      "ingredient": "fruitsdelight:kiwi_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:kiwi_jam_block"
-      }
+      "id": "fruitsdelight:kiwi_jam_block"
     }
   ]
 }

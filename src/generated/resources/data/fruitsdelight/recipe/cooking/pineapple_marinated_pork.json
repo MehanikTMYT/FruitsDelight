@@ -1,33 +1,19 @@
 {
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 0.1,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_pork"
-    },
-    {
-      "item": "fruitsdelight:pineapple_slice"
-    },
-    {
-      "item": "fruitsdelight:pineapple_slice"
-    },
-    {
-      "item": "fruitsdelight:pineapple_slice"
-    },
-    {
-      "item": "fruitsdelight:pineapple_slice"
-    },
-    {
-      "item": "minecraft:carrot"
-    }
+    "#c:foods/raw_pork",
+    "fruitsdelight:pineapple_slice",
+    "fruitsdelight:pineapple_slice",
+    "fruitsdelight:pineapple_slice",
+    "fruitsdelight:pineapple_slice",
+    "minecraft:carrot"
   ],
   "recipe_book_tab": "meals",
   "result": {
-    "count": 1,
     "id": "fruitsdelight:pineapple_marinated_pork"
   }
 }

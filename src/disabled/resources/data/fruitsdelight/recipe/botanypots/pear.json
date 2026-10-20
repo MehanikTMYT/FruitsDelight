@@ -1,0 +1,63 @@
+{
+  "display": {
+    "block_state": {
+      "block": "fruitsdelight:pear_sapling",
+      "properties": {
+        "stage": "0"
+      }
+    },
+    "options": {},
+    "type": "botanypots:simple"
+  },
+  "drops": {
+    "items": [
+      {
+        "result": {
+          "count": 1,
+          "id": "minecraft:birch_log"
+        }
+      },
+      {
+        "chance": 0.5,
+        "result": {
+          "count": 1,
+          "id": "minecraft:birch_log"
+        }
+      },
+      {
+        "result": {
+          "count": 2,
+          "id": "fruitsdelight:pear"
+        }
+      },
+      {
+        "chance": 0.5,
+        "result": {
+          "count": 2,
+          "id": "fruitsdelight:pear"
+        }
+      },
+      {
+        "chance": 0.15,
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:pear_sapling"
+        }
+      }
+    ],
+    "type": "botanypots:items"
+  },
+  "grow_time": 2400,
+  "input": {
+    "item": "fruitsdelight:pear_sapling"
+  },
+  "light_level": 7,
+  "neoforge:conditions": [
+    {
+      "modid": "botanypots",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "type": "botanypots:crop",
+  "yield_scale": 0.0
+}

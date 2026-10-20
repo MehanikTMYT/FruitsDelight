@@ -7,5 +7,6 @@
       "loot_table_id": "minecraft:gameplay/sniffer_digging"
     }
   ],
-  "item": "fruitsdelight:durian_sapling"
+  "item": "fruitsdelight:durian_sapling",
+  "priority": 0
 }

@@ -1,0 +1,42 @@
+{
+  "display": {
+    "block_state": {
+      "block": "fruitsdelight:blueberry_bush",
+      "properties": {
+        "age": "2"
+      }
+    },
+    "options": {},
+    "type": "botanypots:simple"
+  },
+  "drops": {
+    "items": [
+      {
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:blueberry"
+        }
+      },
+      {
+        "chance": 0.05,
+        "result": {
+          "count": 1,
+          "id": "fruitsdelight:blueberry"
+        }
+      }
+    ],
+    "type": "botanypots:items"
+  },
+  "input": {
+    "item": "fruitsdelight:blueberry"
+  },
+  "light_level": 12,
+  "neoforge:conditions": [
+    {
+      "modid": "botanypots",
+      "type": "neoforge:mod_loaded"
+    }
+  ],
+  "type": "botanypots:crop",
+  "yield_scale": 0.0
+}

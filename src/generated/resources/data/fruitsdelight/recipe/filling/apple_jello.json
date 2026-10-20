@@ -7,20 +7,15 @@
   ],
   "type": "create:filling",
   "ingredients": [
+    "minecraft:bowl",
     {
-      "item": "minecraft:bowl"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 125,
-      "fluid": "fruitsdelight:apple_jello"
+      "ingredient": "fruitsdelight:apple_jello"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:apple_jello"
-      }
+      "id": "fruitsdelight:apple_jello"
     }
   ]
 }

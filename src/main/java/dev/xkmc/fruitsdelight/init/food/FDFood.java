@@ -112,6 +112,10 @@ public enum FDFood implements IFDFood {
 
 	}
 
+    public Ingredient getFruitTag(net.minecraft.core.HolderGetter<Item> items) {
+        return fruit.getFruitTag(items);
+    }
+
 	public Ingredient getFruitTag() {
 		return fruit.getFruitTag();
 	}

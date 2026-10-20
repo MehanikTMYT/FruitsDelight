@@ -7,15 +7,9 @@
   ],
   "type": "create:mixing",
   "ingredients": [
-    {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "tag": "c:foods/fruits/kiwi"
-    },
-    {
-      "tag": "c:foods/fruits/kiwi"
-    }
+    "minecraft:glass_bottle",
+    "#c:foods/fruits/kiwi",
+    "#c:foods/fruits/kiwi"
   ],
   "results": [
     {

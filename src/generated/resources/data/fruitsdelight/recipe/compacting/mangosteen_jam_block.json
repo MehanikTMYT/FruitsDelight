@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:mangosteen_jam"
+      "ingredient": "fruitsdelight:mangosteen_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:mangosteen_jam_block"
-      }
+      "id": "fruitsdelight:mangosteen_jam_block"
     }
   ]
 }

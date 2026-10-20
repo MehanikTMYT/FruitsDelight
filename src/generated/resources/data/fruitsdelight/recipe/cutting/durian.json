@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "fruitsdelight:durian"
-    }
+    "fruitsdelight:durian"
   ],
   "result": [
     {
@@ -14,24 +12,19 @@
     },
     {
       "item": {
-        "count": 1,
         "id": "fruitsdelight:durian_helmet"
       }
     },
     {
       "item": {
-        "count": 1,
         "id": "fruitsdelight:durian_shell"
       }
     },
     {
       "item": {
-        "count": 1,
         "id": "fruitsdelight:durian_sapling"
       }
     }
   ],
-  "tool": {
-    "tag": "minecraft:axes"
-  }
+  "tool": "#minecraft:axes"
 }

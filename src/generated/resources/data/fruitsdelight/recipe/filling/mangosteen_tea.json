@@ -7,20 +7,15 @@
   ],
   "type": "create:filling",
   "ingredients": [
+    "minecraft:glass_bottle",
     {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 250,
-      "fluid": "fruitsdelight:mangosteen_tea"
+      "ingredient": "fruitsdelight:mangosteen_tea"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:mangosteen_tea"
-      }
+      "id": "fruitsdelight:mangosteen_tea"
     }
   ]
 }

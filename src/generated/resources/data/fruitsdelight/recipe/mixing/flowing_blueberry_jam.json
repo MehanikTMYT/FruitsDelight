@@ -8,28 +8,15 @@
   "type": "create:mixing",
   "heat_requirement": "heated",
   "ingredients": [
+    "fruitsdelight:lemon_slice",
+    "minecraft:sugar",
+    "#c:foods/fruits/blueberry",
+    "#c:foods/fruits/blueberry",
+    "#c:foods/fruits/blueberry",
+    "#c:foods/fruits/blueberry",
     {
-      "item": "fruitsdelight:lemon_slice"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruits/blueberry"
-    },
-    {
-      "tag": "c:foods/fruits/blueberry"
-    },
-    {
-      "tag": "c:foods/fruits/blueberry"
-    },
-    {
-      "tag": "c:foods/fruits/blueberry"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 100,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

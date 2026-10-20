@@ -7,25 +7,20 @@
   ],
   "type": "create:filling",
   "ingredients": [
+    "fruitsdelight:hawberry_sheet",
     {
-      "item": "fruitsdelight:hawberry_sheet"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 125,
-      "fluid": "fruitsdelight:pear_jam"
+      "ingredient": "fruitsdelight:pear_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "components": {
-          "fruitsdelight:fruits": [
-            "PEAR"
-          ]
-        },
-        "id": "fruitsdelight:hawberry_roll"
-      }
+      "components": {
+        "fruitsdelight:fruits": [
+          "PEAR"
+        ]
+      },
+      "id": "fruitsdelight:hawberry_roll"
     }
   ]
 }

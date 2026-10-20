@@ -7,15 +7,11 @@
   ],
   "type": "create:emptying",
   "ingredients": [
-    {
-      "item": "fruitsdelight:peach_tea"
-    }
+    "fruitsdelight:peach_tea"
   ],
   "results": [
     {
-      "item": {
-        "id": "minecraft:glass_bottle"
-      }
+      "id": "minecraft:glass_bottle"
     },
     {
       "amount": 250,

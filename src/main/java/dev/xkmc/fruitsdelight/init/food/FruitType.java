@@ -81,6 +81,10 @@ public enum FruitType implements IFruitType {
 		this(jamCost, color, fruit, null, eff);
 	}
 
+    public Ingredient getFruitTag(net.minecraft.core.HolderGetter<Item> items) {
+        return tag == null ? Ingredient.of(fruit.get()) : Ingredient.of(items.getOrThrow(tag));
+    }
+
 	public Ingredient getFruitTag() {
 		return tag == null ? Ingredient.of(fruit.get()) : Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.getOrThrow(tag));
 	}

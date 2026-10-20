@@ -1,33 +1,19 @@
 {
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:bowl"
   },
   "experience": 0.1,
   "ingredients": [
-    {
-      "tag": "c:foods/raw_chicken"
-    },
-    {
-      "tag": "c:foods/fruits/lychee"
-    },
-    {
-      "tag": "c:foods/fruits/lychee"
-    },
-    {
-      "tag": "c:foods/fruits/lychee"
-    },
-    {
-      "tag": "c:foods/fruits/lychee"
-    },
-    {
-      "tag": "c:foods/cabbage"
-    }
+    "#c:foods/raw_chicken",
+    "#c:foods/fruits/lychee",
+    "#c:foods/fruits/lychee",
+    "#c:foods/fruits/lychee",
+    "#c:foods/fruits/lychee",
+    "#c:foods/cabbage"
   ],
   "recipe_book_tab": "meals",
   "result": {
-    "count": 1,
     "id": "fruitsdelight:lychee_chicken"
   }
 }

@@ -7,19 +7,12 @@
   ],
   "type": "create:mixing",
   "ingredients": [
+    "minecraft:sugar",
+    "#c:foods/fruits/pear",
+    "#c:foods/fruits/pear",
     {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruits/pear"
-    },
-    {
-      "tag": "c:foods/fruits/pear"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 250,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

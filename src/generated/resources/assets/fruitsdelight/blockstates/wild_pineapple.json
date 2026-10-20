@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "fruitsdelight:block/pineapple_wild"
+      "model": "fruitsdelight:block/wild_pineapple"
     }
   }
 }

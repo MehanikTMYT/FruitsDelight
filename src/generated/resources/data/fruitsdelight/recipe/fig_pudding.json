@@ -2,24 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "category": "misc",
   "key": {
-    "D": {
-      "tag": "c:foods/dough"
-    },
-    "E": {
-      "item": "minecraft:egg"
-    },
-    "F": {
-      "tag": "c:foods/fruits/fig"
-    },
-    "J": {
-      "item": "fruitsdelight:orange_jam"
-    },
-    "M": {
-      "tag": "c:drinks/milk"
-    },
-    "S": {
-      "item": "minecraft:sweet_berries"
-    }
+    "D": "#c:foods/dough",
+    "E": "minecraft:egg",
+    "F": "#c:foods/fruits/fig",
+    "J": "fruitsdelight:orange_jam",
+    "M": "#c:drinks/milk",
+    "S": "minecraft:sweet_berries"
   },
   "pattern": [
     "MSM",
@@ -27,7 +15,6 @@
     "FDF"
   ],
   "result": {
-    "count": 1,
     "id": "fruitsdelight:fig_pudding"
   }
 }

@@ -73,6 +73,10 @@ public enum FDJuice implements IFDFood {
 
 	}
 
+    public Ingredient getFruitTag(net.minecraft.core.HolderGetter<Item> items) {
+        return fruit.getFruitTag(items);
+    }
+
 	public Ingredient getFruitTag() {
 		return fruit.getFruitTag();
 	}
@@ -108,8 +112,8 @@ public enum FDJuice implements IFDFood {
 		int count = fruit.jamCost;
 		if (type.category.cook) {
 			var e = FruitCookingRecipes.pot(pvd, item, 1, 200, 0.1f, Items.GLASS_BOTTLE);
-			type.list.get().forEach(e::addIngredient);
-			e.addIngredient(getFruitTag(), count);
+			type.list.apply(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM)).forEach(e::addIngredient);
+			e.addIngredient(getFruitTag(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM)), count);
 			e.setRecipeBookTab(CookingPotRecipeBookTab.DRINKS);
 			e.save(pvd);
 		} else {
@@ -117,8 +121,8 @@ public enum FDJuice implements IFDFood {
 			if (type.category.waterCraft) {
 				e.requires(PotionIngredient.of(Potions.WATER));
 			}
-			type.list.get().forEach(e::requires);
-			e.requires(getFruitTag(), count);
+			type.list.apply(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM)).forEach(e::requires);
+			e.requires(getFruitTag(pvd.registries().lookupOrThrow(net.minecraft.core.registries.Registries.ITEM)), count);
 			e.save(pvd);
 		}
 	}
@@ -127,18 +131,18 @@ public enum FDJuice implements IFDFood {
 	 * For DataGen only
 	 * */
 	public enum Type {
-		JUICE(Category.PLAIN, () -> List.of(Ingredient.of(Items.GLASS_BOTTLE))),
-		SWEETENED(Category.RINSE, () -> List.of((Ingredient.of(Items.SUGAR)))),
-		BOILED(Category.BOIL, List::of),
-		SOUP(Category.SOUP, List::of),
-		TEA(Category.BOIL, () -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(net.minecraft.core.registries.BuiltInRegistries.ITEM.getOrThrow(ItemTags.LEAVES)))),
-		ICED(Category.COLD_COOK, () -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(Items.ICE))),
-		CHERRY(Category.BOIL, () -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(Items.CHERRY_LEAVES)));
+		JUICE(Category.PLAIN, items -> List.of(Ingredient.of(Items.GLASS_BOTTLE))),
+		SWEETENED(Category.RINSE, items -> List.of((Ingredient.of(Items.SUGAR)))),
+		BOILED(Category.BOIL, items -> List.of()),
+		SOUP(Category.SOUP, items -> List.of()),
+		TEA(Category.BOIL, items -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(items.getOrThrow(ItemTags.LEAVES)))),
+		ICED(Category.COLD_COOK, items -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(Items.ICE))),
+		CHERRY(Category.BOIL, items -> List.of(Ingredient.of(Items.SUGAR), Ingredient.of(Items.CHERRY_LEAVES)));
 
 		public final Category category;
-		public final Supplier<List<Ingredient>> list;
+		public final java.util.function.Function<net.minecraft.core.HolderGetter<Item>, List<Ingredient>> list;
 
-		Type(Category category, Supplier<List<Ingredient>> list) {
+		Type(Category category, java.util.function.Function<net.minecraft.core.HolderGetter<Item>, List<Ingredient>> list) {
 			this.category = category;
 			this.list = list;
 		}

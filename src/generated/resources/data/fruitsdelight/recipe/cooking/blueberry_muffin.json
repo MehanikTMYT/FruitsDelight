@@ -2,24 +2,12 @@
   "type": "farmersdelight:cooking",
   "experience": 0.1,
   "ingredients": [
-    {
-      "tag": "c:foods/fruits/blueberry"
-    },
-    {
-      "tag": "c:foods/fruits/blueberry"
-    },
-    {
-      "tag": "c:foods/dough"
-    },
-    {
-      "tag": "c:drinks/milk"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    }
+    "#c:foods/fruits/blueberry",
+    "#c:foods/fruits/blueberry",
+    "#c:foods/dough",
+    "#c:drinks/milk",
+    "#c:eggs",
+    "minecraft:sugar"
   ],
   "recipe_book_tab": "meals",
   "result": {

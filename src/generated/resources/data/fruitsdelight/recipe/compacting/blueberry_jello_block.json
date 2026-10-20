@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:blueberry_jello"
+      "ingredient": "fruitsdelight:blueberry_jello"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:blueberry_jello_block"
-      }
+      "id": "fruitsdelight:blueberry_jello_block"
     }
   ]
 }

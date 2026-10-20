@@ -8,22 +8,13 @@
   "type": "create:mixing",
   "heat_requirement": "heated",
   "ingredients": [
+    "fruitsdelight:lemon_slice",
+    "minecraft:sugar",
+    "#c:foods/fruits/pear",
+    "#c:foods/fruits/pear",
     {
-      "item": "fruitsdelight:lemon_slice"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruits/pear"
-    },
-    {
-      "tag": "c:foods/fruits/pear"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 100,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

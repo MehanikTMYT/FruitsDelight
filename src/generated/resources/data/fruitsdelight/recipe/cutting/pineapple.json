@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "item": "fruitsdelight:pineapple"
-    }
+    "fruitsdelight:pineapple"
   ],
   "result": [
     {
@@ -14,19 +12,15 @@
     },
     {
       "item": {
-        "count": 1,
         "id": "fruitsdelight:pineapple_sapling"
       }
     },
     {
       "chance": 0.5,
       "item": {
-        "count": 1,
         "id": "fruitsdelight:pineapple_sapling"
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  }
+  "tool": "#c:tools/knife"
 }

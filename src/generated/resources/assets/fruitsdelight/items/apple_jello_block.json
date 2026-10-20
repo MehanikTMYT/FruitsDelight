@@ -1,0 +1,12 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fruitsdelight:block/apple_jello_block",
+    "tints": [
+      {
+        "type": "minecraft:constant",
+        "value": -3964099
+      }
+    ]
+  }
+}

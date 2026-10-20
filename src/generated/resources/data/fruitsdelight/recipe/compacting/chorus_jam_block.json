@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:chorus_jam"
+      "ingredient": "fruitsdelight:chorus_jam"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:chorus_jam_block"
-      }
+      "id": "fruitsdelight:chorus_jam_block"
     }
   ]
 }

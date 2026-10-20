@@ -8,16 +8,13 @@
   "type": "create:compacting",
   "ingredients": [
     {
-      "type": "fluid_stack",
       "amount": 1000,
-      "fluid": "fruitsdelight:orange_jello"
+      "ingredient": "fruitsdelight:orange_jello"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:orange_jello_block"
-      }
+      "id": "fruitsdelight:orange_jello_block"
     }
   ]
 }

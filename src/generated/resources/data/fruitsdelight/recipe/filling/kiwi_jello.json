@@ -7,20 +7,15 @@
   ],
   "type": "create:filling",
   "ingredients": [
+    "minecraft:bowl",
     {
-      "item": "minecraft:bowl"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 125,
-      "fluid": "fruitsdelight:kiwi_jello"
+      "ingredient": "fruitsdelight:kiwi_jello"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:kiwi_jello"
-      }
+      "id": "fruitsdelight:kiwi_jello"
     }
   ]
 }

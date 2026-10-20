@@ -3,21 +3,14 @@
   "category": "misc",
   "ingredients": [
     {
-      "type": "l2core:potion",
+      "neoforge:ingredient_type": "l2core:potion",
       "potion": "minecraft:water"
     },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruits/pear"
-    },
-    {
-      "tag": "c:foods/fruits/pear"
-    }
+    "minecraft:sugar",
+    "#c:foods/fruits/pear",
+    "#c:foods/fruits/pear"
   ],
   "result": {
-    "count": 1,
     "id": "fruitsdelight:pear_juice"
   }
 }

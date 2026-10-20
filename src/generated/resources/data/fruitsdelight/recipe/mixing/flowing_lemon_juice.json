@@ -7,19 +7,12 @@
   ],
   "type": "create:mixing",
   "ingredients": [
+    "minecraft:sugar",
+    "#c:foods/fruits/lemon",
+    "#c:foods/fruits/lemon",
     {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:foods/fruits/lemon"
-    },
-    {
-      "tag": "c:foods/fruits/lemon"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 250,
-      "fluid": "minecraft:water"
+      "ingredient": "minecraft:water"
     }
   ],
   "results": [

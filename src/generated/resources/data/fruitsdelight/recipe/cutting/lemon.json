@@ -1,9 +1,7 @@
 {
   "type": "farmersdelight:cutting",
   "ingredients": [
-    {
-      "tag": "c:foods/fruits/lemon"
-    }
+    "#c:foods/fruits/lemon"
   ],
   "result": [
     {
@@ -14,12 +12,9 @@
     },
     {
       "item": {
-        "count": 1,
         "id": "fruitsdelight:lemon_seeds"
       }
     }
   ],
-  "tool": {
-    "tag": "c:tools/knife"
-  }
+  "tool": "#c:tools/knife"
 }

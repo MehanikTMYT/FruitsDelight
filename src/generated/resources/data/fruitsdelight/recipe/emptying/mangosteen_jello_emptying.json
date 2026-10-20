@@ -7,15 +7,11 @@
   ],
   "type": "create:emptying",
   "ingredients": [
-    {
-      "item": "fruitsdelight:mangosteen_jello"
-    }
+    "fruitsdelight:mangosteen_jello"
   ],
   "results": [
     {
-      "item": {
-        "id": "minecraft:bowl"
-      }
+      "id": "minecraft:bowl"
     },
     {
       "amount": 125,

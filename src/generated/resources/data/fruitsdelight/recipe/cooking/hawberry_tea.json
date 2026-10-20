@@ -1,33 +1,19 @@
 {
   "type": "farmersdelight:cooking",
   "container": {
-    "count": 1,
     "id": "minecraft:glass_bottle"
   },
   "experience": 0.1,
   "ingredients": [
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "minecraft:leaves"
-    },
-    {
-      "tag": "c:foods/fruits/hawberry"
-    },
-    {
-      "tag": "c:foods/fruits/hawberry"
-    },
-    {
-      "tag": "c:foods/fruits/hawberry"
-    },
-    {
-      "tag": "c:foods/fruits/hawberry"
-    }
+    "minecraft:sugar",
+    "#minecraft:leaves",
+    "#c:foods/fruits/hawberry",
+    "#c:foods/fruits/hawberry",
+    "#c:foods/fruits/hawberry",
+    "#c:foods/fruits/hawberry"
   ],
   "recipe_book_tab": "drinks",
   "result": {
-    "count": 1,
     "id": "fruitsdelight:hawberry_tea"
   }
 }

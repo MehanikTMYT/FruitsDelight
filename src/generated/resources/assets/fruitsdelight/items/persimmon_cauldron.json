@@ -1,0 +1,11 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "fruitsdelight:block/persimmon_cauldron",
+    "tints": [
+      {
+        "type": "fruitsdelight:cauldron"
+      }
+    ]
+  }
+}

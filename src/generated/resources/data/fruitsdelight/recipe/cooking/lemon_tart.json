@@ -2,21 +2,11 @@
   "type": "farmersdelight:cooking",
   "experience": 0.1,
   "ingredients": [
-    {
-      "tag": "c:foods/fruits/lemon"
-    },
-    {
-      "item": "farmersdelight:pie_crust"
-    },
-    {
-      "tag": "c:eggs"
-    },
-    {
-      "item": "minecraft:sugar"
-    },
-    {
-      "tag": "c:drinks/milk"
-    }
+    "#c:foods/fruits/lemon",
+    "farmersdelight:pie_crust",
+    "#c:eggs",
+    "minecraft:sugar",
+    "#c:drinks/milk"
   ],
   "recipe_book_tab": "meals",
   "result": {

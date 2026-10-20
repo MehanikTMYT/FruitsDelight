@@ -7,20 +7,15 @@
   ],
   "type": "create:filling",
   "ingredients": [
+    "minecraft:glass_bottle",
     {
-      "item": "minecraft:glass_bottle"
-    },
-    {
-      "type": "fluid_stack",
       "amount": 250,
-      "fluid": "fruitsdelight:lychee_cherry_tea"
+      "ingredient": "fruitsdelight:lychee_cherry_tea"
     }
   ],
   "results": [
     {
-      "item": {
-        "id": "fruitsdelight:lychee_cherry_tea"
-      }
+      "id": "fruitsdelight:lychee_cherry_tea"
     }
   ]
 }
