@@ -18,6 +18,18 @@ import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 
 @EventBusSubscriber(modid = FruitsDelight.MODID)
 public class EffectHandlers {
+    // Removal/expiry events run before the active-effect map is updated.
+    // Recompute once at tick end, on the owning logical side, using final state.
+    private static final java.util.Set<LivingEntity> SIZE_REFRESH =
+            java.util.Collections.synchronizedSet(java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>()));
+
+    @SubscribeEvent
+    public static void refreshRemovedSize(net.neoforged.neoforge.event.tick.EntityTickEvent.Post event) {
+        if (event.getEntity() instanceof LivingEntity entity && SIZE_REFRESH.remove(entity)) {
+            entity.refreshDimensions();
+        }
+    }
+
 
 	@SubscribeEvent
 	public static void onEntitySize(EntityEvent.Size event) {
@@ -32,16 +44,16 @@ public class EffectHandlers {
 	public static void onEffectEnd(MobEffectEvent.Expired event) {
 		var ins = event.getEffectInstance();
 		if (ins == null) return;
-		if (ins.getEffect().value() == FDEffects.SHRINKING.get())//TODO fix
-			event.getEntity().refreshDimensions();
+		if (ins.getEffect().value() == FDEffects.SHRINKING.get())
+			SIZE_REFRESH.add(event.getEntity());
 	}
 
 	@SubscribeEvent
 	public static void onEffectEnd(MobEffectEvent.Remove event) {
 		var ins = event.getEffectInstance();
 		if (ins == null) return;
-		if (ins.getEffect().value() == FDEffects.SHRINKING.get())//TODO fix
-			event.getEntity().refreshDimensions();
+		if (ins.getEffect().value() == FDEffects.SHRINKING.get())
+			SIZE_REFRESH.add(event.getEntity());
 	}
 
 	@SubscribeEvent
