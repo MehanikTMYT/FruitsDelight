@@ -137,3 +137,18 @@ Test-only source is in `src/qa`, excluded from the main Gradle source set and re
 ### Additional entity-mechanics QA
 
 Dedicated run port-logs/gameplay-effects-10.log: 2768 assertions, zero failures, clean save/shutdown. Verified disgusted breeding prevention, alienating neighbor effects/source immunity, rage targeting an attackable entity, cycling XP level removal/orbs, safe chorus teleport and leaf-piercing collision/tag propagation (stone still collides). Tests are isolated in src/qa and absent from the release jar. Full projectile flight and remaining client/colony mechanics remain QA. Historical fixture failures are retained in logs; production code and artifact hash are unchanged.
+
+## Final standalone acceptance — port.2, 2026-10-21
+
+**QA_PASSED_NO_CREATE** for Fruits Delight's documented standalone test matrix. This supersedes the preceding standalone QA status; optional/disabled integrations retain their own statuses.
+
+- Fixed a reproduced production defect in EffectHandlers: shrinking removal/expiry refreshed dimensions before NeoForge removed the effect. Queue a weakly referenced refresh for entity tick end. Production commit b0994d1; no balance/recipe changes.
+- Actual generation: 18 feature bindings across 23 biomes, naturally generated Fruits blocks in nine forest chunks. Completed hamimelon/durian lifecycle, actual arrow flight and Sliding boat-friction checks.
+- 144 actual crafting-menu result withdrawals/ingredient consumption; 45 heated-pot recipes; six cutting-board processing paths including tool damage; placed cakes/pudding and four pineapple-rice portions.
+- Client regression under Xvfb passes 274 nonempty item render states, 133 EMI recipes, shrinking/restoration and suspicious-block particle hook. Software rendering, not real-GPU certification.
+- Dedicated and integrated acceptance both pass 3242 counted assertions plus advanced scenario checks. Final port.2 multiplayer run repeats 3242 assertions, verifies real client consumption/component synchronization, and cleanly saves/stops the server. Saved player NBT independently checked.
+- Fresh Gradle build, full-classpath mixin check (10 mixins, one Accessor, zero problems), embedded-library audit and release binary parity passed.
+- Artifact: artifacts/20261021-qa-final/fruitsdelight-1.2.14-26.1.2-port.2.jar
+- SHA-256: 33ddf7eeff3dd77d5336684ecb6f64a91fbcbb8ee690655aa0b2de8f8df1ba2a
+- QA: disabled MineColonies Fruits worker adapters/autonomous harvesting/resource requests. WAIT_DEPENDENCY: optional BotanyPots/Cuisine/Thirst APIs. WAIT_OFFICIAL_CREATE: optional Create integration.
+- Exact evidence, limitations and historical failures are in QA_NO_CREATE.md and qa/BASELINE_NO_CREATE_20261021.md. Prior artifacts/logs preserved. No push or modifications to Claude's active trees.

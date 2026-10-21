@@ -37,6 +37,7 @@ final class ClientFruitsQa {
             recipesChecked=true;
             System.out.println("FRUITS_QA CLIENT_EMI_PASS recipes="+count+" unique_categories="+ids.size());
         }
+        if(Boolean.getBoolean("fruits.qa.completion")) ClientCompletionQa.tick(mc);
         if(Boolean.getBoolean("fruits.qa.skipNetwork")) return;
         if(!received) {
             if(!ItemStack.matches(mc.player.getMainHandItem(),FruitsQa.networkStack()))return;

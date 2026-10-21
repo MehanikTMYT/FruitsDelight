@@ -1,65 +1,65 @@
-# Fruits Delight: QA without Create — 2026-10-21
+# Fruits Delight 26.1.2 — final QA without Create
 
-**Current status: QA.** Create compatibility is a separate **WAIT_OFFICIAL_CREATE** item. Remaining independent gameplay gaps, not Create, prevent a blanket `QA_PASSED_NO_CREATE` designation.
+Status: **QA_PASSED_NO_CREATE** for the standalone Fruits acceptance matrix below. The disabled MineColonies worker adapters remain a separate **QA** item; optional Create compatibility is **WAIT_OFFICIAL_CREATE**.
 
-## Artifact
+## Artifact and source
 
-NL: `/root/home/forks/worktrees/fruits-delight-26.1.2-codex-followup/artifacts/20261021/fruitsdelight-1.2.14-26.1.2-port.1.jar`
+- NL: /root/home/forks/worktrees/fruits-delight-26.1.2-codex-followup/artifacts/20261021-qa-final/fruitsdelight-1.2.14-26.1.2-port.2.jar
+- SHA-256: 33ddf7eeff3dd77d5336684ecb6f64a91fbcbb8ee690655aa0b2de8f8df1ba2a
+- Production commit: b0994d1; branch: codex/followup-26.1.2.
+- Java 25 / Minecraft 26.1.2 / NeoForge 26.1.2.114 / real Farmer's Delight 1.3.3-fix7.
+- Previous port.1 artifact is preserved. No push, no modifications to Claude's trees.
 
-SHA-256: `f9b3b56a07fb393c658ae86e6aaed7db6cacf0e086deab814233be4bce6c38ee`
+## Fixed production defect
 
-Production code baseline: `4fb96a0` (after `c26baa2`), branch `codex/followup-26.1.2`. The fresh Gradle build is byte-identical to the jar used in runtime tests. QA code lives in `src/qa`, is separately compiled and is absent from the release jar. No old artifact was overwritten or pushed.
+Shrinking halved crouched player dimensions, but removing it left the player small. NeoForge removal/expiry events fire before the active-effect map is updated. EffectHandlers now queues one dimension refresh at the entity's tick end, on its logical side. Weak references avoid retaining unloaded entities. No size multiplier, duration, food value or recipe was changed.
 
-Environment: NL, Java 25, Minecraft 26.1.2, NeoForge 26.1.2.114. All new runtime checks exclude Create. Xvfb uses software rendering and does not certify real-GPU appearance/performance.
+The regression was reproduced in completion-client-13.log, then passed in completion-client-17.log: crouched height 1.5 → 0.75 → restored after removal. The same premature refresh exists in original upstream f9ec48a; it was not introduced by this QA patch.
 
-## Verified checks
+## Executed acceptance matrix
 
-| Status | Check | Evidence / limit |
+| Status | Area | Actual check |
 |---|---|---|
-| DONE | Fresh Gradle build | `port-logs/verify-build-20261021.log`; all 4 tasks executed; identical SHA-256 |
-| DONE | Mixin type/reference validation | `mixin-20261021.log`: 10 mixins, 1 Accessor, 0 Invokers, 0 problems |
-| DONE | Four embedded libraries | `bundle-audit.json`: no duplicate classes/ZIP members, declared services exist, metadata and license notices present; binaries unchanged |
-| DONE | 22 complete fruit cauldron chains | Real interactions create jam and jello, consume fruit/sugar/bottles/bowls, enforce heat and return expected counts |
-| DONE | Three bushes | Actual stages 0–4, harvest drops, reset to age 2, regrowth, mature L2Harvester API result |
-| DONE | Twelve fruit leaf types | Flower-to-fruit and harvest; natural peach uses its random-tick rule, not bone meal |
-| DONE | Pineapple | Valid coarse-dirt substrate, stages, mature-only harvest API and block-break drops |
-| DONE | 107 edible Fruits items | Real consumption, nutrition, count decrement and guaranteed configured effects |
-| DONE | Teleport and leaf collision | Chorus changes position to collision-free, dry, supported ground; projectile inherits leaf-piercing tag, ignores oak-leaf collision and retains stone collision. Full arrow flight remains QA. |
-| DONE | Entity effects | Disgusted prevents cow breeding; Alienating applies weakness/disgusted to neighbors and exempts its source; Rage targets an attackable cow; Cycling removes one level and emits XP orbs (dedicated run 10) |
-| DONE | Selected effect mechanics | Existing-effect removal and immunity, appetizing, lozenge food duration, heal aura, astringent friction calculation, digesting overflow saturation |
-| DONE | Durian helmet behavior | HEAD slot, no activation in hand, alienating aura when equipped; previous mixed-atlas error absent in client logs |
-| DONE | 144 crafting recipes | Real matcher and assembler with valid ingredients; empty input rejected; component-sensitive potion ingredients preserved |
-| DONE | 45 cooking-pot recipes | Actual heated FD block entity ticks, ingredients and containers inserted, actual output stack/count checked |
-| DONE | Six cutting recipes | Real match/assemble and missing-tool rejection; not a complete cutting-board click/durability test |
-| DONE | 26 configured trees | Real world feature placement for all normal/wild tree definitions; not natural biome frequency sampling |
-| DONE | NBT and network codecs | Mixed fruit components, custom names and counts round-trip for all 22 fruits |
-| DONE | Separate client and dedicated server | Actual login, controlled stack synchronization, use-item action, remaining stack and bottle remainder; `network-1-*.log` |
-| DONE | Authoritative saved inventory | `network-saved-inventory.log`: apple jam count 2, APPLE/PEAR components, custom name and one glass bottle in saved server player NBT |
-| DONE | World persistence | Multiple saved-world restarts and clean dimension saves; no world-load error from Fruits |
-| DONE | EMI cauldron model parity | All 133 recipes' input/output item types, counts and components compared; 56 unique categories baseline, 97 in extended pack |
-| DONE | Extended client compatibility | AE2, GuideME, Polymorph+, CPE, EMI Compendium, MineColonies, Compatibility, Tweaks, Domum Ornamentum and real FD load together; no Create |
-| DONE | Compatibility teaching transport | Current Claude QA probe: water/lava EMI action → packet → server ghost slots, storage round trips, unknown fluid rejection, component/amount preservation, 97 unique categories |
+| DONE | Build | release2-build.log: BUILD SUCCESSFUL, all four tasks executed |
+| DONE | Mixins | completion-mixin-full.log: 10 mixins, 1 Accessor, 0 Invokers, 0 problems; includes NeoForge default-interface methods |
+| DONE | Final binary identity | release2-binary-parity.log: all classes, game resources and nested jars identical to tested fixed build; only mod version metadata differs; QA classes absent |
+| DONE | Libraries | release2-bundle.json: four real nested libraries, duplicate-class/ZIP checks, service-provider resolution, metadata, license/NOTICE checks; no repackaging |
+| DONE | Natural generation | Live biome bindings: 18 features in 23 biomes. Nine naturally generated forest chunks contain 69 Fruits blocks on dedicated server and 73 on the separate client world |
+| DONE | All tree definitions | 26 normal/wild configured trees actually placed |
+| DONE | Growth/harvest/regrowth | Three bushes, twelve passable fruit leaves, natural peach random ticks, pineapple; hamimelon stem → fruit → harvest → reattachment; durian budding → hanging flower → ripening/falling fruit and manual ripe-fruit harvest |
+| DONE | Food | Actual consumption of 107 edible items, nutrition/counts and guaranteed effects; both BaseCakeBlock types consumed through all portions; four pineapple-rice servings obtained with bowls |
+| DONE | Crafting | 144 recipes: real CraftingMenu output slot, taking result, ingredient consumption, empty-input rejection; component-bearing potion inputs retained |
+| DONE | Cooking | 45 real heated FD cooking-pot recipes, actual ticking, input/container consumption and output checks |
+| DONE | Cutting | Six actual FD cutting-board processing paths, output item entities, input consumption, missing-tool rejection and damageable-tool wear |
+| DONE | Effects | Removal/immunity, appetizing, lozenge duration, healing, astringent friction, digesting saturation, alienating, rage targeting, disgusted breeding prevention, cycling XP/orbs and safe chorus teleport |
+| DONE | Movement | Actual arrow ticks: normal arrow stops at leaves; leaf-piercing arrow crosses leaves and stops at stone. Actual boat ground-friction method changes for a passenger with Sliding |
+| DONE | Client effects | Shrinking/restoration; suspicious-sand animation hook produces zero particles without effect and four with Suspicious Smell |
+| DONE | Client models | All 274 Fruits item models resolve to nonempty render states. Durian helmet slot/aura and atlas fix covered; no claim of exhaustive visual approval |
+| DONE | EMI | All 133 cauldron recipes match typed input/output items, quantities and components; no duplicate category IDs |
+| DONE | Components | NBT and stream round trips for all 22 fruits, custom names and mixed fruit data |
+| DONE | Final release multiplayer | network-release2-server/client/rcon logs: dedicated server 3242 assertions, zero failures; real client receives custom-name/mixed-fruit stack, consumes one serving, preserves components and receives one bottle; server saves and stops cleanly |
+| DONE | Final persisted inventory | network-release2-saved-inventory.log: actual server player NBT contains two apple jams, APPLE/PEAR components, custom name and one glass bottle |
+| DONE | Save/load | Repeated existing-world starts and clean dimension saves; previous real multiplayer saved player NBT retains jam components/count and glass-bottle remainder |
+| DONE | FD integration | Real cooking-pot, cutting-board and feast APIs exercised against target FD jar |
 
-The extended integrated-server run (`compat-client-1.log`) finishes **2750 assertions, zero failures**, completes EMI reload, saves the world and exits successfully. Separate multiplayer baseline finishes 2510 server assertions and the live client consumption checks. Test count is not a claim of exhaustive gameplay coverage.
+Dedicated gameplay-final15.log and Xvfb completion-client-17.log both end with **3242 counted assertions, zero failures**, plus the advanced scenario assertions. The client exits normally and saves its world. Tests use disposable worlds; they are not shipped in the release jar.
 
-## Remaining independent QA
+## Integration boundary and remaining limitations
 
-- Natural biome distributions, random long-term growth and all planting/replanting/tool interactions, including hamimelon and hanging durian.
-- Complete behavior coverage for shrinking, sliding boats, full projectile flight through leaves and suspicious-smell rendering. Applying food effects is not proof of each mechanic.
-- Every cutting-board interaction and tool durability, every crafting menu, food-placement interactions and all visual/animation states.
-- Long multiplayer sessions, concurrent real players, colony workers harvesting Fruits and resource-request flows with real storage networks.
-- The four disabled Compatibility Fruits adapters compile against this real target jar (`compat-fruits-api-check.log`) but remain disabled and are not represented as tested colonist behavior. Fruits is not a replacement for Farmer's Delight.
+- **QA — MineColonies Fruits worker adapter:** four disabled adapter classes compile against the real API but remain disabled. Autonomous colonist harvesting/resource requests were not tested. This is not a supported enabled feature of this Fruits release and is not covered by the standalone acceptance result.
+- Existing Compatibility EMI teaching tests from the previous extended pack remain recorded in qa/BASELINE_NO_CREATE_20261021.md: water/lava actions, packets, ghost slots, data preservation and 97 unique categories. The new release does not change that integration code.
+- Xvfb uses software rendering. Item-model resolution and client effect tests do not certify every texture/animation on a real GPU.
+- Natural generation is a smoke sample, not statistical certification of biome frequencies. Multiplayer is a controlled functional test, not a long-duration/many-player load test.
+- Earlier extended-pack findings remain external: Domum/MineColonies material models, optional Farlanders fake-loot resources in EMI Compendium and a CPE overwrite warning. This report does not declare the whole modpack free of errors.
+- **WAIT_DEPENDENCY:** disabled BotanyPots, Cuisine Delight and Thirst integrations lack verified target APIs/jars.
+- **WAIT_OFFICIAL_CREATE:** optional Create integrations only; see CREATE_OFFICIAL_INTEGRATION_TODO.md. No unfinished Create was used or modified.
 
-## External findings
+## Reproduction and historical failures
 
-The installed Domum Ornamentum/MineColonies combination reports missing `materially_textured` models; EMI Compendium reports an optional Farlanders fake-loot resource referencing absent items; CPE reports a mixin overwrite warning. Missing optional TACZ items and numerous EMI development-mode translations/synthetic-ID warnings remain. These did not prevent the recorded checks, but the complete pack is not declared error-free. No Create investigation or fix was performed.
+See qa/README.md. FRUITS_JAR can select the exact production jar when compiling the opt-in probe. Runtime logs and separate test jars remain under ignored port-logs/ and build/.
 
-## Waiting items
+The original baseline report is preserved in qa/BASELINE_NO_CREATE_20261021.md. Later fixture corrections: default durian settings immediately release the fruit (not a persistent ripe stage); its falling entity is observed through EntityJoinLevelEvent to avoid relying on chunk entity-tracking timing; there are two custom BaseCakeBlock classes. Initial failures and the genuine Shrinking failure remain in their original logs.
 
-- WAIT_OFFICIAL_CREATE: optional machine recipes/harvest integration and combined Create tests, described in `CREATE_OFFICIAL_INTEGRATION_TODO.md`.
-- WAIT_DEPENDENCY: disabled BotanyPots, Cuisine Delight and Thirst integrations need verified target APIs/jars. Required Farmer's Delight is available and was used: 1.3.3-fix7. No absent API was replaced with stubs.
-- QA: independent remaining checks above. No `BLOCKED` production Fruits failure was reproduced in the completed checks; initial failures were test setup errors, retained in historical logs.
+Upstream rechecked on 2026-10-21: 1.21 remains f9ec48a2e05399495e8b7a34fe35bd1861b2446b; no 26.1/26.1.2 heads.
 
-Original upstream `1.21` was rechecked on 2026-10-21: `f9ec48a2e05399495e8b7a34fe35bd1861b2446b`, with no `26.1`/`26.1.2` branch heads.
-
-Final dedicated recheck: gameplay-effects-10.log — **2768 assertions, zero failures**, saved-world reload and clean save/shutdown. Runs 7 and 9 retain fixture failures (FakePlayer target eligibility; teleport incorrectly constrained to platform height); no production changes were required.
+The multiplayer runner terminates its client after the consumption marker and server save; the trailing OpenAL broken-pipe message belongs to that teardown. The separate integrated-client acceptance run exits normally. No long-duration load-test claim is made.

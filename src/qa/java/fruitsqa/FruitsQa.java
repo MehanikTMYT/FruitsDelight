@@ -69,6 +69,10 @@ public final class FruitsQa {
         player.getAbilities().instabuild=false;
         BlockPos pos=new BlockPos(0,120,0);
         level.getChunkAt(pos);
+        test("natural_worldgen", () -> AdvancedFruitsQa.worldgen(level));
+        test("advanced_plants", () -> AdvancedFruitsQa.plants(level,player));
+        test("placed_meals", () -> AdvancedFruitsQa.meals(level,player));
+        test("projectile_and_boat_movement", () -> AdvancedFruitsQa.movement(level,player));
         test("effect_behaviors", () -> effects(level,player));
         test("entity_effect_behaviors", () -> entityEffects(level,player));
         test("teleport_and_leaf_collision", () -> teleportAndLeaves(level,player));
@@ -207,6 +211,18 @@ public final class FruitsQa {
         check(recipe.matches(input,level),"recipe does not match valid ingredients");
         check(!recipe.assemble(input).isEmpty(),"empty crafting result");
         check(!recipe.matches(CraftingInput.of(1,1,java.util.List.of(ItemStack.EMPTY)),level),"empty ingredients accepted");
+        var player=FakePlayerFactory.getMinecraft(level);
+        var menu=new net.minecraft.world.inventory.CraftingMenu(17,player.getInventory(),
+            net.minecraft.world.inventory.ContainerLevelAccess.create(level,new BlockPos(0,120,0)));
+        for(int y=0;y<height;y++)for(int x=0;x<width;x++)
+            menu.getSlot(1+x+y*3).set(stacks.get(x+y*width).copy());
+        var expected=recipe.assemble(input);
+        check(ItemStack.matches(menu.getSlot(0).getItem(),expected),"crafting table output mismatch");
+        var taken=menu.getSlot(0).remove(expected.getCount());
+        check(ItemStack.matches(taken,expected),"crafting table output cannot be taken");
+        menu.getSlot(0).onTake(player,taken);
+        check(menu.getSlot(0).getItem().isEmpty(),"crafting table did not consume input");
+
     }
     private void cook(ServerLevel level, BlockPos pos, vectorwing.farmersdelight.common.crafting.CookingPotRecipe recipe) {
         level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
@@ -228,6 +244,24 @@ public final class FruitsQa {
         check(recipe.matches(input,level),"cutting ingredients rejected");
         check(!recipe.assemble(input).isEmpty(),"cutting empty result");
         check(!recipe.matches(new vectorwing.farmersdelight.common.crafting.CuttingBoardRecipeInput(input.item(),ItemStack.EMPTY),level),"cutting accepts absent tool");
+        var pos=new BlockPos(108,120,108);
+        level.setBlockAndUpdate(pos,Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(pos.below(),Blocks.STONE.defaultBlockState());
+        level.setBlockAndUpdate(pos,vectorwing.farmersdelight.common.registry.ModBlocks.CUTTING_BOARD.get().defaultBlockState());
+        var board=(vectorwing.farmersdelight.common.block.entity.CuttingBoardBlockEntity)level.getBlockEntity(pos);
+        check(board!=null,"actual cutting board missing");
+        for(var e:level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(pos).inflate(2)))e.discard();
+        check(board.addItem(input.item().copy()).isEmpty(),"board refused input");
+        var tool=input.tool().copy();
+        check(!board.processStoredItemUsingTool(ItemStack.EMPTY,null),"board accepted absent knife");
+        check(board.processStoredItemUsingTool(tool,null),"board did not cut actual item");
+        check(board.getStoredItem().isEmpty(),"cutting did not consume input");
+        if(tool.isDamageableItem())check(tool.getDamageValue()==input.tool().getDamageValue()+1,"knife not damaged");
+        var result=recipe.assemble(input);
+        int output=level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(pos).inflate(2)).stream()
+            .filter(e->ItemStack.isSameItemSameComponents(e.getItem(),result)).mapToInt(e->e.getItem().getCount()).sum();
+        check(output>=result.getCount(),"cutting board did not emit expected result");
+
     }
     private void tree(ServerLevel level, net.minecraft.world.level.levelgen.feature.ConfiguredFeature<?,?> feature) {
         BlockPos origin=new BlockPos(32,120,32);
