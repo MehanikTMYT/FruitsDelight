@@ -37,3 +37,6 @@ secrets.properties
 /port-libs
 
 /port-bundle/
+
+/artifacts/
+__pycache__/

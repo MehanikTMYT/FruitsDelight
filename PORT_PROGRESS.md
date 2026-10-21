@@ -109,3 +109,31 @@ spreads retained; generated resources and runtime behavior still require QA.
 - DONE: `client-2.log` reaches the saved world with the four embedded libraries, real FD, EMI, MineColonies, Compatibility, Tweaks and Domum Ornamentum. Fruits EMI plugin reloads successfully; EMI completes reload in 8650 ms.
 - DONE: corrected durian helmet model bakes without the previous missing-model/mixed-atlas errors. Inventory and item search render. `port-logs/client-2-cauldron.png` captures the selected apple jam cauldron recipe: input cauldron plus three bottles, empty cauldron plus three jam jars. One cauldron category tab is visible for that result; this is not an exhaustive category uniqueness test.
 - QA: actual crafting/cauldron interactions, aura effects, harvest controller interoperability, exhaustive category checks and combined Create client remain unverified. EMI dev mode also reports missing tag translations and pre-existing synthetic MineColonies recipe ID warnings. This is a successful limited smoke test, not full release QA.
+
+
+## No-Create gameplay QA — 2026-10-21 (in progress)
+
+All new runtime tests exclude the unfinished Create fork. Its optional integration is WAIT_OFFICIAL_CREATE; see CREATE_OFFICIAL_INTEGRATION_TODO.md. The main Fruits status remains QA until remaining independent checks are complete.
+
+- DONE: bundle audit (`qa/audit_bundle.py`, `port-logs/bundle-audit.json`) finds no duplicate classes across Fruits and its four nested libraries, no duplicate ZIP entries, and verifies declared ServiceLoader providers exist. Metadata, SHA-256 values and packaged license notices are recorded. This is not a blanket conflict guarantee for untested pack mods.
+- DONE: `gameplay-2.log` runs 2448 assertions without failure: 22 fruit cauldron chains (jam/jello, heat requirement, consumed inputs, actual output counts), 3 bush growth/harvest/regrowth cases, helmet equipment/aura behavior, 68 food consumption cases, 144 crafting cases, 45 actual heated cooking-pot processes, 6 cutting recipe match/assembly cases and 26 configured tree placements.
+- Scope: cutting tests currently call the real recipe matching/assembly methods, not full board interaction. Crafting tests call real recipe matching/assembly, not every crafting menu. Tree placement tests do not establish natural biome frequencies. Guaranteed food effects and nutrition are checked; all effect mechanics are not yet fully covered.
+- DONE: `gameplay-3.log` additionally passes effect-removal/immunity, appetizing, lozenge food speed, heal aura, astringent friction and digesting saturation checks, plus NBT/network codec round trips for fruit components and custom names.
+- QA harness corrections: three initial juice failures used missing potion components in the test inputs. Inputs now preserve the exact stack display. Harvest assertions on saved-world startup are being rerun after chunk/entity warm-up; they now count dropped item quantities rather than entity counts, allowing item merging.
+- QA: separate client/dedicated-server transport, full EMI recipe/category validation, remaining effects, natural plant distribution and expanded mod interoperability. Xvfb is software-rendered smoke QA, not real-GPU visual certification.
+
+Test-only source is in `src/qa`, excluded from the main Gradle source set and release jar. No production gameplay code changed during this QA pass so far.
+
+
+## Extended no-Create validation and artifact — 2026-10-21
+
+- DONE: combined client with real FD, AE2/GuideME, Polymorph+, CPE and EMI Compendium completes 2750 Fruits assertions, exact comparison of 133 EMI cauldron recipes, Compatibility real water/lava teaching packets and 97 unique categories; world save and clean exit confirmed (`compat-client-1.log`).
+- DONE: separate dedicated/client run verifies actual inventory/component synchronization and consumption with bottle remainder. Saved server player NBT independently confirms count 2 and preserved APPLE/PEAR/custom-name components.
+- DONE: clean rebuild and current mixin check pass. Artifact is byte-identical to the tested baseline; SHA-256 `f9b3b56a07fb393c658ae86e6aaed7db6cacf0e086deab814233be4bce6c38ee`. Preserved under `artifacts/20261021/`.
+- QA: main status remains QA for independent coverage gaps; it is not blocked by Create. See `QA_NO_CREATE.md` for exact verified functions, external pack findings and remaining work. Do not equate test counts or software-rendered Xvfb smoke with exhaustive gameplay/GPU validation.
+- WAIT_OFFICIAL_CREATE: all optional Create work. WAIT_DEPENDENCY: BotanyPots/Cuisine/Thirst target integrations. Required FD is present.
+- The four existing Compatibility Fruits adapters compile against the real port; activation and colonist behavior are separate pending work. No profession mechanics, recipe balance or active Claude tree changed.
+
+### Additional entity-mechanics QA
+
+Dedicated run port-logs/gameplay-effects-10.log: 2768 assertions, zero failures, clean save/shutdown. Verified disgusted breeding prevention, alienating neighbor effects/source immunity, rage targeting an attackable entity, cycling XP level removal/orbs, safe chorus teleport and leaf-piercing collision/tag propagation (stone still collides). Tests are isolated in src/qa and absent from the release jar. Full projectile flight and remaining client/colony mechanics remain QA. Historical fixture failures are retained in logs; production code and artifact hash are unchanged.
