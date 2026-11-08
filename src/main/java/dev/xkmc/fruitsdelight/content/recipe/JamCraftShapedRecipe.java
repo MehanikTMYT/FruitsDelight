@@ -22,7 +22,7 @@ public class JamCraftShapedRecipe extends AbstractShapedRecipe<JamCraftShapedRec
 
 	@Override
 	public ItemStack assemble(CraftingInput cont, HolderLookup.Provider access) {
-		ItemStack stack = super.assemble(cont, access);
+		ItemStack stack = super.assemble(cont);
 		List<FruitType> list = new ArrayList<>();
 		for (int i = 0; i < cont.size(); i++) {
 			ItemStack input = cont.getItem(i);

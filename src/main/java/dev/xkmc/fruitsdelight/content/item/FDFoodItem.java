@@ -1,5 +1,7 @@
 package dev.xkmc.fruitsdelight.content.item;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import com.tterrag.registrate.util.CreativeModeTabModifier;
 import dev.xkmc.fruitsdelight.init.data.LangData;
 import dev.xkmc.fruitsdelight.init.data.TagGen;
@@ -141,15 +143,15 @@ public class FDFoodItem extends Item implements IFDFoodItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext level, List<Component> list, TooltipFlag flag) {
+	public void appendHoverText(ItemStack stack, TooltipContext level, TooltipDisplay display, Consumer<Component> list, TooltipFlag flag) {
 		var types = getFruits(stack);
 		if (!types.isEmpty()) {
-			list.add(LangData.JAM_CONTENT.get());
+			list.accept(LangData.JAM_CONTENT.get());
 			for (var type : types) {
-				list.add(type.getJam().getDescription().copy().withStyle(ChatFormatting.GRAY));
+				list.accept(type.getJam().getDescription().copy().withStyle(ChatFormatting.GRAY));
 			}
 		} else if (stack.is(TagGen.ALLOW_JAM)) {
-			list.add(LangData.ALLOW_JAM.get());
+			list.accept(LangData.ALLOW_JAM.get());
 		}
 		if (FDConfig.addTooltip())
 			getFoodEffects(stack, list);

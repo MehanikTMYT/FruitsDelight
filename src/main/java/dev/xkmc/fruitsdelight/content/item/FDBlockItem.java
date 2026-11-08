@@ -1,5 +1,7 @@
 package dev.xkmc.fruitsdelight.content.item;
 
+import java.util.function.Consumer;
+import net.minecraft.world.item.component.TooltipDisplay;
 import dev.xkmc.fruitsdelight.init.data.LangData;
 import dev.xkmc.fruitsdelight.init.food.FoodType;
 import dev.xkmc.fruitsdelight.init.food.IFDFood;
@@ -60,8 +62,8 @@ public class FDBlockItem extends BlockItem implements IFDFoodItem {
 	}
 
 	@Override
-	public void appendHoverText(ItemStack stack, TooltipContext level, List<Component> list, TooltipFlag flag) {
-		list.add(LangData.TOOLTIP_PLACE.get());
+	public void appendHoverText(ItemStack stack, TooltipContext level, TooltipDisplay display, Consumer<Component> list, TooltipFlag flag) {
+		list.accept(LangData.TOOLTIP_PLACE.get());
 		if (FDConfig.addTooltip())
 			getFoodEffects(stack, list);
 	}

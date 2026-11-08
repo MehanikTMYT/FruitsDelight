@@ -71,7 +71,7 @@ public class EffectHandlers {
 		if (event.getEntity() instanceof Projectile proj) {
 			if (proj.getOwner() instanceof LivingEntity le) {
 				if (le.hasEffect(FDEffects.LEAF_PIERCING.holder())) {
-					proj.addTag(FDEffects.LEAF_PIERCING.key().location().toString());
+					proj.addTag(FDEffects.LEAF_PIERCING.key().identifier().toString());
 				}
 			}
 		}
